@@ -402,6 +402,7 @@
   </div>
   <script>
     (function () {
+      var DEMO_MODE = true;
       var isRenew = new URLSearchParams(location.search).get("type") === "renew";
       var pageTitle = document.getElementById("pageTitle");
       var formIntro = document.getElementById("formIntro");
@@ -871,6 +872,79 @@
         document.getElementById(valueId).hidden = hidden;
       }
 
+      function ensureDemoOrderData() {
+        if (getPayAmount() > 0) return;
+        if (isRenew) {
+          detailStored = Object.assign({
+            years: 1,
+            pricePerYear: 200,
+            price: 200,
+            sku: "延续 一年服务费",
+            optionLabel: "延续 一年服务费"
+          }, detailStored);
+        } else {
+          detailStored = Object.assign({
+            type: "new",
+            sku: "新锁 含一年服务费",
+            shipping: "顺丰包邮",
+            shippingType: "free",
+            price: 430,
+            qty: "1",
+            addressName: "王芳",
+            addressPhone: "13912345678",
+            addressRegion: "新疆 乌鲁木齐市 天山区",
+            addressDetail: "人民路 88 号"
+          }, detailStored);
+        }
+        fillOrderSummary();
+        updatePayDisplay();
+      }
+
+      function completeHandlerDemoState() {
+        document.getElementById("applicantName").value = "张三";
+        document.getElementById("applicantIdNo").value = "650105199001011234";
+        handlerIdFields.hidden = false;
+        idFrontDone = true;
+        idBackDone = true;
+        faceVerified = true;
+        ["front", "back", "face"].forEach(markStepDone);
+        livePortraitThumb.classList.add("is-captured");
+        faceVerifyResult.hidden = false;
+        faceVerifyResult.className = "handler-verify-result handler-verify-result--pass";
+        faceVerifyResult.textContent = "比对通过，确认为经办人本人";
+        ["progressFront", "progressBack", "progressFace"].forEach(function (id) {
+          var el = document.getElementById(id);
+          el.classList.remove("is-active");
+          el.classList.add("is-done");
+        });
+        unlockSmsVerify();
+      }
+
+      function fillDemoData() {
+        document.getElementById("corpName").value = "新疆建工集团有限公司";
+        document.getElementById("creditCode").value = "91650000MA775XXXX1";
+        document.getElementById("legalName").value = "李建国";
+        document.getElementById("legalMobile").value = "13900001111";
+        document.getElementById("legalIdNo").value = "650102197501011234";
+        if (isRenew) document.getElementById("lockNoInput").value = "XJCA-2024-00886";
+        completeHandlerDemoState();
+        applicantMobileInput.value = "13800138000";
+        smsVerified = true;
+        smsSent = true;
+        smsCodeInput.value = "123456";
+        smsVerifiedBadge.hidden = false;
+        smsExpireHint.hidden = true;
+        smsExpiredBadge.hidden = true;
+        smsBtn.disabled = true;
+        smsBtn.textContent = "已验证";
+        clearSmsTimers();
+        document.getElementById("email").value = "demo@example.com";
+        document.getElementById("legalAck").checked = true;
+        document.querySelectorAll(".upload-item .btn-upload").forEach(function (btn) {
+          btn.textContent = "已上传（演示）";
+        });
+      }
+
       function fillOrderSummary() {
         if (isRenew) {
           document.getElementById("summarySkuLabel").textContent = "选择";
@@ -904,8 +978,19 @@
       }
       fillOrderSummary();
       updatePayDisplay();
+      if (DEMO_MODE) {
+        ensureDemoOrderData();
+        fillDemoData();
+      }
 
       submitBtn.addEventListener("click", function () {
+        if (DEMO_MODE) {
+          ensureDemoOrderData();
+          fillDemoData();
+          sessionStorage.setItem("productApply", JSON.stringify(buildPayload()));
+          openPayModal();
+          return;
+        }
         if (payAmount <= 0) { alert("订单金额异常，请返回商品页重新选择"); return; }
         if (!document.getElementById("legalAck").checked) { alert("请阅读法律责任告知并勾选确认"); return; }
         if (!document.getElementById("corpName").value.trim()) { alert("请填写企业名称"); return; }
