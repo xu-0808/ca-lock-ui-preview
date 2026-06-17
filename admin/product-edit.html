@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>编辑服务 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .page-product-edit.content {
+      background: #f4f7f9;
+      padding: 12px 16px 14px;
+    }
+
+    .product-edit-page { width: 100%; max-width: none; }
+
+    .product-edit-page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .product-edit-page-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .product-edit-page-tip {
+      padding: 7px 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #666;
+      background: #eef5ff;
+      border: 1px solid #d6e6ff;
+      border-radius: 4px;
+      max-width: 720px;
+    }
+
+    .product-edit-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .product-edit-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      border-radius: 4px;
+      background: #eef5ff;
+      color: #1677ff;
+      border: 1px solid #d6e6ff;
+    }
+
+    .product-edit-tag--guide {
+      background: #fff7e6;
+      color: #d48806;
+      border-color: #ffe7ba;
+    }
+
+    .product-edit-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-edit-card {
+      width: 100%;
+      padding: 12px 18px 14px;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-edit-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f0f2f6;
+    }
+
+    .product-edit-card-accent {
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: #2f63ff;
+      flex-shrink: 0;
+    }
+
+    .product-edit-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #222;
+      line-height: 1.3;
+    }
+
+    .product-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+    }
+
+    .product-edit-grid .form-group--full { grid-column: 1 / -1; }
+    .product-edit-grid .form-group { margin-bottom: 0; }
+    .product-edit-grid .form-group label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .product-edit-grid .form-group input,
+    .product-edit-grid .form-group select,
+    .product-edit-grid .form-group textarea {
+      width: 100%;
+    }
+
+    .page-product-edit .form-group input,
+    .page-product-edit .form-group select {
+      height: 32px;
+      padding: 0 10px;
+    }
+
+    .page-product-edit .audit-textarea {
+      min-height: 72px;
+      padding: 8px 10px;
+    }
+
+    .product-edit-hint {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #a0a7b5;
+      line-height: 1.35;
+    }
+
+    .product-edit-hint code {
+      font-size: 11px;
+      color: #888;
+      background: #f5f7fa;
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+
+    .product-spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .product-spec-table th,
+    .product-spec-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f0f2f6;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .product-spec-table th {
+      background: #fafbfc;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .product-spec-table input[type="text"],
+    .product-spec-table input[type="number"] {
+      width: 100%;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .product-spec-table input[readonly] {
+      background: #f5f7fa;
+      color: #888;
+    }
+
+    .product-spec-table .col-price { width: 120px; }
+    .product-spec-table .col-enable { width: 64px; text-align: center; }
+
+    .product-media-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .product-media-table th,
+    .product-media-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f0f2f6;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .product-media-table th {
+      background: #fafbfc;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .product-media-table .col-num { width: 48px; text-align: center; }
+    .product-media-table .col-action { width: 72px; text-align: center; }
+
+    .product-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-step-item {
+      padding: 10px 12px;
+      background: #fafbfc;
+      border: 1px solid #eef1f6;
+      border-radius: 4px;
+    }
+
+    .product-step-item-head {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1677ff;
+      margin-bottom: 8px;
+    }
+
+    .product-type-picker {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .product-type-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-height: 72px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .product-type-btn:hover {
+      border-color: #1677ff;
+      box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.08);
+    }
+
+    .product-type-btn strong {
+      font-size: 14px;
+      color: #222;
+    }
+
+    .product-type-btn span {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.4;
+    }
+
+    .product-edit-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 18px;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-edit-actions .btn-link-preview {
+      margin-left: auto;
+      align-self: center;
+      font-size: 13px;
+    }
+
+    .form-group.is-readonly input,
+    .form-group.is-readonly select {
+      background: #f5f7fa;
+      color: #888;
+    }
+
+    @media (max-width: 900px) {
+      .product-edit-grid,
+      .product-type-picker {
+        grid-template-columns: 1fr;
+      }
+      .product-edit-page-head {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text">
+          <strong>CA锁服务平台</strong>
+          <span>企业 CA 锁业务管理端</span>
+        </div>
+      </div>
+                                                                                          <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-audit-manage.html" class="sidebar-link">订单审核</a>
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="logistics-hub-manage.html" class="sidebar-link">物流管理</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link active">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="sidebar-collapse" aria-label="收起菜单" onclick="alert('菜单收起（演示）')">‹</button>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="product-manage.html">商品服务配置</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumbCurrent">编辑服务</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">管理员</span>
+            <span class="topbar-user-meta">CA锁服务平台 · 2026-06-08 09:30</span>
+          </div>
+          <div class="topbar-avatar" aria-hidden="true">A</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content page-product-edit">
+        <div class="product-edit-page">
+          <div class="product-edit-page-head">
+            <div>
+              <h2 class="product-edit-page-title" id="pageTitle">编辑服务</h2>
+              <p class="product-edit-page-tip" id="pageTip">配置内容将同步至小程序商品购买页；列表页仅展示名称与简短说明，价格与规格在本页维护。</p>
+            </div>
+            <div class="product-edit-meta" id="pageMeta" hidden>
+              <span class="product-edit-tag" id="typeTag">在线办理</span>
+              <span class="status-text status-text--success" id="shelfStatus">已上架</span>
+            </div>
+          </div>
+
+          <!-- 新增：选择服务类型 -->
+          <div id="panelCreate" hidden>
+            <div class="product-edit-cards">
+              <section class="product-edit-card">
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">选择服务类型</h3>
+                </div>
+                <div class="product-type-picker" role="group" aria-label="服务类型">
+                  <button type="button" class="product-type-btn" data-template="online-new">
+                    <strong>在线办理 · 新购</strong>
+                    <span>含规格组合价、主图、详情长图；用户可下单支付（如新疆 CA 新购）</span>
+                  </button>
+                  <button type="button" class="product-type-btn" data-template="online-renew">
+                    <strong>在线办理 · 延续</strong>
+                    <span>含延续单价与年限规则；无物流配置（如新疆 CA 延续）</span>
+                  </button>
+                  <button type="button" class="product-type-btn" data-template="guide">
+                    <strong>购买说明</strong>
+                    <span>纯说明型服务，无价格与支付；用户查看办理指引（如翔晟 CA）</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+            <div class="product-edit-actions">
+              <a class="btn btn-default" href="product-manage.html">返回列表</a>
+            </div>
+          </div>
+
+          <!-- 编辑表单 -->
+          <form id="productForm" novalidate>
+            <div class="product-edit-cards" id="editPanels" hidden>
+              <section class="product-edit-card">
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">基础信息</h3>
+                </div>
+                <div class="product-edit-grid">
+                  <div class="form-group">
+                    <label for="fieldName">服务名称<span class="required">*</span></label>
+                    <input type="text" id="fieldName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldSort">列表排序</label>
+                    <input type="number" id="fieldSort" min="1" max="99" value="1" />
+                  </div>
+                  <div class="form-group form-group--full">
+                    <label for="fieldSummary">简短说明<span class="required">*</span></label>
+                    <input type="text" id="fieldSummary" required />
+                    <p class="product-edit-hint">展示在小程序商品购买列表卡片上，不含价格</p>
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldHandleLabel">办理状态标签</label>
+                    <input type="text" id="fieldHandleLabel" />
+                    <p class="product-edit-hint">列表「办理状态」列文案，如「需企业认证」</p>
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldShelf">上架状态</label>
+                    <select id="fieldShelf">
+                      <option value="on">已上架</option>
+                      <option value="off">已下架</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 在线办理 · 详情展示 -->
+              <section class="product-edit-card" id="cardDetail" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">详情页展示</h3>
+                </div>
+                <div class="product-edit-grid">
+                  <div class="form-group form-group--full">
+                    <label for="fieldDetailTitle">商品标题<span class="required">*</span></label>
+                    <input type="text" id="fieldDetailTitle" />
+                    <p class="product-edit-hint">对应小程序 <code>product-detail.html</code> 顶部商品名称</p>
+                  </div>
+                </div>
+                <p class="product-edit-hint" style="margin: 8px 0 6px;">主图轮播（建议 800×800 px，存放于 <code>assets/product/</code>）</p>
+                <table class="product-media-table" id="galleryTable">
+                  <thead>
+                    <tr>
+                      <th class="col-num">序号</th>
+                      <th>文件名</th>
+                      <th>说明</th>
+                      <th class="col-action">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+                <p class="product-edit-hint" style="margin: 12px 0 6px;">详情长图（建议宽 750 px，纵向长图）</p>
+                <table class="product-media-table" id="detailImagesTable">
+                  <thead>
+                    <tr>
+                      <th class="col-num">序号</th>
+                      <th>文件名</th>
+                      <th>说明</th>
+                      <th class="col-action">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </section>
+
+              <!-- 新购 · 规格与价格 -->
+              <section class="product-edit-card" id="cardSpecs" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">规格与价格</h3>
+                </div>
+                <p class="product-edit-hint" style="margin-bottom: 8px;">4 档固定组合：服务年限 × 配送方式；用户在详情页「选择」区切换规格</p>
+                <table class="product-spec-table">
+                  <thead>
+                    <tr>
+                      <th>规格名称</th>
+                      <th>配送方式</th>
+                      <th class="col-price">价格（元）</th>
+                      <th class="col-enable">启用</th>
+                    </tr>
+                  </thead>
+                  <tbody id="specTableBody">
+                    <tr>
+                      <td><input type="text" value="新锁 含一年服务费" readonly /></td>
+                      <td><input type="text" value="顺丰包邮" readonly /></td>
+                      <td><input type="number" value="430" min="0" step="1" /></td>
+                      <td class="col-enable"><input type="checkbox" checked /></td>
+                    </tr>
+                    <tr>
+                      <td><input type="text" value="新锁 含三年服务费" readonly /></td>
+                      <td><input type="text" value="顺丰包邮" readonly /></td>
+                      <td><input type="number" value="730" min="0" step="1" /></td>
+                      <td class="col-enable"><input type="checkbox" checked /></td>
+                    </tr>
+                    <tr>
+                      <td><input type="text" value="新锁 含一年服务费" readonly /></td>
+                      <td><input type="text" value="顺丰到付" readonly /></td>
+                      <td><input type="number" value="400" min="0" step="1" /></td>
+                      <td class="col-enable"><input type="checkbox" checked /></td>
+                    </tr>
+                    <tr>
+                      <td><input type="text" value="新锁 含三年服务费" readonly /></td>
+                      <td><input type="text" value="顺丰到付" readonly /></td>
+                      <td><input type="number" value="700" min="0" step="1" /></td>
+                      <td class="col-enable"><input type="checkbox" checked /></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </section>
+
+              <!-- 延续 · 定价规则 -->
+              <section class="product-edit-card" id="cardRenew" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">延续定价</h3>
+                </div>
+                <div class="product-edit-grid">
+                  <div class="form-group">
+                    <label for="fieldRenewSku">固定规格文案</label>
+                    <input type="text" id="fieldRenewSku" value="延续 一年服务费" readonly class="is-readonly" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldRenewPrice">单价（元/年）<span class="required">*</span></label>
+                    <input type="number" id="fieldRenewPrice" value="200" min="0" step="1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldRenewMin">最少延续年数</label>
+                    <input type="number" id="fieldRenewMin" value="1" min="1" max="5" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldRenewMax">最多延续年数</label>
+                    <input type="number" id="fieldRenewMax" value="5" min="1" max="5" />
+                  </div>
+                  <div class="form-group form-group--full">
+                    <p class="product-edit-hint">详情页数量 = 延续年数，总价 = 单价 × 年数；无收货地址与物流</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 在线办理 · 业务规则 -->
+              <section class="product-edit-card" id="cardRules" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">业务规则</h3>
+                </div>
+                <div class="product-edit-grid">
+                  <div class="form-group form-group--full">
+                    <label for="fieldNote">购买说明</label>
+                    <textarea class="audit-textarea" id="fieldNote" rows="2"></textarea>
+                    <p class="product-edit-hint">展示在详情页购买选项区「说明」行</p>
+                  </div>
+                  <div class="form-group is-readonly">
+                    <label for="fieldAuthRequired">需企业认证</label>
+                    <input type="text" id="fieldAuthRequired" value="是（固定）" readonly />
+                  </div>
+                  <div class="form-group" id="courierGroup">
+                    <label for="fieldCourier">快递方式</label>
+                    <input type="text" id="fieldCourier" value="顺丰速运" readonly />
+                  </div>
+                  <div class="form-group" id="qtyMaxGroup">
+                    <label for="fieldQtyMax">新购数量上限（把）</label>
+                    <input type="number" id="fieldQtyMax" value="3" min="1" max="9" />
+                  </div>
+                </div>
+              </section>
+
+              <!-- 购买说明型 -->
+              <section class="product-edit-card" id="cardGuideTip" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">顶部提示</h3>
+                </div>
+                <div class="product-edit-grid">
+                  <div class="form-group form-group--full">
+                    <label for="fieldGuideTip">提示条文案</label>
+                    <input type="text" id="fieldGuideTip" />
+                    <p class="product-edit-hint">对应 <code>product-xs-guide.html</code> 橙色提示条</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="product-edit-card" id="cardGuideHero" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">说明页头图区</h3>
+                </div>
+                <div class="product-edit-grid">
+                  <div class="form-group">
+                    <label for="fieldGuideTitle">标题</label>
+                    <input type="text" id="fieldGuideTitle" />
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldGuideTag">标签</label>
+                    <input type="text" id="fieldGuideTag" value="购买说明" />
+                  </div>
+                  <div class="form-group form-group--full">
+                    <label for="fieldGuideDesc">简要说明</label>
+                    <textarea class="audit-textarea" id="fieldGuideDesc" rows="2"></textarea>
+                  </div>
+                </div>
+              </section>
+
+              <section class="product-edit-card" id="cardGuideAbout" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">服务说明</h3>
+                </div>
+                <div class="product-edit-grid">
+                  <div class="form-group form-group--full">
+                    <textarea class="audit-textarea" id="fieldGuideAbout" rows="4"></textarea>
+                  </div>
+                </div>
+              </section>
+
+              <section class="product-edit-card" id="cardGuideFlow" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">办理渠道（步骤）</h3>
+                </div>
+                <div class="product-step-list" id="guideSteps"></div>
+              </section>
+
+              <section class="product-edit-card" id="cardGuideMaterials" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">所需材料</h3>
+                </div>
+                <div class="product-edit-grid">
+                  <div class="form-group form-group--full">
+                    <label for="fieldGuideMaterials">材料清单（每行一条）</label>
+                    <textarea class="audit-textarea" id="fieldGuideMaterials" rows="5"></textarea>
+                  </div>
+                  <div class="form-group form-group--full">
+                    <label for="fieldGuideMaterialNote">补充说明</label>
+                    <input type="text" id="fieldGuideMaterialNote" />
+                  </div>
+                </div>
+              </section>
+
+              <section class="product-edit-card" id="cardGuideWarn" hidden>
+                <div class="product-edit-card-head">
+                  <span class="product-edit-card-accent" aria-hidden="true"></span>
+                  <h3 class="product-edit-card-title">温馨提示</h3>
+                </div>
+                <div class="product-edit-grid">
+                  <div class="form-group form-group--full">
+                    <label for="fieldGuideWarn">提示条目（每行一条）</label>
+                    <textarea class="audit-textarea" id="fieldGuideWarn" rows="4"></textarea>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="product-edit-actions" id="formActions" hidden>
+              <button type="submit" class="btn btn-primary">保存配置</button>
+              <a class="btn btn-default" href="product-manage.html">取消</a>
+              <a class="btn-link btn-link-preview" id="previewLink" href="#" target="_blank" rel="noopener">预览小程序效果</a>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var products = {
+        "1": {
+          template: "online-new",
+          name: "新疆CA锁新购",
+          sort: 1,
+          summary: "适用于首次办理、新增CA锁或原锁遗失后重新购买",
+          handleLabel: "需企业认证",
+          shelf: "on",
+          detailTitle: "「新锁」新疆CA锁企业机构数字认证服务",
+          note: "购买前请先完成企业认证，提交订单后按指引办理",
+          courier: "顺丰速运",
+          qtyMax: 3,
+          gallery: [
+            { file: "xjca-new-banner-1.png", desc: "主图 1" },
+            { file: "xjca-new-banner-2.png", desc: "主图 2" },
+            { file: "xjca-new-banner-3.png", desc: "主图 3" }
+          ],
+          details: [
+            { file: "xjca-new-detail-1.png", desc: "详情长图 1" },
+            { file: "xjca-new-detail-2.png", desc: "详情长图 2" }
+          ],
+          preview: "../miniapp/product-detail.html?type=new"
+        },
+        "2": {
+          template: "online-renew",
+          name: "新疆CA锁延续",
+          sort: 2,
+          summary: "适用于已有新疆CA锁，需要延长有效期",
+          handleLabel: "需选择企业和锁号/名称",
+          shelf: "on",
+          detailTitle: "新疆CA锁延续 · 数字证书延期服务",
+          note: "需选择待延续的 CA 锁号/名称，购买数量为几则代表延续几年。",
+          renewPrice: 200,
+          renewMin: 1,
+          renewMax: 5,
+          gallery: [
+            { file: "xjca-renew-banner-1.png", desc: "主图 1" },
+            { file: "xjca-renew-banner-2.png", desc: "主图 2" }
+          ],
+          details: [
+            { file: "xjca-renew-detail-1.png", desc: "详情长图 1" }
+          ],
+          preview: "../miniapp/product-detail.html?type=renew"
+        },
+        "3": {
+          template: "guide",
+          name: "翔晟CA锁新购",
+          sort: 3,
+          summary: "暂不支持在本平台直接购买，可查看办理说明",
+          handleLabel: "说明型服务",
+          shelf: "on",
+          guideTip: "翔晟 CA 锁暂不支持在本平台直接购买，请按下方说明线下办理。",
+          guideTitle: "翔晟CA锁新购",
+          guideTag: "购买说明",
+          guideDesc: "适用于需要办理翔晟 CA 数字证书锁的新购业务。本平台仅提供办理指引，不提供在线下单与支付。",
+          guideAbout: "翔晟 CA 数字证书锁用于特定业务场景下的电子签名、身份认证及数据加密。与新疆 CA 锁属不同类型，请根据实际业务要求选择对应 CA 产品。\n\n在本平台完成企业认证后，可在「企业认证」-「已认证企业」中查看名下已登记的翔晟 CA 锁信息及有效期；新购业务需通过线下渠道办理。",
+          guideSteps: [
+            { title: "确认业务需求", desc: "向业务主管部门、招标代理机构或合作单位确认是否需办理翔晟 CA 锁，并了解具体办理要求。" },
+            { title: "联系翔晟 CA 服务机构", desc: "通过翔晟 CA 官方指定服务网点、授权代理机构或线下窗口咨询新购办理，费用、周期以服务机构公布为准。" },
+            { title: "提交资料并领取 CA 锁", desc: "按服务机构要求提交企业资料，审核通过后完成制证并领取 CA 锁；锁信息将由管理端录入后同步至本平台。" }
+          ],
+          guideMaterials: "企业营业执照（加盖公章）\n法人身份证扫描件（正反面，建议注明用途并加盖公章）\n企业授权书（经办人办理时需提供）\n经办人身份证原件（办理时由经办人本人现场拍摄，无需提前准备扫描件）\n服务机构要求的其他业务材料",
+          guideMaterialNote: "具体材料清单以翔晟 CA 服务机构现场要求为准，与本平台企业认证材料可能有所不同。",
+          guideWarn: "本平台不支持翔晟 CA 锁在线新购、支付及邮寄，请勿在本页尝试下单\n新疆 CA 锁新购、延续业务请返回商品购买页选择对应在线办理服务\n如对办理渠道或锁信息有疑问，可通过下方「咨询客服」联系工作人员",
+          preview: "../miniapp/product-xs-guide.html"
+        }
+      };
+
+      var params = new URLSearchParams(location.search);
+      var isCreate = params.get("mode") === "create";
+      var id = params.get("id") || "1";
+      var product = isCreate ? null : products[id];
+
+      function renderMediaTable(tbody, items) {
+        tbody.innerHTML = items.map(function (item, i) {
+          return (
+            "<tr>" +
+              '<td class="col-num">' + (i + 1) + "</td>" +
+              "<td><code>" + item.file + "</code></td>" +
+              "<td>" + item.desc + "</td>" +
+              '<td class="col-action"><button type="button" class="btn-link" onclick="alert(\'更换图片（演示）\')">更换</button></td>' +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function renderGuideSteps(steps) {
+        var container = document.getElementById("guideSteps");
+        container.innerHTML = steps.map(function (step, i) {
+          return (
+            '<div class="product-step-item">' +
+              '<div class="product-step-item-head">步骤 ' + (i + 1) + '</div>' +
+              '<div class="product-edit-grid">' +
+                '<div class="form-group form-group--full">' +
+                  '<label>步骤标题</label>' +
+                  '<input type="text" value="' + step.title.replace(/"/g, "&quot;") + '" />' +
+                "</div>" +
+                '<div class="form-group form-group--full">' +
+                  '<label>步骤说明</label>' +
+                  '<textarea class="audit-textarea" rows="2">' + step.desc + "</textarea>" +
+                "</div>" +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function showPanels(template) {
+        var online = template === "online-new" || template === "online-renew";
+        var isNew = template === "online-new";
+        var isRenew = template === "online-renew";
+        var isGuide = template === "guide";
+
+        document.getElementById("cardDetail").hidden = !online;
+        document.getElementById("cardSpecs").hidden = !isNew;
+        document.getElementById("cardRenew").hidden = !isRenew;
+        document.getElementById("cardRules").hidden = !online;
+        document.getElementById("courierGroup").hidden = isRenew;
+        document.getElementById("qtyMaxGroup").hidden = !isNew;
+
+        document.getElementById("cardGuideTip").hidden = !isGuide;
+        document.getElementById("cardGuideHero").hidden = !isGuide;
+        document.getElementById("cardGuideAbout").hidden = !isGuide;
+        document.getElementById("cardGuideFlow").hidden = !isGuide;
+        document.getElementById("cardGuideMaterials").hidden = !isGuide;
+        document.getElementById("cardGuideWarn").hidden = !isGuide;
+
+        var typeTag = document.getElementById("typeTag");
+        if (isGuide) {
+          typeTag.textContent = "购买说明";
+          typeTag.className = "product-edit-tag product-edit-tag--guide";
+        } else {
+          typeTag.textContent = "在线办理";
+          typeTag.className = "product-edit-tag";
+        }
+      }
+
+      function fillForm(p) {
+        document.getElementById("pageTitle").textContent = "编辑服务 · " + p.name;
+        document.getElementById("breadcrumbCurrent").textContent = p.name;
+        document.getElementById("pageMeta").hidden = false;
+        document.getElementById("fieldName").value = p.name;
+        document.getElementById("fieldSort").value = p.sort;
+        document.getElementById("fieldSummary").value = p.summary;
+        document.getElementById("fieldHandleLabel").value = p.handleLabel;
+        document.getElementById("fieldShelf").value = p.shelf;
+        document.getElementById("shelfStatus").textContent = p.shelf === "on" ? "已上架" : "已下架";
+        document.getElementById("shelfStatus").className = p.shelf === "on" ? "status-text status-text--success" : "status-text status-text--default";
+        document.getElementById("previewLink").href = p.preview;
+
+        showPanels(p.template);
+
+        if (p.template === "online-new" || p.template === "online-renew") {
+          document.getElementById("fieldDetailTitle").value = p.detailTitle;
+          document.getElementById("fieldNote").value = p.note;
+          renderMediaTable(document.querySelector("#galleryTable tbody"), p.gallery);
+          renderMediaTable(document.querySelector("#detailImagesTable tbody"), p.details);
+          if (p.template === "online-new") {
+            document.getElementById("fieldCourier").value = p.courier;
+            document.getElementById("fieldQtyMax").value = p.qtyMax;
+          }
+          if (p.template === "online-renew") {
+            document.getElementById("fieldRenewPrice").value = p.renewPrice;
+            document.getElementById("fieldRenewMin").value = p.renewMin;
+            document.getElementById("fieldRenewMax").value = p.renewMax;
+          }
+        }
+
+        if (p.template === "guide") {
+          document.getElementById("fieldGuideTip").value = p.guideTip;
+          document.getElementById("fieldGuideTitle").value = p.guideTitle;
+          document.getElementById("fieldGuideTag").value = p.guideTag;
+          document.getElementById("fieldGuideDesc").value = p.guideDesc;
+          document.getElementById("fieldGuideAbout").value = p.guideAbout;
+          document.getElementById("fieldGuideMaterials").value = p.guideMaterials;
+          document.getElementById("fieldGuideMaterialNote").value = p.guideMaterialNote;
+          document.getElementById("fieldGuideWarn").value = p.guideWarn;
+          renderGuideSteps(p.guideSteps);
+        }
+      }
+
+      if (isCreate) {
+        document.getElementById("pageTitle").textContent = "新增服务";
+        document.getElementById("breadcrumbCurrent").textContent = "新增服务";
+        document.getElementById("pageTip").textContent = "请先选择服务类型，再进入对应配置模板。在线办理型支持价格与规格；购买说明型仅维护文案，不涉及支付。";
+        document.getElementById("panelCreate").hidden = false;
+        document.querySelectorAll(".product-type-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var map = { "online-new": "1", "online-renew": "2", "guide": "3" };
+            var tpl = btn.getAttribute("data-template");
+            alert("演示：将基于「" + btn.querySelector("strong").textContent + "」模板创建新服务");
+            location.href = "product-edit.html?id=" + map[tpl] + "&mode=create-draft";
+          });
+        });
+      } else if (!product) {
+        document.getElementById("pageTitle").textContent = "服务不存在";
+        document.getElementById("pageTip").textContent = "未找到对应服务，请返回列表。";
+      } else {
+        document.getElementById("editPanels").hidden = false;
+        document.getElementById("formActions").hidden = false;
+        fillForm(product);
+      }
+
+      document.getElementById("productForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("配置已保存（演示），小程序商品页将同步更新");
+        location.href = "product-manage.html";
+      });
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

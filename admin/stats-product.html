@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>商品销量 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text">
+          <strong>CA锁服务平台</strong>
+          <span>企业 CA 锁业务管理端</span>
+        </div>
+      </div>
+                                                                                          <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-audit-manage.html" class="sidebar-link">订单审核</a>
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="logistics-hub-manage.html" class="sidebar-link">物流管理</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link active">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="sidebar-collapse" aria-label="收起菜单" onclick="alert('菜单收起（演示）')">‹</button>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">商品销量</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">陈管理</span>
+            <span class="topbar-user-meta">管理 · 2026-06-16</span>
+          </div>
+          <div class="topbar-avatar" aria-hidden="true">M</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content page-stats">
+        <div class="stats-role-bar">
+          <span class="stats-role-badge">管理</span>
+          <span class="stats-role-desc">面向管理层的经营分析模块，汇总收入、商品、发票及企业与锁数据；与工作台「运营待办」分离，数据口径与各业务模块一致。</span>
+        </div>
+
+        <div class="filter-bar stats-filter-bar">
+          <div class="filter-form filter-form--row">
+            <div class="filter-item">
+              <label for="periodSelect">统计周期</label>
+              <select id="periodSelect">
+                <option value="month" selected>本月</option>
+                <option value="quarter">本季度</option>
+                <option value="year">本年度</option>
+                <option value="custom">自定义</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="dateStart">开始日期</label>
+              <input type="date" id="dateStart" value="2026-06-01" />
+            </div>
+            <div class="filter-item">
+              <label for="dateEnd">结束日期</label>
+              <input type="date" id="dateEnd" value="2026-06-16" />
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="btn btn-default btn-sm" id="resetBtn">重置</button>
+              <button type="button" class="btn btn-primary btn-sm" id="queryBtn">查询</button>
+              <button type="button" class="btn btn-default btn-sm" id="exportBtn">导出报表</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-intro">
+          <svg class="page-intro-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 10v5M12 8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>按「商品服务配置」中的商品名称与业务类型（新购/延续）汇总；本期仅统计在线成交的新疆 CA 锁订单。翔晟 CA 锁为线下历史业务，累计列保留归档数据。</span>
+        </div>
+
+        <div class="grid-2 stats-grid-2">
+          <div class="panel stats-panel">
+            <div class="stats-panel-head">
+              <h3>订单笔数分布（本期）</h3>
+            </div>
+            <div class="stats-bar-chart" id="orderChart"></div>
+          </div>
+          <div class="panel stats-panel">
+            <div class="stats-panel-head">
+              <h3>收入占比（本期）</h3>
+            </div>
+            <div class="stats-bar-chart" id="revenueChart"></div>
+          </div>
+        </div>
+
+        <div class="content-card content-card--table stats-table-card">
+          <div class="stats-panel-head content-card-section">
+            <h3>商品销量明细</h3>
+            <div class="stats-panel-head-actions">
+              <a class="btn-link" href="stats-overview.html">返回经营概览</a>
+              <a class="btn-link" href="product-manage.html">商品服务配置</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">商品/服务</th>
+                  <th rowspan="2">业务类型</th>
+                  <th colspan="2">订单笔数</th>
+                  <th colspan="2">锁数量（把）</th>
+                  <th rowspan="2">平均单价</th>
+                  <th colspan="2">收入金额</th>
+                  <th rowspan="2">占比</th>
+                </tr>
+                <tr>
+                  <th>本期</th>
+                  <th>累计</th>
+                  <th>本期</th>
+                  <th>累计</th>
+                  <th>本期</th>
+                  <th>累计</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>新疆CA锁新购</td>
+                  <td><span class="biz-tag biz-tag--new">新购</span></td>
+                  <td>11</td>
+                  <td>38</td>
+                  <td>14</td>
+                  <td>52</td>
+                  <td>¥ 530</td>
+                  <td>¥ 7,420</td>
+                  <td>¥ 27,560</td>
+                  <td>57.7%</td>
+                </tr>
+                <tr>
+                  <td>新疆CA锁延续</td>
+                  <td><span class="biz-tag biz-tag--renew">延续</span></td>
+                  <td>7</td>
+                  <td>29</td>
+                  <td>9</td>
+                  <td>41</td>
+                  <td>¥ 777</td>
+                  <td>¥ 5,440</td>
+                  <td>¥ 22,540</td>
+                  <td>42.3%</td>
+                </tr>
+                <tr>
+                  <td>翔晟CA锁新购</td>
+                  <td><span class="biz-tag biz-tag--new">新购</span></td>
+                  <td>0</td>
+                  <td>8</td>
+                  <td>0</td>
+                  <td>12</td>
+                  <td>—</td>
+                  <td>¥ 0</td>
+                  <td>¥ 7,340</td>
+                  <td>0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="stats-table-note">平均单价 = 本期收入 ÷ 本期锁数量；占比仅统计本期有收入的商品/服务。</p>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var products = [
+        { name: "新疆CA锁新购", orders: 11, amount: 7420, pct: 57.7 },
+        { name: "新疆CA锁延续", orders: 7, amount: 5440, pct: 42.3 },
+        { name: "翔晟CA锁新购", orders: 0, amount: 0, pct: 0 }
+      ];
+      var maxOrders = 11;
+
+      document.getElementById("orderChart").innerHTML = products.map(function (p) {
+        var width = maxOrders ? Math.round((p.orders / maxOrders) * 100) : 0;
+        return '<div class="stats-bar-row">' +
+          '<span class="stats-bar-label">' + p.name + '</span>' +
+          '<div class="stats-bar-track"><div class="stats-bar-fill" style="width:' + Math.max(width, p.orders ? 4 : 2) + '%"></div></div>' +
+          '<span class="stats-bar-value">' + p.orders + ' 笔</span>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("revenueChart").innerHTML = products.map(function (p) {
+        return '<div class="stats-bar-row">' +
+          '<span class="stats-bar-label">' + p.name + '</span>' +
+          '<div class="stats-bar-track"><div class="stats-bar-fill" style="width:' + Math.max(p.pct, 2) + '%"></div></div>' +
+          '<span class="stats-bar-value">¥ ' + p.amount.toLocaleString() + ' · ' + p.pct + '%</span>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("queryBtn").addEventListener("click", function () {
+        alert("已按所选周期刷新商品销量数据（演示）");
+      });
+      document.getElementById("exportBtn").addEventListener("click", function () {
+        alert("导出商品销量报表（演示）");
+      });
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        document.getElementById("periodSelect").value = "month";
+        document.getElementById("dateStart").value = "2026-06-01";
+        document.getElementById("dateEnd").value = "2026-06-16";
+      });
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

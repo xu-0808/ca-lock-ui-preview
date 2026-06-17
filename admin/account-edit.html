@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>编辑账号 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text">
+          <strong>CA锁服务平台</strong>
+          <span>企业 CA 锁业务管理端</span>
+        </div>
+      </div>
+                                                <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-audit-manage.html" class="sidebar-link">订单审核</a>
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="logistics-hub-manage.html" class="sidebar-link">物流管理</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link active">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="sidebar-collapse" aria-label="收起菜单" onclick="alert('菜单收起（演示）')">‹</button>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="account-manage.html">账号与权限</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumbCurrent">编辑账号</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">张工</span>
+            <span class="topbar-user-meta">系统管理员 · 2026-06-10 09:00</span>
+          </div>
+          <div class="topbar-avatar" aria-hidden="true">SA</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content page-account-edit">
+        <div class="account-edit-layout">
+          <div class="account-edit-main">
+            <div class="content-card account-edit-card">
+              <h2 class="account-edit-section-title">基本信息</h2>
+              <div class="account-edit-grid">
+                <div class="form-group">
+                  <label for="nameInput">姓名 <span class="required">*</span></label>
+                  <input type="text" id="nameInput" placeholder="请输入姓名" />
+                </div>
+                <div class="form-group">
+                  <label for="phoneInput">手机号 <span class="required">*</span></label>
+                  <input type="tel" id="phoneInput" placeholder="11 位手机号" maxlength="11" />
+                </div>
+                <div class="form-group">
+                  <label for="statusSelect">账号状态</label>
+                  <select id="statusSelect">
+                    <option value="启用">启用</option>
+                    <option value="停用">停用</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="content-card account-edit-card">
+              <h2 class="account-edit-section-title">登录信息</h2>
+              <div class="account-edit-grid">
+                <div class="form-group">
+                  <label for="loginInput">登录账号 <span class="required">*</span></label>
+                  <input type="text" id="loginInput" placeholder="英文字母、数字，创建后不可修改" />
+                  <p class="account-edit-hint" id="loginHint">创建后登录账号不可修改。</p>
+                </div>
+                <div class="form-group" id="passwordGroup">
+                  <label for="passwordInput">初始密码 <span class="required">*</span></label>
+                  <input type="password" id="passwordInput" placeholder="至少 8 位，含字母与数字" />
+                </div>
+              </div>
+            </div>
+
+            <div class="content-card account-edit-card">
+              <h2 class="account-edit-section-title">角色分配</h2>
+              <div class="form-group form-group--full">
+                <label for="roleSelect">岗位角色 <span class="required">*</span></label>
+                <select id="roleSelect">
+                  <option value="">请选择角色</option>
+                  <option value="系统管理员">系统管理员</option>
+                  <option value="事务员1">事务员1</option>
+                  <option value="事务员2">事务员2</option>
+                  <option value="财务">财务</option>
+                  <option value="管理">管理</option>
+                </select>
+                <p class="account-edit-hint">每个账号仅可分配一种角色；权限范围见右侧说明。</p>
+              </div>
+            </div>
+
+            <div class="account-edit-actions">
+              <a class="btn btn-default" href="account-manage.html">取消</a>
+              <button type="button" class="btn btn-primary" id="saveBtn">保存</button>
+            </div>
+          </div>
+
+          <aside class="account-edit-side">
+            <div class="content-card account-role-preview" id="rolePreview">
+              <h3 class="account-role-preview-title">角色权限预览</h3>
+              <p class="account-role-preview-empty" id="previewEmpty">请先选择岗位角色，此处将展示可见菜单与主要操作范围。</p>
+              <div id="previewBody" hidden></div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var isCreate = params.get("mode") === "create";
+      var id = params.get("id");
+
+      var demo = {
+        "1": { name: "张工", login: "admin", phone: "13800001001", role: "系统管理员", status: "启用" },
+        "2": { name: "李事务", login: "staff1", phone: "13800001002", role: "事务员1", status: "启用" },
+        "3": { name: "王办理", login: "staff2", phone: "13800001003", role: "事务员2", status: "启用" },
+        "4": { name: "赵财务", login: "finance", phone: "13800001004", role: "财务", status: "启用" },
+        "5": { name: "陈管理", login: "manager", phone: "13800001005", role: "管理", status: "启用" },
+        "6": { name: "刘离职", login: "staff_old", phone: "13800001006", role: "事务员2", status: "停用" }
+      };
+
+      var roleMeta = {
+        "系统管理员": {
+          tag: "account-role-tag--admin",
+          summary: "技术人员，负责平台配置与账号管理。",
+          menus: ["平台设置 · 商品服务配置", "平台设置 · 账号与权限"],
+          ops: ["商品编辑", "账号增删改", "重置密码"]
+        },
+        "事务员1": {
+          tag: "account-role-tag--t1",
+          summary: "前台事务，审核小程序提交的订单与资料。",
+          menus: ["订单管理 · 订单审核", "管理中心 · 订单台账"],
+          ops: ["资料审核通过/驳回", "订单驳回退款", "订单全景查阅与异常处置"]
+        },
+        "事务员2": {
+          tag: "account-role-tag--t2",
+          summary: "业务办理，制锁、延续与物流打单。",
+          menus: ["订单管理 · 订单办理", "管理中心 · 物流管理"],
+          ops: ["制锁录入", "延续确认", "微信物流助手打单/轨迹"]
+        },
+        "财务": {
+          tag: "account-role-tag--fin",
+          summary: "财务岗位，收款、退款与发票。",
+          menus: ["财务管理 · 收款退款 / 发票管理"],
+          ops: ["收款查阅", "订单退款确认", "发票审核", "开具", "红冲", "发送邮件"]
+        },
+        "管理": {
+          tag: "account-role-tag--mgr",
+          summary: "管理层，经营分析与台账查阅。",
+          menus: ["经营分析（全部子页）", "管理中心 · 订单台账 / 企业台账 / CA锁台账"],
+          ops: ["统计查询", "导出报表", "各业务列表只读查阅"]
+        }
+      };
+
+      var titleEl = document.title;
+      var breadcrumb = document.getElementById("breadcrumbCurrent");
+      var loginInput = document.getElementById("loginInput");
+      var passwordGroup = document.getElementById("passwordGroup");
+      var loginHint = document.getElementById("loginHint");
+
+      if (isCreate) {
+        document.title = "新增账号 - CA锁服务平台管理端";
+        breadcrumb.textContent = "新增账号";
+      } else if (id && demo[id]) {
+        var d = demo[id];
+        document.getElementById("nameInput").value = d.name;
+        document.getElementById("phoneInput").value = d.phone;
+        document.getElementById("loginInput").value = d.login;
+        document.getElementById("roleSelect").value = d.role;
+        document.getElementById("statusSelect").value = d.status;
+        loginInput.readOnly = true;
+        passwordGroup.hidden = true;
+        loginHint.textContent = "登录账号创建后不可修改。如需重置密码，请在列表页操作。";
+      } else if (!isCreate) {
+        breadcrumb.textContent = "编辑账号";
+      }
+
+      function renderPreview(role) {
+        var empty = document.getElementById("previewEmpty");
+        var body = document.getElementById("previewBody");
+        if (!role || !roleMeta[role]) {
+          empty.hidden = false;
+          body.hidden = true;
+          return;
+        }
+        var meta = roleMeta[role];
+        empty.hidden = true;
+        body.hidden = false;
+        body.innerHTML =
+          '<span class="account-role-tag ' + meta.tag + '">' + role + "</span>" +
+          "<p class=\"account-role-preview-desc\">" + meta.summary + "</p>" +
+          "<h4 class=\"account-role-preview-sub\">可见菜单</h4><ul class=\"account-role-preview-list\">" +
+          meta.menus.map(function (m) { return "<li>" + m + "</li>"; }).join("") +
+          "</ul><h4 class=\"account-role-preview-sub\">主要操作</h4><ul class=\"account-role-preview-list\">" +
+          meta.ops.map(function (o) { return "<li>" + o + "</li>"; }).join("") +
+          "</ul><p class=\"account-edit-hint\"><a class=\"btn-link\" href=\"account-manage.html?tab=roles\">查看完整角色权限表</a></p>";
+      }
+
+      document.getElementById("roleSelect").addEventListener("change", function () {
+        renderPreview(this.value);
+      });
+
+      if (document.getElementById("roleSelect").value) {
+        renderPreview(document.getElementById("roleSelect").value);
+      }
+
+      document.getElementById("saveBtn").addEventListener("click", function () {
+        var name = document.getElementById("nameInput").value.trim();
+        var phone = document.getElementById("phoneInput").value.trim();
+        var login = loginInput.value.trim();
+        var role = document.getElementById("roleSelect").value;
+        if (!name || !phone || !role) {
+          alert("请填写姓名、手机号并选择角色。");
+          return;
+        }
+        if (isCreate && (!login || !document.getElementById("passwordInput").value)) {
+          alert("新建账号须填写登录账号与初始密码。");
+          return;
+        }
+        alert("账号已保存（演示）");
+        location.href = "account-manage.html";
+      });
+    })();
+  </script>
+</body>
+</html>

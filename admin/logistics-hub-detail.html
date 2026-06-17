@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>物流详情 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text"><strong>CA锁服务平台</strong><span>企业 CA 锁业务管理端</span></div>
+      </div>
+            <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-audit-manage.html" class="sidebar-link">订单审核</a>
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="logistics-hub-manage.html" class="sidebar-link active">物流管理</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a><span class="breadcrumb-sep">/</span>
+          <a href="logistics-hub-manage.html">物流管理</a><span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumbNo">—</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">王办理</span>
+            <span class="topbar-user-meta">事务员2 · 2026-06-16</span>
+          </div>
+          <div class="topbar-avatar" aria-hidden="true">T2</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content" id="mainContent">
+        <div class="order-detail-summary">
+          <div class="order-detail-summary-top">
+            <div class="order-detail-summary-ident">
+              <p class="order-detail-summary-eyebrow">物流运单</p>
+              <h2 class="order-detail-summary-no" id="orderNo">—</h2>
+              <p class="order-detail-summary-service"><span id="carrierTag">顺丰速运</span> · <span id="waybillNo">—</span></p>
+            </div>
+            <div class="order-detail-summary-actions">
+              <a class="btn btn-default btn-sm" href="logistics-hub-manage.html">返回列表</a>
+              <a class="btn btn-default btn-sm" href="#" id="linkOrder">订单办理</a>
+              <a class="btn btn-default btn-sm" href="#" id="linkHub">订单全景</a>
+            </div>
+          </div>
+          <div class="order-detail-summary-stats">
+            <div class="order-detail-stat-card">
+              <span class="order-detail-stat-card-label">办理企业</span>
+              <span class="order-detail-stat-card-value" id="statEnterprise">—</span>
+            </div>
+            <div class="order-detail-stat-card">
+              <span class="order-detail-stat-card-label">物流状态</span>
+              <span class="order-detail-stat-card-value" id="statPhase">—</span>
+              <span class="order-detail-stat-card-sub" id="statPhaseSub">—</span>
+            </div>
+            <div class="order-detail-stat-card">
+              <span class="order-detail-stat-card-label">收件人</span>
+              <span class="order-detail-stat-card-value" id="statReceiver">—</span>
+              <span class="order-detail-stat-card-sub" id="statMobile">—</span>
+            </div>
+          </div>
+          <div class="order-detail-status-banner" id="statusBanner">
+            <h3 class="order-detail-status-title" id="statusTitle">—</h3>
+            <p class="order-detail-status-desc" id="statusDesc">—</p>
+          </div>
+        </div>
+
+        <div class="order-hub-module" id="notifyModule">
+          <div class="order-hub-module-head">
+            <h2 class="order-hub-module-title">微信服务通知</h2>
+            <span class="status-text status-text--success">已启用</span>
+          </div>
+          <div class="order-hub-module-split">
+            <div class="order-hub-module-pane order-hub-module-pane--view" style="flex:1;max-width:none;">
+              <div class="order-hub-module-pane-body">
+                <ul class="logistics-notify-list" id="notifyList"></ul>
+                <p class="stats-note">用户通过小程序支付下单后，微信物流助手在揽件、派件、签收/异常节点向用户 OpenID 推送服务通知；小程序内可调用物流组件查看详情。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-hub-module">
+          <div class="order-hub-module-head">
+            <h2 class="order-hub-module-title">运单信息</h2>
+            <span class="status-text" id="modulePhase">—</span>
+          </div>
+          <div class="order-hub-module-split">
+            <div class="order-hub-module-pane order-hub-module-pane--view">
+              <div class="order-hub-module-pane-head">
+                <span class="order-detail-zone-badge order-detail-zone-badge--info">查阅</span>
+                <span class="order-hub-module-pane-desc">订单、收件与微信物流助手运单</span>
+              </div>
+              <div class="order-hub-module-pane-body">
+                <div class="audit-block audit-block--compact audit-block--flat" id="infoWrap"></div>
+              </div>
+            </div>
+            <div class="order-hub-module-pane order-hub-module-pane--work">
+              <div class="order-hub-module-pane-head">
+                <span class="order-detail-zone-badge">办理</span>
+                <span class="order-hub-module-pane-desc" id="actionDesc">—</span>
+              </div>
+              <div class="order-hub-module-pane-body invoice-handle-body" id="actionBody"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-hub-module" id="trackModule">
+          <div class="order-hub-module-head">
+            <h2 class="order-hub-module-title">物流轨迹</h2>
+            <span class="stats-note">由微信 path/get 或运力回传同步</span>
+          </div>
+          <div class="order-hub-module-pane-body ent-detail-section-body--padded">
+            <ul class="logistics-track-list" id="trackList"></ul>
+            <p class="order-hub-module-empty" id="trackEmpty" hidden>尚未生成运单，暂无轨迹。</p>
+          </div>
+        </div>
+      </main>
+      <main class="content" id="notFound" hidden>
+        <div class="content-card" style="padding:40px;text-align:center;">
+          <p style="margin-bottom:12px;color:#666;">运单不存在或编号有误</p>
+          <a class="btn btn-default btn-sm" href="logistics-hub-manage.html">返回列表</a>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var shipments = {
+        "1": {
+          orderId: "1", hubId: "1", no: "DD20260605001", enterprise: "乌鲁木齐恒远建筑有限公司",
+          receiver: "王五", mobile: "13790129012", wxOpenId: "oMn7oP8qR9sT0uV1wX2yZ3aB4",
+          address: "新疆乌鲁木齐市天山区人民路 88 号", sku: "新疆CA锁新购 · 新锁含一年服务费",
+          phase: "pending", phaseLabel: "待打单", deliveryId: "SF", deliveryName: "顺丰速运",
+          waybillId: null, wxOrderId: null, addOrderAt: null, printedAt: null,
+          track: [], notify: []
+        },
+        "2": {
+          orderId: "2", hubId: "2", no: "DD20260603002", enterprise: "新疆天山建设工程有限公司",
+          receiver: "张三", mobile: "13812341234", wxOpenId: "oXk8m2aB3cD4eF5gH6iJ7kL8",
+          address: "新疆乌鲁木齐市水磨沟区红光山路 168 号", sku: "新疆CA锁新购 · 新锁含三年服务费",
+          phase: "transit", phaseLabel: "运输中", deliveryId: "SF", deliveryName: "顺丰速运",
+          waybillId: "SF1324567890123", wxOrderId: "wx_log_202606031016001",
+          addOrderAt: "2026-06-04 14:28", printedAt: "2026-06-04 14:35", pickedAt: "2026-06-04 16:30",
+          track: [
+            { time: "2026-06-04 16:30", text: "顺丰速运已揽收", done: true },
+            { time: "2026-06-05 08:12", text: "快件到达【乌鲁木齐转运中心】", done: true, active: true },
+            { time: "", text: "派送中", done: false },
+            { time: "", text: "已签收", done: false }
+          ],
+          notify: [
+            { type: "已揽件", time: "2026-06-04 16:35", sent: true },
+            { type: "派件中", time: "—", sent: false },
+            { type: "已签收", time: "—", sent: false }
+          ]
+        },
+        "3": {
+          orderId: "6", hubId: "6", no: "DD20260607001", enterprise: "新疆西域交通建设集团有限公司",
+          receiver: "赵六", mobile: "13699887766", wxOpenId: "oAb1cD2eF3gH4iJ5kL6mN7oP8",
+          address: "新疆乌鲁木齐市新市区北京南路 200 号", sku: "新疆CA锁新购 · 新锁含三年服务费",
+          phase: "pending", phaseLabel: "待打单", deliveryId: "SF", deliveryName: "顺丰速运",
+          waybillId: null, wxOrderId: null, track: [], notify: []
+        },
+        "4": {
+          orderId: "8", hubId: "1", no: "DD20260608004", enterprise: "新疆昆仑市政工程有限公司",
+          receiver: "李四", mobile: "13956785678", wxOpenId: "oPq3rS4tU5vW6xY7zA8bC9dE0",
+          address: "新疆乌鲁木齐市沙依巴克区友好路 66 号", sku: "新疆CA锁新购",
+          phase: "pickup", phaseLabel: "待揽收", deliveryId: "SF", deliveryName: "顺丰速运",
+          waybillId: "SF1324999888777", wxOrderId: "wx_log_202606080942002",
+          addOrderAt: "2026-06-08 10:05", printedAt: "2026-06-08 10:12",
+          track: [{ time: "2026-06-08 10:12", text: "电子面单已生成，待快递员揽收", done: true, active: true }],
+          notify: [{ type: "已揽件", time: "—", sent: false }]
+        },
+        "5": {
+          orderId: "3", hubId: "3", no: "DD20260528001", enterprise: "新疆昆仑市政工程有限公司",
+          receiver: "李四", mobile: "13956785678", wxOpenId: "oPq3rS4tU5vW6xY7zA8bC9dE0",
+          address: "新疆乌鲁木齐市沙依巴克区友好路 66 号", sku: "新疆CA锁新购",
+          phase: "signed", phaseLabel: "已签收", deliveryId: "SF", deliveryName: "顺丰速运",
+          waybillId: "SF1324987654321", wxOrderId: "wx_log_202605281102003",
+          addOrderAt: "2026-05-29 09:00", printedAt: "2026-05-29 09:08", pickedAt: "2026-05-29 10:20",
+          signedAt: "2026-05-30 14:08",
+          track: [
+            { time: "2026-05-29 10:20", text: "顺丰速运已揽收", done: true },
+            { time: "2026-05-29 18:40", text: "快件运输中", done: true },
+            { time: "2026-05-30 09:15", text: "快件派送中", done: true },
+            { time: "2026-05-30 14:08", text: "快件已签收", done: true, active: true }
+          ],
+          notify: [
+            { type: "已揽件", time: "2026-05-29 10:25", sent: true },
+            { type: "派件中", time: "2026-05-30 09:20", sent: true },
+            { type: "已签收", time: "2026-05-30 14:10", sent: true }
+          ]
+        }
+      };
+
+      var id = new URLSearchParams(location.search).get("id") || "2";
+      var s = shipments[id];
+      if (!s) {
+        document.getElementById("mainContent").hidden = true;
+        document.getElementById("notFound").hidden = false;
+        return;
+      }
+
+      document.getElementById("breadcrumbNo").textContent = s.waybillId || s.no;
+      document.getElementById("orderNo").textContent = s.no;
+      document.getElementById("waybillNo").textContent = s.waybillId || "待生成运单";
+      document.getElementById("carrierTag").textContent = s.deliveryName;
+      document.getElementById("statEnterprise").textContent = s.enterprise;
+      document.getElementById("statPhase").textContent = s.phaseLabel;
+      document.getElementById("statPhaseSub").textContent = s.deliveryId ? "运力 " + s.deliveryId : "—";
+      document.getElementById("statReceiver").textContent = s.receiver;
+      document.getElementById("statMobile").textContent = s.mobile;
+      document.getElementById("modulePhase").textContent = s.phaseLabel;
+      document.getElementById("linkOrder").href = "order-detail.html?id=" + s.orderId;
+      document.getElementById("linkHub").href = "order-hub-detail.html?id=" + s.hubId;
+
+      var banner = document.getElementById("statusBanner");
+      if (s.phase === "signed") {
+        banner.className = "order-detail-status-banner order-detail-status-banner--success";
+        document.getElementById("statusTitle").textContent = "快件已签收";
+        document.getElementById("statusDesc").textContent = "微信已推送签收通知；订单将自动完成。";
+      } else if (s.phase === "transit") {
+        banner.className = "order-detail-status-banner order-detail-status-banner--pending";
+        document.getElementById("statusTitle").textContent = "运输中";
+        document.getElementById("statusDesc").textContent = "轨迹由微信物流助手 path 接口同步；揽收/派件/签收节点会推送用户服务通知。";
+      } else if (s.phase === "pickup") {
+        document.getElementById("statusTitle").textContent = "待揽收";
+        document.getElementById("statusDesc").textContent = "面单已打印，请粘贴至货物并等待顺丰上门揽收扫描。";
+      } else {
+        document.getElementById("statusTitle").textContent = "待生成运单";
+        document.getElementById("statusDesc").textContent = "制锁完成后，调用 addOrder 生成电子面单并获取运单号。";
+      }
+
+      var info =
+        "<div class=\"audit-subtitle\">关联订单</div><dl class=\"audit-dl audit-dl--2col\">" +
+        "<dt>订单编号</dt><dd>" + s.no + "</dd>" +
+        "<dt>商品</dt><dd>" + s.sku + "</dd>" +
+        "<dt>办理企业</dt><dd>" + s.enterprise + "</dd></dl>" +
+        "<div class=\"audit-subtitle\">收件信息</div><dl class=\"audit-dl audit-dl--2col\">" +
+        "<dt>收件人</dt><dd>" + s.receiver + "</dd>" +
+        "<dt>手机号</dt><dd>" + s.mobile + "</dd>" +
+        "<dt>详细地址</dt><dd>" + s.address + "</dd>" +
+        '<dt>用户 OpenID</dt><dd class="col-code">' + s.wxOpenId + "</dd></dl>" +
+        "<div class=\"audit-subtitle\">微信物流助手运单</div><dl class=\"audit-dl audit-dl--2col\">" +
+        "<dt>运力公司</dt><dd>" + s.deliveryName + "（" + s.deliveryId + "）</dd>" +
+        "<dt>运单号</dt><dd class=\"col-code\">" + (s.waybillId || "—") + "</dd>" +
+        "<dt>物流助手 order_id</dt><dd class=\"col-code\">" + (s.wxOrderId || "—") + "</dd>" +
+        (s.addOrderAt ? "<dt>下单时间</dt><dd>" + s.addOrderAt + "</dd>" : "") +
+        (s.printedAt ? "<dt>面单打印</dt><dd>" + s.printedAt + "</dd>" : "") +
+        (s.pickedAt ? "<dt>揽收时间</dt><dd>" + s.pickedAt + "</dd>" : "") +
+        (s.signedAt ? "<dt>签收时间</dt><dd>" + s.signedAt + "</dd>" : "") +
+        "</dl>";
+      document.getElementById("infoWrap").innerHTML = info;
+
+      var notifyTypes = ["已揽件", "派件中", "已签收", "运单异常"];
+      var notifyHtml = notifyTypes.map(function (type) {
+        var item = (s.notify || []).find(function (n) { return n.type === type; });
+        var sent = item && item.sent;
+        var time = item && item.time ? item.time : "—";
+        return "<li class=\"logistics-notify-item" + (sent ? " is-sent" : "") + "\">" +
+          "<span class=\"logistics-notify-type\">" + type + "</span>" +
+          "<span class=\"status-text " + (sent ? "status-text--success" : "status-text--muted") + "\">" +
+          (sent ? "已推送 " + time : "待触发") + "</span></li>";
+      }).join("");
+      document.getElementById("notifyList").innerHTML = notifyHtml;
+
+      var trackList = document.getElementById("trackList");
+      var trackEmpty = document.getElementById("trackEmpty");
+      if (s.track && s.track.length) {
+        trackList.innerHTML = s.track.map(function (t) {
+          return "<li class=\"logistics-track-item" + (t.active ? " is-active" : "") + (t.done ? "" : " is-pending") + "\">" +
+            "<span class=\"logistics-track-status\">" + t.text + "</span>" +
+            (t.time ? "<span class=\"logistics-track-time\">" + t.time + "</span>" : "") +
+            "</li>";
+        }).join("");
+        trackEmpty.hidden = true;
+      } else {
+        trackList.innerHTML = "";
+        trackEmpty.hidden = false;
+      }
+
+      var actionBody = document.getElementById("actionBody");
+      var actionDesc = document.getElementById("actionDesc");
+      if (s.phase === "pending") {
+        actionDesc.textContent = "生成运单 / 打印面单";
+        actionBody.innerHTML =
+          '<p class="stats-note">调用 <strong>addOrder</strong> 向顺丰申请电子面单；成功后订单状态变为「已邮寄」，并回写运单号。</p>' +
+          '<div class="order-workflow-actions">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btnAddOrder">生成运单</button>' +
+          "</div>";
+        document.getElementById("btnAddOrder").addEventListener("click", function () {
+          if (!confirm("确认调用微信物流助手生成运单？")) return;
+          alert("addOrder 成功（演示），运单号 SF1325" + Date.now().toString().slice(-10));
+          location.href = "logistics-hub-detail.html?id=4";
+        });
+      } else if (s.phase === "pickup") {
+        actionDesc.textContent = "打印 / 取消运单";
+        actionBody.innerHTML =
+          '<div class="order-workflow-actions" style="margin-bottom:12px;">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btnPrint">打印电子面单</button>' +
+          '<button type="button" class="btn btn-default btn-sm" id="btnReprint">重新打印</button>' +
+          "</div>" +
+          '<p class="stats-note">揽收前可调用 <strong>order/cancel</strong> 取消运单（演示）。</p>' +
+          '<button type="button" class="btn btn-default btn-sm btn-link--danger" id="btnCancel">取消运单</button>';
+        document.getElementById("btnPrint").addEventListener("click", function () {
+          alert("getOrder 拉取面单并打印（演示）");
+        });
+        document.getElementById("btnReprint").addEventListener("click", function () {
+          alert("重新打印面单（演示）");
+        });
+        document.getElementById("btnCancel").addEventListener("click", function () {
+          if (!confirm("确认取消该运单？仅未揽收运单可取消。")) return;
+          alert("order/cancel 成功（演示）");
+          location.href = "logistics-hub-manage.html?tab=pending";
+        });
+      } else if (s.phase === "transit") {
+        actionDesc.textContent = "同步轨迹 / 异常标注";
+        actionBody.innerHTML =
+          '<div class="order-workflow-actions" style="margin-bottom:12px;">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btnRefreshPath">刷新轨迹</button>' +
+          "</div>" +
+          '<div class="form-group"><label for="logisticsNote">内部标注</label>' +
+          '<textarea class="audit-textarea" id="logisticsNote" rows="2" placeholder="如：客户要求改地址、暂缓派送等"></textarea></div>' +
+          '<p class="stats-note">物流拦截请至 <a class="btn-link" href="order-hub-detail.html?id=' + s.hubId + '#logisticsModule">订单全景 · 物流</a> 办理。</p>' +
+          '<button type="button" class="btn btn-default btn-sm" id="btnSaveNote">保存标注</button>';
+        document.getElementById("btnRefreshPath").addEventListener("click", function () {
+          alert("path/get 已同步最新轨迹（演示）");
+          location.reload();
+        });
+        document.getElementById("btnSaveNote").addEventListener("click", function () {
+          alert("标注已保存（演示）");
+        });
+      } else {
+        actionDesc.textContent = "已完成";
+        actionBody.innerHTML =
+          '<p class="order-workflow-done-note">快件已签收，物流流程结束。如需异常处置请至订单全景。</p>' +
+          '<a class="btn btn-default btn-sm" href="order-hub-detail.html?id=' + s.hubId + '">订单全景</a>';
+      }
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

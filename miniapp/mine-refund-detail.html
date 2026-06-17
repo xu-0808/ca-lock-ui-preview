@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>退款记录 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow page-refund-detail">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="mine-orders.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title">退款记录</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <section class="order-status-banner order-status-banner--refunded" id="statusBanner">
+        <h2 class="order-status-title" id="statusTitle">已退款</h2>
+        <p class="order-status-desc" id="statusDesc">款项已原路退回您的微信支付账户</p>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">退款信息</h2>
+        <dl class="order-summary">
+          <dt>退款单号</dt>
+          <dd id="detailNo">—</dd>
+          <dt>退款金额</dt>
+          <dd id="detailAmount" class="order-summary-price">—</dd>
+          <dt>退款时间</dt>
+          <dd id="detailTime">—</dd>
+          <dt>退款原因</dt>
+          <dd id="detailReason">—</dd>
+          <dt>开票状态</dt>
+          <dd id="detailInvoice">—</dd>
+        </dl>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">关联订单</h2>
+        <dl class="order-summary">
+          <dt>订单编号</dt>
+          <dd id="detailOrderNo">—</dd>
+          <dt>办理企业</dt>
+          <dd id="detailEnterprise">—</dd>
+          <dt>业务状态</dt>
+          <dd id="detailBizStatus">—</dd>
+        </dl>
+        <div class="order-detail-actions" style="margin-top:12px">
+          <a class="btn btn-outline" id="linkOrder" href="mine-orders.html">查看订单详情</a>
+        </div>
+      </section>
+
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">路径示例：../assets/ui-reference/退款记录.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var refunds = {
+        "1": {
+          no: "TK20260605001", orderId: "1", orderNo: "DD20260605001",
+          enterprise: "乌鲁木齐恒远建筑有限公司", amount: 430,
+          reason: "重复下单，业务未开始",
+          refundedAt: "2026-06-06 10:35", invoice: "未开票", bizStatus: "办理中（已退款）"
+        },
+        "2": {
+          no: "TK20260528001", orderId: "3", orderNo: "DD20260528001",
+          enterprise: "新疆昆仑市政工程有限公司", amount: 430,
+          reason: "客户协商退费，误购",
+          refundedAt: "2026-05-29 16:20", invoice: "已开票（已红冲）", bizStatus: "已完成（已退款）"
+        }
+      };
+
+      var id = new URLSearchParams(location.search).get("id") || "2";
+      var refund = refunds[id] || refunds["2"];
+
+      document.getElementById("detailNo").textContent = refund.no;
+      document.getElementById("detailAmount").textContent = "¥" + refund.amount.toFixed(2);
+      document.getElementById("detailTime").textContent = refund.refundedAt;
+      document.getElementById("detailReason").textContent = refund.reason;
+      document.getElementById("detailInvoice").textContent = refund.invoice;
+      document.getElementById("detailOrderNo").textContent = refund.orderNo;
+      document.getElementById("detailEnterprise").textContent = refund.enterprise;
+      document.getElementById("detailBizStatus").textContent = refund.bizStatus;
+      document.getElementById("linkOrder").href = "mine-order-detail.html?id=" + refund.orderId;
+    })();
+  </script>
+</body>
+</html>

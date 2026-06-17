@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CA锁台账 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text">
+          <strong>CA锁服务平台</strong>
+          <span>企业 CA 锁业务管理端</span>
+        </div>
+      </div>
+                                                                                          <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-audit-manage.html" class="sidebar-link">订单审核</a>
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="logistics-hub-manage.html" class="sidebar-link">物流管理</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link active">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="sidebar-collapse" aria-label="收起菜单" onclick="alert('菜单收起（演示）')">‹</button>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">CA锁台账</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">管理员</span>
+            <span class="topbar-user-meta">CA锁服务平台 · 2026-06-08 09:30</span>
+          </div>
+          <div class="topbar-avatar" aria-hidden="true">A</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content page-lock-manage">
+        <div class="stat-grid">
+          <div class="stat-card stat-card--total">
+            <div class="label">全部锁</div>
+            <div class="value">8</div>
+          </div>
+          <div class="stat-card stat-card--success">
+            <div class="label">正常</div>
+            <div class="value">4</div>
+          </div>
+          <div class="stat-card stat-card--warning">
+            <div class="label">即将到期</div>
+            <div class="value">2</div>
+          </div>
+          <div class="stat-card stat-card--danger">
+            <div class="label">已过期</div>
+            <div class="value">1</div>
+          </div>
+          <div class="stat-card stat-card--default">
+            <div class="label">已停用</div>
+            <div class="value">1</div>
+          </div>
+        </div>
+
+        <div class="page-notice">
+          <svg class="page-notice-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 10v5M12 8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>用于全局检索与维护企业 CA 锁台账。新疆 CA 锁一般由新购/延续订单自动生成；翔晟 CA 锁及历史数据可通过后台录入补录。</span>
+        </div>
+
+        <div class="page-action-banner">
+          <div class="page-action-banner-main">
+            <div class="page-action-banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="7" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 11h6M9 14h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 7V5.5A1.5 1.5 0 019.5 4h5A1.5 1.5 0 0116 5.5V7" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <div class="page-action-banner-text">
+              <h3>CA入库</h3>
+              <p>除订单自动生成等特殊情况外，可在此对 CA 锁库独立进行新增入库与延续登记；下方列表支持检索、查看轨迹及维护启用/停用。</p>
+            </div>
+          </div>
+          <div class="page-action-banner-actions">
+            <a class="btn btn-accent" href="lock-add.html">+ 新增 CA 锁</a>
+            <a class="btn btn-primary" href="lock-renew.html">延续 CA</a>
+          </div>
+        </div>
+
+        <div class="list-page-stack">
+          <div class="filter-bar">
+            <div class="filter-form filter-form--ref">
+              <div class="filter-item filter-item--search">
+                <div class="filter-search">
+                  <input type="text" placeholder="请输入企业名称 / 锁号或名称" />
+                  <button type="button" class="filter-search-btn" aria-label="搜索" onclick="alert('查询')">
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="filter-item">
+                <label>CA类型</label>
+                <select>
+                  <option value="">请选择</option>
+                  <option>新疆CA</option>
+                  <option>翔晟CA</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label>锁状态</label>
+                <select>
+                  <option value="">请选择</option>
+                  <option>正常</option>
+                  <option>即将到期</option>
+                  <option>已过期</option>
+                  <option>已停用</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label>到期时间</label>
+                <input type="date" />
+              </div>
+              <div class="filter-actions">
+                <button type="button" class="btn btn-default btn-sm" onclick="alert('已重置')">重置</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="alert('查询')">查询</button>
+              </div>
+            </div>
+          </div>
+          <div class="content-card content-card--table">
+          <div class="table-wrap">
+            <table class="data-table data-table--ref">
+              <thead>
+                <tr>
+                  <th class="col-index">序号</th>
+                  <th>CA锁号/名称</th>
+                  <th>企业名称</th>
+                  <th>CA类型</th>
+                  <th>有效期</th>
+                  <th>状态</th>
+                  <th>初始来源</th>
+                  <th>更新时间</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="lockTableBody"></tbody>
+            </table>
+          </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var lockStatusClass = {
+        "正常": "success",
+        "即将到期": "warning",
+        "已过期": "danger",
+        "已停用": "default"
+      };
+
+      var locks = [
+        { id: "1", no: "新疆天山建设工程有限公司482916", enterprise: "新疆天山建设工程有限公司", creditCode: "91650100MA771234501", type: "新疆CA", validStart: "2024-08-01", validEnd: "2026-07-15", status: "即将到期", source: "订单生成", updatedAt: "2026-05-20 09:31" },
+        { id: "2", no: "新疆天山建设工程有限公司719403", enterprise: "新疆天山建设工程有限公司", creditCode: "91650100MA771234501", type: "新疆CA", validStart: "2024-11-01", validEnd: "2026-10-31", status: "正常", source: "订单生成", updatedAt: "2026-06-03 10:16" },
+        { id: "3", no: "乌鲁木齐恒远建筑有限公司637182", enterprise: "乌鲁木齐恒远建筑有限公司", creditCode: "91650100MA772345602", type: "新疆CA", validStart: "2023-06-01", validEnd: "2027-05-31", status: "正常", source: "订单生成", updatedAt: "2023-06-03 11:40" },
+        { id: "4", no: "83620417", enterprise: "乌鲁木齐恒远建筑有限公司", creditCode: "91650100MA772345602", type: "翔晟CA", validStart: "2023-03-01", validEnd: "2027-02-28", status: "正常", source: "历史导入", updatedAt: "2023-03-05 14:20" },
+        { id: "5", no: "新疆昆仑市政工程有限公司291648", enterprise: "新疆昆仑市政工程有限公司", creditCode: "91650100MA773001001", type: "新疆CA", validStart: "2025-05-10", validEnd: "2026-07-10", status: "即将到期", source: "订单生成", updatedAt: "2026-05-28 11:02" },
+        { id: "6", no: "新疆天山建设工程有限公司058271", enterprise: "新疆天山建设工程有限公司", creditCode: "91650100MA771234501", type: "新疆CA", validStart: "2022-01-01", validEnd: "2024-12-31", status: "已停用", source: "后台录入", updatedAt: "2026-03-10 16:00" },
+        { id: "7", no: "新疆昆仑市政工程有限公司503782", enterprise: "新疆昆仑市政工程有限公司", creditCode: "91650100MA773001001", type: "新疆CA", validStart: "2025-06-01", validEnd: "2027-05-31", status: "正常", source: "订单生成", updatedAt: "2025-06-03 09:18" },
+        { id: "8", no: "新疆天山建设工程有限公司126405", enterprise: "新疆天山建设工程有限公司", creditCode: "91650100MA771234501", type: "新疆CA", validStart: "2024-06-01", validEnd: "2025-05-31", status: "已过期", source: "后台录入", updatedAt: "2025-05-31 23:59" }
+      ];
+
+      function sortLocks(list) {
+        return list.slice().sort(function (a, b) {
+          return b.updatedAt.localeCompare(a.updatedAt);
+        });
+      }
+
+      function resolveStatusAfterEnable(validEnd) {
+        var today = new Date("2026-06-15");
+        var end = new Date(validEnd);
+        if (end < today) return "已过期";
+        var daysLeft = Math.ceil((end - today) / 86400000);
+        if (daysLeft <= 30) return "即将到期";
+        return "正常";
+      }
+
+      function renderTable() {
+        document.getElementById("lockTableBody").innerHTML = sortLocks(locks).map(function (lock, index) {
+          var canDisable = lock.status === "正常" || lock.status === "即将到期" || lock.status === "已过期";
+          var canEnable = lock.status === "已停用";
+          return (
+            "<tr>" +
+              '<td class="col-index">' + (index + 1) + "</td>" +
+              '<td><div class="cell-primary">' + lock.no + "</div></td>" +
+              '<td><div class="cell-primary">' + lock.enterprise + '</div><div class="cell-sub">' + lock.creditCode + "</div></td>" +
+              "<td>" + lock.type + "</td>" +
+              "<td>" + lock.validStart + " 至<br>" + lock.validEnd + "</td>" +
+              '<td><span class="status-text status-text--' + lockStatusClass[lock.status] + '">' + lock.status + "</span></td>" +
+              "<td>" + lock.source + "</td>" +
+              "<td>" + lock.updatedAt + "</td>" +
+              '<td class="col-actions">' +
+                '<div class="table-actions">' +
+                  '<a class="btn-link" href="lock-detail.html?id=' + lock.id + '">查看</a>' +
+                  '<a class="btn-link" href="lock-renew.html?lockId=' + lock.id + '">延续</a>' +
+                  (canDisable ? '<button type="button" class="btn-link btn-link--danger" data-disable-id="' + lock.id + '">停用</button>' : "") +
+                  (canEnable ? '<button type="button" class="btn-link" data-enable-id="' + lock.id + '">启用</button>' : "") +
+                "</div>" +
+              "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      renderTable();
+
+      document.getElementById("lockTableBody").addEventListener("click", function (e) {
+        var disableBtn = e.target.closest("[data-disable-id]");
+        if (disableBtn) {
+          var lock = locks.find(function (l) { return l.id === disableBtn.getAttribute("data-disable-id"); });
+          if (!lock) return;
+          if (!confirm("确认停用「" + lock.no + "」？停用后该锁将不可用于办理业务。")) return;
+          lock.status = "已停用";
+          lock.updatedAt = "2026-06-15 09:30";
+          renderTable();
+          alert("已停用（演示）");
+          return;
+        }
+        var enableBtn = e.target.closest("[data-enable-id]");
+        if (!enableBtn) return;
+        var lockToEnable = locks.find(function (l) { return l.id === enableBtn.getAttribute("data-enable-id"); });
+        if (!lockToEnable) return;
+        if (!confirm("确认启用「" + lockToEnable.no + "」？启用后将按有效期恢复为正常、即将到期或已过期。")) return;
+        lockToEnable.status = resolveStatusAfterEnable(lockToEnable.validEnd);
+        lockToEnable.updatedAt = "2026-06-15 09:30";
+        renderTable();
+        alert("已启用，当前状态为「" + lockToEnable.status + "」（演示）");
+      });
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>填写办理信息 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="product-detail.html?type=new" id="navBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title" id="pageTitle">新疆CA锁新购</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <a class="guide-entry-card guide-entry-card--compact" id="applyGuideEntry" href="product-apply-guide.html?type=new&from=apply">
+        <span class="guide-entry-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="guide-entry-card-main">
+          <strong>不确定要准备哪些材料？</strong>
+          <span>查看办理资料准备指南</span>
+        </span>
+        <svg class="guide-entry-card-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="form-intro" id="formIntro">请填写企业信息与法人信息并上传证明材料，再由经办人本人按提示拍摄身份证并确认身份，最后完成支付。须经办人本人操作购买，每次购买均需提交一套资料。</p>
+
+      <section class="form-section" id="orderSummarySection">
+        <h2 class="form-section-title">订单信息</h2>
+        <dl class="order-summary">
+          <dt id="summarySkuLabel">商品规格</dt>
+          <dd id="summarySku">—</dd>
+          <dt id="summaryShippingLabel">配送方式</dt>
+          <dd id="summaryShipping">—</dd>
+          <dt id="summaryAddressLabel">收货地址</dt>
+          <dd id="summaryAddress">—</dd>
+          <dt id="summaryQtyLabel">办理数量</dt>
+          <dd id="summaryQty">—</dd>
+          <dt>订单金额</dt>
+          <dd id="summaryPrice" class="order-summary-price">—</dd>
+        </dl>
+        <p class="form-hint" id="orderSummaryHint">商品规格、地址与数量已在商品页选择，如需修改请返回上一页。</p>
+      </section>
+
+      <section class="form-section apply-lock-panel" id="lockSection" hidden>
+        <h2 class="form-section-title">延续 CA 锁信息</h2>
+        <div class="form-field">
+          <div class="form-label-row">
+            <label class="form-label" for="lockNoInput">CA锁号/名称<span class="required">*</span></label>
+            <button type="button" class="btn-text-link" id="lockNoExampleBtn">查询示例</button>
+          </div>
+          <input class="form-input" id="lockNoInput" type="text" placeholder="请输入需延续的新疆 CA 锁号或名称" />
+        </div>
+        <p class="form-hint">请填写需办理延续的具体锁号/名称，工作人员审核资料时将一并核对。</p>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">企业基本信息</h2>
+        <div class="form-field">
+          <label class="form-label" for="corpName">企业名称<span class="required">*</span></label>
+          <input class="form-input" id="corpName" type="text" placeholder="请输入营业执照上的企业全称" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="creditCode">统一社会信用代码<span class="required">*</span></label>
+          <input class="form-input" id="creditCode" type="text" placeholder="请输入18位统一社会信用代码" maxlength="18" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label class="form-label" for="legalName">法人姓名<span class="required">*</span></label>
+            <input class="form-input" id="legalName" type="text" placeholder="请输入法人姓名" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="legalMobile">法人手机号<span class="required">*</span></label>
+            <input class="form-input" id="legalMobile" type="tel" placeholder="请输入11位手机号" maxlength="11" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="legalIdNo">法人身份证号<span class="required">*</span></label>
+          <input class="form-input" id="legalIdNo" type="text" placeholder="请输入法人18位身份证号" maxlength="18" />
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">证明材料</h2>
+        <div class="upload-grid">
+          <div class="upload-item">
+            <div class="upload-item-head">
+              <span class="upload-item-title">企业营业执照盖章扫描件<span class="required">*</span></span>
+            </div>
+            <p class="upload-item-desc">上传加盖企业公章的营业执照扫描件或清晰照片。</p>
+            <div class="upload-item-foot">
+              <button type="button" class="btn-upload" onclick="alert('选择营业执照盖章扫描件')">点击上传</button>
+            </div>
+          </div>
+          <div class="upload-item">
+            <div class="upload-item-head">
+              <span class="upload-item-title">法人身份证扫描件<span class="required">*</span></span>
+            </div>
+            <p class="upload-item-desc">上传法人身份证正反面扫描件或清晰照片，建议注明「仅用于新疆 CA 锁业务办理使用」并加盖企业公章。</p>
+            <div class="upload-item-foot">
+              <button type="button" class="btn-upload" onclick="alert('选择法人身份证扫描件')">点击上传</button>
+              <button type="button" class="btn-upload-outline" id="legalIdExampleBtn">查看示例</button>
+            </div>
+          </div>
+          <div class="upload-item">
+            <div class="upload-item-head">
+              <span class="upload-item-title">企业授权书<span class="required">*</span></span>
+            </div>
+            <p class="upload-item-desc">下载模板填写并加盖企业公章后上传扫描件。</p>
+            <div class="upload-item-foot">
+              <button type="button" class="btn-upload" onclick="alert('选择企业授权书')">点击上传</button>
+              <button type="button" class="btn-upload-outline" onclick="alert('下载授权书模板（演示）')">下载模板</button>
+            </div>
+          </div>
+        </div>
+        <p class="form-hint">经办人身份证将在下方拍摄采集，无需在此重复上传。资料随本订单一并提交，工作人员审核通过后进入制锁/办理环节。</p>
+      </section>
+
+      <section class="form-section handler-verify-section">
+        <h2 class="form-section-title">经办人信息</h2>
+        <p class="form-hint">须经办人本人操作购买。请按顺序打开相机拍摄身份证正反面，再拍摄本人正面照；<strong>不支持从相册选取照片</strong>。为保障企业锁安全，系统将比对现场照片与身份证人像，确认是否为经办人本人。</p>
+
+        <ol class="handler-verify-progress" id="handlerVerifyProgress" aria-label="经办人核验进度">
+          <li class="is-active" id="progressFront"><span>1</span>人像面</li>
+          <li id="progressBack"><span>2</span>国徽面</li>
+          <li id="progressFace"><span>3</span>本人拍照</li>
+        </ol>
+
+        <div class="handler-flow">
+          <article class="handler-step is-active" id="stepFront" data-step="front">
+            <div class="handler-step-summary" hidden>
+              <span class="handler-step-check" aria-hidden="true">✓</span>
+              <span class="handler-step-summary-text">身份证人像面已拍摄</span>
+              <button type="button" class="btn-text-link handler-step-retake" data-retake="front">重拍</button>
+            </div>
+            <div class="handler-step-body">
+              <h3 class="handler-step-title">第 1 步：拍摄身份证人像面</h3>
+              <div class="handler-guide-frame handler-guide-frame--id-front" aria-hidden="true">
+                <div class="handler-guide-viewfinder">
+                  <div class="handler-guide-id-card">
+                    <span class="handler-guide-id-photo"></span>
+                    <span class="handler-guide-id-lines"></span>
+                  </div>
+                </div>
+              </div>
+              <p class="handler-step-desc">将身份证<strong>人像面</strong>置于框内，确保证件四角完整、文字清晰、无反光遮挡。</p>
+              <p class="handler-camera-note">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                仅支持相机实时拍摄，不可从相册选择
+              </p>
+              <button type="button" class="btn btn-primary handler-camera-btn" data-capture="front">打开相机拍摄人像面</button>
+            </div>
+          </article>
+
+          <article class="handler-step is-locked" id="stepBack" data-step="back">
+            <p class="handler-step-locked-hint">第 2 步：拍摄身份证国徽面（请先完成上一步）</p>
+            <div class="handler-step-summary" hidden>
+              <span class="handler-step-check" aria-hidden="true">✓</span>
+              <span class="handler-step-summary-text">身份证国徽面已拍摄</span>
+              <button type="button" class="btn-text-link handler-step-retake" data-retake="back">重拍</button>
+            </div>
+            <div class="handler-step-body">
+              <h3 class="handler-step-title">第 2 步：拍摄身份证国徽面</h3>
+              <div class="handler-guide-frame handler-guide-frame--id-back" aria-hidden="true">
+                <div class="handler-guide-viewfinder">
+                  <div class="handler-guide-id-card handler-guide-id-card--back">
+                    <span class="handler-guide-id-emblem"></span>
+                    <span class="handler-guide-id-lines handler-guide-id-lines--short"></span>
+                  </div>
+                </div>
+              </div>
+              <p class="handler-step-desc">翻转身份证，将<strong>国徽面</strong>置于框内，确保签发机关、有效期限等信息清晰可辨。</p>
+              <p class="handler-camera-note">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                仅支持相机实时拍摄，不可从相册选择
+              </p>
+              <button type="button" class="btn btn-primary handler-camera-btn" data-capture="back" disabled>打开相机拍摄国徽面</button>
+            </div>
+          </article>
+
+          <div class="handler-id-fields" id="handlerIdFields" hidden>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="applicantName">经办人姓名<span class="required">*</span></label>
+                <input class="form-input form-input--readonly" id="applicantName" type="text" placeholder="拍摄人像面后自动填入" readonly />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="applicantIdNo">经办人身份证号<span class="required">*</span></label>
+                <input class="form-input form-input--readonly" id="applicantIdNo" type="text" placeholder="拍摄人像面后自动填入" maxlength="18" readonly />
+              </div>
+            </div>
+          </div>
+
+          <article class="handler-step is-locked" id="stepFace" data-step="face">
+            <p class="handler-step-locked-hint">第 3 步：拍摄本人正面照（请先完成上一步）</p>
+            <div class="handler-step-summary" hidden>
+              <span class="handler-step-check" aria-hidden="true">✓</span>
+              <span class="handler-step-summary-text">本人身份已确认</span>
+              <button type="button" class="btn-text-link handler-step-retake" data-retake="face">重拍</button>
+            </div>
+            <div class="handler-step-body">
+              <h3 class="handler-step-title">第 3 步：拍摄本人正面照</h3>
+              <div class="handler-compare-row" aria-hidden="true">
+                <div class="handler-compare-item">
+                  <div class="handler-compare-thumb handler-compare-thumb--id" id="idPortraitThumb">
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4" stroke="currentColor" stroke-width="1.4"/><path d="M5 20c.5-3.5 3.5-6 7-6s6.5 2.5 7 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  </div>
+                  <span>身份证人像</span>
+                </div>
+                <span class="handler-compare-arrow" aria-hidden="true">⇄</span>
+                <div class="handler-compare-item">
+                  <div class="handler-compare-thumb handler-compare-thumb--live" id="livePortraitThumb">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2z" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="1.4"/></svg>
+                  </div>
+                  <span>现场正面照</span>
+                </div>
+              </div>
+              <div class="handler-guide-frame handler-guide-frame--face" aria-hidden="true">
+                <div class="handler-guide-viewfinder handler-guide-viewfinder--face">
+                  <div class="handler-guide-face-oval"></div>
+                </div>
+              </div>
+              <p class="handler-step-desc">请经办人本人正对镜头，面部置于框内。系统将<strong>现场照片与身份证人像进行比对</strong>，确认是否为同一人。</p>
+              <p class="handler-camera-note">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                仅支持相机实时拍摄，不可从相册选择
+              </p>
+              <button type="button" class="btn btn-primary handler-camera-btn" data-capture="face" disabled>打开相机拍摄本人正面照</button>
+              <p class="handler-verify-result" id="faceVerifyResult" hidden></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="handler-contact-block" id="handlerContactBlock">
+          <div class="form-field">
+            <label class="form-label" for="applicantMobile">经办人手机号<span class="required">*</span></label>
+            <div class="form-sms-row">
+              <input class="form-input" id="applicantMobile" type="tel" placeholder="请输入11位手机号" maxlength="11" />
+              <button type="button" class="btn-sms" id="smsBtn" disabled>获取验证码</button>
+            </div>
+            <p class="form-hint" id="smsBtnHint">请先完成上方身份确认，再获取短信验证码（有效期 5 分钟）</p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="smsCode">短信验证码<span class="required">*</span></label>
+            <input class="form-input" id="smsCode" type="text" placeholder="请输入6位验证码" maxlength="6" inputmode="numeric" autocomplete="one-time-code" />
+            <p class="form-hint sms-expire-hint" id="smsExpireHint" hidden>验证码已发送，请在 <strong id="smsExpireCountdown">5:00</strong> 内填写</p>
+            <p class="sms-verify-status sms-verify-status--pass" id="smsVerifiedBadge" hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>
+              手机号已验证
+            </p>
+            <p class="sms-verify-status sms-verify-status--warn" id="smsExpiredBadge" hidden>
+              验证码已过期，请重新获取
+            </p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="email">邮箱</label>
+            <input class="form-input" id="email" type="email" placeholder="选填，用于接收办理相关通知" />
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">备注说明</h2>
+        <div class="form-field">
+          <textarea class="form-textarea" id="remark" placeholder="选填，如有特殊办理说明可在此填写"></textarea>
+        </div>
+      </section>
+
+      <section class="form-section form-section--legal">
+        <label class="form-legal-ack">
+          <input type="checkbox" id="legalAck" />
+          <span>本人确认所提交资料真实、合法、有效，已阅读并知晓<a href="product-apply-guide.html#legal" id="legalLink">法律责任告知</a>，授权书等证明材料须使用真实企业印章。</span>
+        </label>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">支付方式</h2>
+        <div class="pay-option-list">
+          <div class="pay-option">
+            <input type="radio" name="payment" id="payWechat" value="wechat" checked />
+            <label for="payWechat">
+              <span class="pay-option-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M8.5 4C4.91 4 2 6.46 2 9.5c0 1.72.93 3.26 2.4 4.28L4 17l3.55-1.2c.78.22 1.6.34 2.45.34 3.59 0 6.5-2.46 6.5-5.5S12.09 4 8.5 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M21 8.5c0-2.49-2.24-4.5-5-4.5-2.76 0-5 2.01-5 4.5s2.24 4.5 5 4.5c.71 0 1.39-.14 2-.4L22 15l-1.35-2.05c1.12-.88 1.85-2.15 1.85-3.55z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="pay-option-name">微信支付</span>
+            </label>
+          </div>
+        </div>
+        <p class="form-hint">目前仅支持微信支付。</p>
+      </section>
+
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="form-footer form-footer--pay">
+      <div class="form-footer-pay-bar">
+        <p class="form-footer-pay-total">应付 <em id="footerPayAmount">¥430</em></p>
+        <button type="button" class="btn btn-primary form-footer-pay-btn" id="submitBtn">立即支付</button>
+      </div>
+    </div>
+    <div class="preview-modal preview-modal--sheet wechat-pwd-modal" id="payModal" hidden>
+      <div class="preview-modal-dialog preview-modal-dialog--sheet wechat-pwd-dialog" role="dialog" aria-modal="true" aria-labelledby="payPwdTitle">
+        <div class="wechat-pwd-head">
+          <button type="button" class="wechat-pwd-close" id="payModalClose" aria-label="关闭">×</button>
+          <p class="wechat-pwd-merchant">CA锁服务平台</p>
+          <p class="wechat-pwd-amount"><span>¥</span><span id="payModalAmount">430.00</span></p>
+          <p class="wechat-pwd-order" id="payModalOrder">新疆CA锁新购</p>
+        </div>
+        <div class="wechat-pwd-body">
+          <p class="wechat-pwd-label" id="payPwdTitle">请输入支付密码</p>
+          <div class="wechat-pwd-dots" id="payPwdDots" aria-live="polite">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="wechat-pwd-hint">微信安全键盘 · 演示密码为 123456</p>
+        </div>
+        <div class="wechat-pwd-keyboard" id="payKeyboard">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" class="wechat-pwd-key--blank" disabled aria-hidden="true"></button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" class="wechat-pwd-key--del" data-key="del" aria-label="删除">⌫</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-modal preview-modal--sheet handler-camera-modal" id="cameraModal" hidden>
+      <div class="preview-modal-dialog preview-modal-dialog--sheet handler-camera-dialog" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+        <div class="handler-camera-head">
+          <button type="button" class="preview-modal-close" id="cameraModalClose" aria-label="关闭">×</button>
+          <h3 class="handler-camera-title" id="cameraModalTitle">拍摄身份证人像面</h3>
+        </div>
+        <div class="handler-camera-body">
+          <div class="handler-camera-viewfinder" id="cameraViewfinder">
+            <div class="handler-camera-overlay" id="cameraOverlay"></div>
+            <p class="handler-camera-frame-tip" id="cameraFrameTip">将身份证人像面放入框内</p>
+          </div>
+          <p class="handler-camera-note handler-camera-note--modal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            仅支持相机实时拍摄，不可从相册选择
+          </p>
+        </div>
+        <div class="handler-camera-foot">
+          <button type="button" class="handler-camera-shutter" id="cameraShutterBtn" aria-label="拍照">
+            <span class="handler-camera-shutter-inner"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-modal" id="lockNoExampleModal" hidden>
+      <div class="preview-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="lockNoExampleTitle">
+        <div class="preview-modal-head">
+          <h3 class="preview-modal-title" id="lockNoExampleTitle">CA锁号/名称查询示例</h3>
+          <button type="button" class="preview-modal-close" id="lockNoExampleClose" aria-label="关闭">×</button>
+        </div>
+        <div class="preview-modal-body">
+          <div class="preview-sample preview-sample--pending" id="lockNoExampleSample">
+            <span class="preview-sample-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <p class="preview-sample-label">示例图待提供</p>
+            <p class="preview-sample-tip">示例图将展示如何在 CA 客户端或证书管理界面中查看锁号/名称。提供后将挂载至 <code>assets/product/</code> 目录。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="preview-modal" id="legalIdExampleModal" hidden>
+      <div class="preview-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="legalIdExampleTitle">
+        <div class="preview-modal-head">
+          <h3 class="preview-modal-title" id="legalIdExampleTitle">法人身份证扫描件示例</h3>
+          <button type="button" class="preview-modal-close" id="legalIdExampleClose" aria-label="关闭">×</button>
+        </div>
+        <div class="preview-modal-body preview-modal-body--image">
+          <img class="preview-sample-img" src="../assets/product/法人身份证扫描件示例.png" alt="法人身份证扫描件示例：正反面及用途说明" />
+        </div>
+      </div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">提供参照图后，路径示例：../assets/ui-reference/页面名.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var isRenew = new URLSearchParams(location.search).get("type") === "renew";
+      var pageTitle = document.getElementById("pageTitle");
+      var formIntro = document.getElementById("formIntro");
+      var lockSection = document.getElementById("lockSection");
+      var submitBtn = document.getElementById("submitBtn");
+      var footerPayAmount = document.getElementById("footerPayAmount");
+      var payModal = document.getElementById("payModal");
+      var payModalAmount = document.getElementById("payModalAmount");
+      var payModalOrder = document.getElementById("payModalOrder");
+      var payPwdDots = document.getElementById("payPwdDots");
+      var payPwdTitle = document.getElementById("payPwdTitle");
+      var payKeyboard = document.getElementById("payKeyboard");
+      var payAmount = 0;
+      var pwdInput = [];
+      var isPaying = false;
+      var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+      var detailStored = {};
+      try { detailStored = JSON.parse(sessionStorage.getItem("productDetail") || "{}"); } catch (e) {}
+
+      document.getElementById("navBack").href = "product-detail.html?type=" + (isRenew ? "renew" : "new");
+      document.getElementById("applyGuideEntry").href = "product-apply-guide.html?type=" + (isRenew ? "renew" : "new") + "&from=apply";
+      document.getElementById("legalLink").href = "product-apply-guide.html?type=" + (isRenew ? "renew" : "new") + "&from=apply#legal";
+
+      var idFrontDone = false;
+      var idBackDone = false;
+      var faceVerified = false;
+      var currentCapture = null;
+      var cameraModal = document.getElementById("cameraModal");
+      var cameraModalTitle = document.getElementById("cameraModalTitle");
+      var cameraOverlay = document.getElementById("cameraOverlay");
+      var cameraFrameTip = document.getElementById("cameraFrameTip");
+      var cameraViewfinder = document.getElementById("cameraViewfinder");
+      var faceVerifyResult = document.getElementById("faceVerifyResult");
+      var handlerIdFields = document.getElementById("handlerIdFields");
+      var livePortraitThumb = document.getElementById("livePortraitThumb");
+      var smsBtn = document.getElementById("smsBtn");
+      var smsBtnHint = document.getElementById("smsBtnHint");
+      var smsCodeInput = document.getElementById("smsCode");
+      var smsExpireHint = document.getElementById("smsExpireHint");
+      var smsExpireCountdown = document.getElementById("smsExpireCountdown");
+      var smsVerifiedBadge = document.getElementById("smsVerifiedBadge");
+      var smsExpiredBadge = document.getElementById("smsExpiredBadge");
+      var applicantMobileInput = document.getElementById("applicantMobile");
+      var smsVerified = false;
+      var smsUnlocked = false;
+      var smsSent = false;
+      var smsResendTimer = null;
+      var smsExpireTimer = null;
+      var smsExpireSeconds = 0;
+      var SMS_VALID_SECONDS = 300;
+      var SMS_RESEND_SECONDS = 60;
+
+      function maskMobile(mobile) {
+        if (!mobile || mobile.length !== 11) return mobile || "—";
+        return mobile.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2");
+      }
+
+      function clearSmsTimers() {
+        if (smsResendTimer) { clearInterval(smsResendTimer); smsResendTimer = null; }
+        if (smsExpireTimer) { clearInterval(smsExpireTimer); smsExpireTimer = null; }
+      }
+
+      function resetSmsVerify() {
+        smsVerified = false;
+        smsSent = false;
+        smsExpireSeconds = 0;
+        clearSmsTimers();
+        smsCodeInput.value = "";
+        smsExpireHint.hidden = true;
+        smsVerifiedBadge.hidden = true;
+        smsExpiredBadge.hidden = true;
+        smsBtn.disabled = !smsUnlocked || smsVerified;
+        smsBtn.textContent = "获取验证码";
+      }
+
+      function formatExpireTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function unlockSmsVerify() {
+        smsUnlocked = true;
+        if (!smsVerified) smsBtn.disabled = false;
+        smsBtnHint.textContent = "身份已确认，请获取验证码并填写（有效期 5 分钟）";
+      }
+
+      function lockSmsVerify() {
+        smsUnlocked = false;
+        smsBtnHint.textContent = "请先完成上方身份确认，再获取短信验证码（有效期 5 分钟）";
+        resetSmsVerify();
+      }
+
+      function startSmsResendCountdown() {
+        var left = SMS_RESEND_SECONDS;
+        smsBtn.disabled = true;
+        smsBtn.textContent = left + "s 后重发";
+        smsResendTimer = setInterval(function () {
+          left -= 1;
+          if (left <= 0) {
+            clearInterval(smsResendTimer);
+            smsResendTimer = null;
+            smsBtn.disabled = !smsUnlocked;
+            smsBtn.textContent = "重新获取";
+            return;
+          }
+          smsBtn.textContent = left + "s 后重发";
+        }, 1000);
+      }
+
+      function startSmsExpireCountdown() {
+        smsExpireSeconds = SMS_VALID_SECONDS;
+        smsExpireHint.hidden = false;
+        smsExpiredBadge.hidden = true;
+        smsExpireCountdown.textContent = formatExpireTime(smsExpireSeconds);
+        smsExpireTimer = setInterval(function () {
+          smsExpireSeconds -= 1;
+          if (smsExpireSeconds <= 0) {
+            clearInterval(smsExpireTimer);
+            smsExpireTimer = null;
+            if (!smsVerified) {
+              smsExpiredBadge.hidden = false;
+              smsExpireHint.hidden = true;
+              smsSent = false;
+            }
+            return;
+          }
+          smsExpireCountdown.textContent = formatExpireTime(smsExpireSeconds);
+        }, 1000);
+      }
+
+      function tryVerifySmsCode() {
+        if (!smsSent || smsExpireSeconds <= 0) return;
+        if (smsCodeInput.value.trim().length !== 6) return;
+        smsVerified = true;
+        smsVerifiedBadge.hidden = false;
+        smsExpireHint.hidden = true;
+        smsExpiredBadge.hidden = true;
+        clearSmsTimers();
+        smsBtn.disabled = true;
+        smsBtn.textContent = "已验证";
+      }
+
+      smsBtn.addEventListener("click", function () {
+        if (!smsUnlocked) return;
+        var mobile = applicantMobileInput.value.trim();
+        if (!/^1\d{10}$/.test(mobile)) {
+          alert("请先填写正确的经办人手机号");
+          applicantMobileInput.focus();
+          return;
+        }
+        resetSmsVerify();
+        smsSent = true;
+        alert("验证码已发送至 " + maskMobile(mobile) + "（演示）");
+        startSmsResendCountdown();
+        startSmsExpireCountdown();
+        smsCodeInput.focus();
+      });
+
+      smsCodeInput.addEventListener("input", tryVerifySmsCode);
+
+      applicantMobileInput.addEventListener("input", function () {
+        if (smsSent || smsVerified) resetSmsVerify();
+      });
+
+      var captureConfig = {
+        front: {
+          title: "拍摄身份证人像面",
+          tip: "将身份证人像面放入框内，确保证件四角完整",
+          overlayClass: "handler-camera-overlay--id-front"
+        },
+        back: {
+          title: "拍摄身份证国徽面",
+          tip: "将身份证国徽面放入框内，确保有效期限清晰",
+          overlayClass: "handler-camera-overlay--id-back"
+        },
+        face: {
+          title: "拍摄本人正面照",
+          tip: "请正对镜头，面部置于框内",
+          overlayClass: "handler-camera-overlay--face"
+        }
+      };
+
+      function setProgress(step) {
+        ["progressFront", "progressBack", "progressFace"].forEach(function (id, i) {
+          var el = document.getElementById(id);
+          var stepKeys = ["front", "back", "face"];
+          el.classList.remove("is-active", "is-done");
+          if (stepKeys.indexOf(step) > i) el.classList.add("is-done");
+          else if (stepKeys[i] === step) el.classList.add("is-active");
+        });
+      }
+
+      function markStepDone(stepKey) {
+        var stepEl = document.getElementById("step" + stepKey.charAt(0).toUpperCase() + stepKey.slice(1));
+        stepEl.classList.remove("is-active", "is-locked");
+        stepEl.classList.add("is-done");
+        stepEl.querySelector(".handler-step-body").hidden = true;
+        stepEl.querySelector(".handler-step-summary").hidden = false;
+        var hint = stepEl.querySelector(".handler-step-locked-hint");
+        if (hint) hint.hidden = true;
+      }
+
+      function unlockStep(stepKey) {
+        var stepEl = document.getElementById("step" + stepKey.charAt(0).toUpperCase() + stepKey.slice(1));
+        stepEl.classList.remove("is-locked");
+        stepEl.classList.add("is-active");
+        var hint = stepEl.querySelector(".handler-step-locked-hint");
+        if (hint) hint.hidden = true;
+        var btn = stepEl.querySelector(".handler-camera-btn");
+        if (btn) btn.disabled = false;
+      }
+
+      function resetFrom(stepKey) {
+        if (stepKey === "front") {
+          idFrontDone = false;
+          idBackDone = false;
+          faceVerified = false;
+          document.getElementById("applicantName").value = "";
+          document.getElementById("applicantIdNo").value = "";
+          handlerIdFields.hidden = true;
+          faceVerifyResult.hidden = true;
+          livePortraitThumb.classList.remove("is-captured");
+          ["Front", "Back", "Face"].forEach(function (name, idx) {
+            var stepEl = document.getElementById("step" + name);
+            stepEl.classList.remove("is-done", "is-active", "is-locked");
+            stepEl.querySelector(".handler-step-body").hidden = false;
+            stepEl.querySelector(".handler-step-summary").hidden = true;
+            var btn = stepEl.querySelector(".handler-camera-btn");
+            if (btn) btn.disabled = idx !== 0;
+            var hint = stepEl.querySelector(".handler-step-locked-hint");
+            if (hint) hint.hidden = idx === 0;
+            if (idx === 0) stepEl.classList.add("is-active");
+            else stepEl.classList.add("is-locked");
+          });
+          setProgress("front");
+          lockSmsVerify();
+        } else if (stepKey === "back") {
+          idBackDone = false;
+          faceVerified = false;
+          faceVerifyResult.hidden = true;
+          livePortraitThumb.classList.remove("is-captured");
+          ["Back", "Face"].forEach(function (name, idx) {
+            var stepEl = document.getElementById("step" + name);
+            stepEl.classList.remove("is-done", "is-active", "is-locked");
+            stepEl.querySelector(".handler-step-body").hidden = false;
+            stepEl.querySelector(".handler-step-summary").hidden = true;
+            var btn = stepEl.querySelector(".handler-camera-btn");
+            if (btn) btn.disabled = idx !== 0;
+            var hint = stepEl.querySelector(".handler-step-locked-hint");
+            if (hint) hint.hidden = idx === 0;
+            if (idx === 0) stepEl.classList.add("is-active");
+            else stepEl.classList.add("is-locked");
+          });
+          setProgress("back");
+          lockSmsVerify();
+        } else {
+          faceVerified = false;
+          faceVerifyResult.hidden = true;
+          livePortraitThumb.classList.remove("is-captured");
+          var faceStep = document.getElementById("stepFace");
+          faceStep.classList.remove("is-done", "is-locked");
+          faceStep.classList.add("is-active");
+          faceStep.querySelector(".handler-step-body").hidden = false;
+          faceStep.querySelector(".handler-step-summary").hidden = true;
+          faceStep.querySelector(".handler-camera-btn").disabled = false;
+          var faceHint = faceStep.querySelector(".handler-step-locked-hint");
+          if (faceHint) faceHint.hidden = true;
+          setProgress("face");
+          lockSmsVerify();
+        }
+      }
+
+      function openCamera(type) {
+        currentCapture = type;
+        var cfg = captureConfig[type];
+        cameraModalTitle.textContent = cfg.title;
+        cameraFrameTip.textContent = cfg.tip;
+        cameraOverlay.className = "handler-camera-overlay " + cfg.overlayClass;
+        cameraViewfinder.className = "handler-camera-viewfinder" + (type === "face" ? " handler-camera-viewfinder--face" : "");
+        cameraModal.hidden = false;
+      }
+
+      function closeCamera() {
+        cameraModal.hidden = true;
+        currentCapture = null;
+      }
+
+      function completeCapture(type) {
+        closeCamera();
+        if (type === "front") {
+          document.getElementById("applicantName").value = "张三";
+          document.getElementById("applicantIdNo").value = "650105199001011234";
+          handlerIdFields.hidden = false;
+          idFrontDone = true;
+          markStepDone("front");
+          unlockStep("back");
+          setProgress("back");
+        } else if (type === "back") {
+          idBackDone = true;
+          markStepDone("back");
+          unlockStep("face");
+          setProgress("face");
+        } else if (type === "face") {
+          livePortraitThumb.classList.add("is-captured");
+          faceVerifyResult.hidden = false;
+          faceVerifyResult.className = "handler-verify-result handler-verify-result--loading";
+          faceVerifyResult.textContent = "正在比对现场照片与身份证人像…";
+          setTimeout(function () {
+            faceVerifyResult.className = "handler-verify-result handler-verify-result--pass";
+            faceVerifyResult.textContent = "比对通过，确认为经办人本人";
+            faceVerified = true;
+            markStepDone("face");
+            document.getElementById("progressFace").classList.add("is-done");
+            document.getElementById("progressFace").classList.remove("is-active");
+            unlockSmsVerify();
+            document.getElementById("handlerContactBlock").scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 1200);
+        }
+      }
+
+      document.querySelectorAll(".handler-camera-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!btn.disabled) openCamera(btn.getAttribute("data-capture"));
+        });
+      });
+
+      document.querySelectorAll(".handler-step-retake").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          resetFrom(btn.getAttribute("data-retake"));
+        });
+      });
+
+      document.getElementById("cameraModalClose").addEventListener("click", closeCamera);
+      cameraModal.addEventListener("click", function (e) {
+        if (e.target === cameraModal) closeCamera();
+      });
+      document.getElementById("cameraShutterBtn").addEventListener("click", function () {
+        if (currentCapture) completeCapture(currentCapture);
+      });
+
+      setProgress("front");
+
+      var legalIdModal = document.getElementById("legalIdExampleModal");
+      document.getElementById("legalIdExampleBtn").addEventListener("click", function () {
+        legalIdModal.hidden = false;
+      });
+      document.getElementById("legalIdExampleClose").addEventListener("click", function () {
+        legalIdModal.hidden = true;
+      });
+      legalIdModal.addEventListener("click", function (e) {
+        if (e.target === legalIdModal) legalIdModal.hidden = true;
+      });
+
+      var lockNoExampleModal = document.getElementById("lockNoExampleModal");
+      document.getElementById("lockNoExampleBtn").addEventListener("click", function () {
+        lockNoExampleModal.hidden = false;
+      });
+      document.getElementById("lockNoExampleClose").addEventListener("click", function () {
+        lockNoExampleModal.hidden = true;
+      });
+      lockNoExampleModal.addEventListener("click", function (e) {
+        if (e.target === lockNoExampleModal) lockNoExampleModal.hidden = true;
+      });
+
+      function formatMoney(amount) {
+        return Number(amount || 0).toFixed(2);
+      }
+
+      function getPayAmount() {
+        if (isRenew) {
+          var years = Number(detailStored.years || 1);
+          var pricePerYear = Number(detailStored.pricePerYear || 200);
+          return Number(detailStored.price || years * pricePerYear);
+        }
+        return Number(detailStored.price || 0);
+      }
+
+      function updatePayDisplay() {
+        payAmount = getPayAmount();
+        footerPayAmount.textContent = payAmount > 0 ? "¥" + payAmount : "¥—";
+        payModalAmount.textContent = formatMoney(payAmount);
+        payModalOrder.textContent = isRenew ? "新疆CA锁延续" : "新疆CA锁新购";
+      }
+
+      function buildPayload() {
+        var payload = {
+          type: isRenew ? "renew" : "new",
+          enterprise: document.getElementById("corpName").value.trim(),
+          creditCode: document.getElementById("creditCode").value.trim(),
+          legalName: document.getElementById("legalName").value.trim(),
+          legalMobile: document.getElementById("legalMobile").value.trim(),
+          legalIdNo: document.getElementById("legalIdNo").value.trim(),
+          handlerName: document.getElementById("applicantName").value.trim(),
+          applicantName: document.getElementById("applicantName").value.trim(),
+          handlerIdNo: document.getElementById("applicantIdNo").value.trim(),
+          handlerMobile: document.getElementById("applicantMobile").value.trim(),
+          applicantMobile: document.getElementById("applicantMobile").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          idOcrDone: idFrontDone && idBackDone,
+          faceVerified: faceVerified,
+          smsVerified: smsVerified,
+          paymentMethod: "wechat",
+          price: payAmount,
+          remark: document.getElementById("remark").value.trim()
+        };
+        if (isRenew) {
+          payload.lockNo = document.getElementById("lockNoInput").value.trim();
+          payload.years = detailStored.years || 1;
+          payload.pricePerYear = detailStored.pricePerYear || 200;
+          payload.sku = detailStored.sku || ("延续 " + payload.years + " 年服务费");
+          payload.optionLabel = detailStored.optionLabel || payload.sku;
+        } else {
+          Object.assign(payload, detailStored);
+          payload.price = payAmount;
+        }
+        return payload;
+      }
+
+      function resetPwdInput() {
+        pwdInput = [];
+        isPaying = false;
+        payPwdTitle.textContent = "请输入支付密码";
+        updatePwdDots();
+        payKeyboard.querySelectorAll("button").forEach(function (btn) { btn.disabled = false; });
+      }
+
+      function updatePwdDots() {
+        payPwdDots.querySelectorAll("span").forEach(function (dot, i) {
+          dot.classList.toggle("is-filled", i < pwdInput.length);
+        });
+      }
+
+      function openPayModal() { resetPwdInput(); payModal.hidden = false; }
+      function closePayModal() { payModal.hidden = true; resetPwdInput(); }
+
+      function completePayment() {
+        if (isPaying) return;
+        isPaying = true;
+        payPwdTitle.textContent = "支付处理中…";
+        payKeyboard.querySelectorAll("button").forEach(function (btn) { btn.disabled = true; });
+        var payload = buildPayload();
+        var now = new Date();
+        payload.orderNo = "DD" + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) +
+          pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
+        payload.paidAt = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) +
+          " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+        payload.payStatus = "已支付";
+        payload.orderStatus = "待受理审核";
+        sessionStorage.setItem("productApply", JSON.stringify(payload));
+        setTimeout(function () {
+          location.href = "product-apply-success.html?type=" + (isRenew ? "renew" : "new");
+        }, 800);
+      }
+
+      function onPwdKey(key) {
+        if (isPaying) return;
+        if (key === "del") { pwdInput.pop(); updatePwdDots(); return; }
+        if (pwdInput.length >= 6) return;
+        pwdInput.push(key);
+        updatePwdDots();
+        if (pwdInput.length === 6) completePayment();
+      }
+
+      function setSummaryRowHidden(labelId, valueId, hidden) {
+        document.getElementById(labelId).hidden = hidden;
+        document.getElementById(valueId).hidden = hidden;
+      }
+
+      function fillOrderSummary() {
+        if (isRenew) {
+          document.getElementById("summarySkuLabel").textContent = "选择";
+          document.getElementById("summarySku").textContent = detailStored.optionLabel || detailStored.sku || "—";
+          setSummaryRowHidden("summaryShippingLabel", "summaryShipping", true);
+          setSummaryRowHidden("summaryAddressLabel", "summaryAddress", true);
+          document.getElementById("summaryQtyLabel").textContent = "数量";
+          document.getElementById("summaryQty").textContent = (detailStored.years || 1) + " 年";
+          document.getElementById("summaryPrice").textContent = "¥" + getPayAmount();
+          return;
+        }
+        document.getElementById("summarySkuLabel").textContent = "商品规格";
+        setSummaryRowHidden("summaryShippingLabel", "summaryShipping", false);
+        setSummaryRowHidden("summaryAddressLabel", "summaryAddress", false);
+        document.getElementById("summaryQtyLabel").textContent = "办理数量";
+        document.getElementById("summarySku").textContent = detailStored.sku || "—";
+        document.getElementById("summaryShipping").textContent = detailStored.shipping || "—";
+        if (detailStored.addressRegion) {
+          document.getElementById("summaryAddress").textContent =
+            detailStored.addressName + " " + detailStored.addressPhone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2") +
+            " · " + detailStored.addressRegion + " " + detailStored.addressDetail;
+        }
+        document.getElementById("summaryQty").textContent = detailStored.qty ? detailStored.qty + " 把" : "—";
+        document.getElementById("summaryPrice").textContent = detailStored.price ? "¥" + detailStored.price : "—";
+      }
+
+      if (isRenew) {
+        pageTitle.textContent = "新疆CA锁延续";
+        formIntro.textContent = "请填写延续办理所需的企业资料、锁号并上传证明材料，再由经办人本人拍摄身份证并完成身份确认后支付。须经办人本人操作购买。";
+        lockSection.hidden = false;
+      }
+      fillOrderSummary();
+      updatePayDisplay();
+
+      submitBtn.addEventListener("click", function () {
+        if (payAmount <= 0) { alert("订单金额异常，请返回商品页重新选择"); return; }
+        if (!document.getElementById("legalAck").checked) { alert("请阅读法律责任告知并勾选确认"); return; }
+        if (!document.getElementById("corpName").value.trim()) { alert("请填写企业名称"); return; }
+        if (!document.getElementById("creditCode").value.trim()) { alert("请填写统一社会信用代码"); return; }
+        if (isRenew && !document.getElementById("lockNoInput").value.trim()) { alert("请填写需延续的 CA 锁号/名称"); return; }
+        if (!idFrontDone || !idBackDone) { alert("请按顺序完成身份证人像面与国徽面的相机拍摄"); return; }
+        if (!document.getElementById("applicantName").value.trim()) { alert("请先拍摄身份证人像面"); return; }
+        if (!faceVerified) { alert("请拍摄本人正面照并完成身份比对"); return; }
+        var mobile = applicantMobileInput.value.trim();
+        if (!/^1\d{10}$/.test(mobile)) {
+          alert("请填写正确的经办人手机号");
+          applicantMobileInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          applicantMobileInput.focus();
+          return;
+        }
+        if (!smsVerified) {
+          if (!smsUnlocked) {
+            alert("请先完成上方身份确认");
+          }
+          document.getElementById("handlerContactBlock").scrollIntoView({ behavior: "smooth", block: "center" });
+          if (smsSent && smsExpireSeconds <= 0) alert("验证码已过期，请重新获取后再支付");
+          else if (smsSent) alert("请输入短信验证码完成手机验证");
+          else alert("请先获取验证码并完成经办人手机验证");
+          return;
+        }
+        sessionStorage.setItem("productApply", JSON.stringify(buildPayload()));
+        openPayModal();
+      });
+
+      document.getElementById("payModalClose").addEventListener("click", closePayModal);
+      payModal.addEventListener("click", function (e) { if (e.target === payModal) closePayModal(); });
+      payKeyboard.querySelectorAll("button[data-key]").forEach(function (btn) {
+        btn.addEventListener("click", function () { onPwdKey(btn.getAttribute("data-key")); });
+      });
+    })();
+  </script>
+</body>
+</html>

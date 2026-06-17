@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CA锁服务平台原型预览 · v2</title>
+  <style>
+    :root {
+      --primary: #1677ff;
+      --cyan: #13c2c2;
+      --gradient: linear-gradient(135deg, #1677ff 0%, #36cfc9 100%);
+      --bg: #f0f5fa;
+      --card: #fff;
+      --text: #1f2937;
+      --text-secondary: #6b7280;
+      --border: #e8ecf0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .entry-header {
+      background: var(--gradient);
+      color: #fff;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+    .entry-header h1 { font-size: 28px; font-weight: 600; margin-bottom: 8px; }
+    .entry-header p { font-size: 14px; opacity: 0.9; }
+    .entry-main { max-width: 960px; margin: 0 auto; padding: 32px 24px 48px; }
+    .entry-section { margin-bottom: 36px; }
+    .entry-section h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 4px solid var(--primary);
+    }
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .entry-link {
+      display: block;
+      padding: 16px 18px;
+      background: var(--card);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .entry-link:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(22,119,255,0.12);
+    }
+    .entry-link strong { display: block; font-size: 15px; margin-bottom: 4px; color: var(--primary); }
+    .entry-link span { font-size: 12px; color: var(--text-secondary); }
+    .entry-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-bottom: 24px;
+    }
+    .version-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+    }
+    .entry-version {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 24px 0;
+    }
+    .entry-version-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    }
+    .entry-version-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .entry-version-card a {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+    }
+    .entry-version-card a:hover {
+      background: rgba(22, 119, 255, 0.06);
+    }
+  </style>
+</head>
+<body>
+  <header class="entry-header">
+    <h1>CA锁服务平台原型预览</h1>
+    <p>HTML 静态原型 · 小程序端与 PC 管理端</p>
+    <span class="version-badge">v2 · 评审后新需求开发中</span>
+  </header>
+  <div class="entry-version">
+    <div class="entry-version-card">
+      <p>评审前定稿版本已冻结为 v1 基线快照，可随时打开对照。</p>
+      <a href="versions/v1-review-2026-06-10/index.html">打开 v1 基线</a>
+    </div>
+  </div>
+  <main class="entry-main">
+    <section class="entry-section">
+      <h2>小程序端预览</h2>
+      <div class="entry-grid">
+        <a class="entry-link" href="miniapp/home.html"><strong>首页</strong><span>miniapp/home.html</span></a>
+        <a class="entry-link" href="miniapp/enterprise.html"><strong>企业认证</strong><span>miniapp/enterprise.html</span></a>
+        <a class="entry-link" href="miniapp/product-apply-guide.html"><strong>办理资料准备指南</strong><span>miniapp/product-apply-guide.html</span></a>
+        <a class="entry-link" href="miniapp/product.html"><strong>商品购买</strong><span>miniapp/product.html</span></a>
+        <a class="entry-link" href="miniapp/mine.html"><strong>我的</strong><span>miniapp/mine.html</span></a>
+      </div>
+    </section>
+    <section class="entry-section">
+      <h2>PC 管理端预览</h2>
+      <div class="entry-grid">
+        <a class="entry-link" href="admin/login.html"><strong>管理端登录页</strong><span>admin/login.html</span></a>
+        <a class="entry-link" href="admin/dashboard.html"><strong>工作台</strong><span>admin/dashboard.html</span></a>
+        <a class="entry-link" href="admin/enterprise-list.html"><strong>企业台账</strong><span>admin/enterprise-list.html</span></a>
+        <a class="entry-link" href="admin/enterprise-detail.html?id=1"><strong>企业台账详情</strong><span>admin/enterprise-detail.html</span></a>
+        <a class="entry-link" href="admin/product-manage.html"><strong>商品服务配置</strong><span>admin/product-manage.html</span></a>
+        <a class="entry-link" href="admin/account-manage.html"><strong>账号与权限</strong><span>admin/account-manage.html</span></a>
+        <a class="entry-link" href="admin/account-edit.html?id=2"><strong>编辑账号</strong><span>admin/account-edit.html</span></a>
+        <a class="entry-link" href="admin/product-edit.html?id=1"><strong>编辑服务（新疆 CA 新购）</strong><span>admin/product-edit.html</span></a>
+        <a class="entry-link" href="admin/order-audit-manage.html"><strong>订单审核</strong><span>admin/order-audit-manage.html</span></a>
+        <a class="entry-link" href="admin/order-audit-detail.html?id=7"><strong>订单审核详情（驳回后重提待审核）</strong><span>admin/order-audit-detail.html?id=7</span></a>
+        <a class="entry-link" href="admin/order-audit-detail.html?id=1"><strong>订单审核详情（待审核）</strong><span>admin/order-audit-detail.html?id=1</span></a>
+        <a class="entry-link" href="admin/order-manage.html"><strong>订单办理</strong><span>admin/order-manage.html</span></a>
+        <a class="entry-link" href="admin/order-hub-manage.html"><strong>订单台账（管理中心）</strong><span>admin/order-hub-manage.html</span></a>
+        <a class="entry-link" href="admin/order-hub-detail.html?id=7"><strong>订单全景（驳回后重提待审核）</strong><span>admin/order-hub-detail.html?id=7</span></a>
+        <a class="entry-link" href="admin/order-hub-detail.html?id=6"><strong>订单全景（资料驳回）</strong><span>admin/order-hub-detail.html?id=6</span></a>
+        <a class="entry-link" href="admin/order-hub-detail.html?id=2"><strong>订单全景详情</strong><span>admin/order-hub-detail.html</span></a>
+        <a class="entry-link" href="admin/enterprise-detail.html?id=5"><strong>企业台账详情（丝路能源）</strong><span>admin/enterprise-detail.html?id=5</span></a>
+        <a class="entry-link" href="miniapp/mine-order-detail.html?id=7"><strong>订单详情（驳回后重提待审核）</strong><span>mine-order-detail.html?id=7</span></a>
+        <a class="entry-link" href="miniapp/mine-order-detail.html?id=6"><strong>订单详情（资料驳回）</strong><span>mine-order-detail.html?id=6</span></a>
+        <a class="entry-link" href="miniapp/mine-order-cert-edit.html?id=6"><strong>修改订单资料</strong><span>mine-order-cert-edit.html</span></a>
+        <a class="entry-link" href="admin/order-detail.html?id=1"><strong>订单详情（待受理审核）</strong><span>admin/order-detail.html?id=1</span></a>
+        <a class="entry-link" href="admin/order-detail.html?id=2"><strong>订单详情</strong><span>admin/order-detail.html</span></a>
+        <a class="entry-link" href="admin/logistics-hub-manage.html"><strong>物流管理（管理中心）</strong><span>admin/logistics-hub-manage.html</span></a>
+        <a class="entry-link" href="admin/logistics-hub-detail.html?id=2"><strong>物流详情（运输中）</strong><span>admin/logistics-hub-detail.html?id=2</span></a>
+        <a class="entry-link" href="admin/invoice-manage.html"><strong>发票管理</strong><span>admin/invoice-manage.html</span></a>
+        <a class="entry-link" href="admin/finance-order-manage.html"><strong>收款退款（财务管理）</strong><span>admin/finance-order-manage.html</span></a>
+        <a class="entry-link" href="admin/stats-overview.html"><strong>经营概览（经营分析）</strong><span>admin/stats-overview.html</span></a>
+        <a class="entry-link" href="admin/stats-revenue.html"><strong>收入分析</strong><span>admin/stats-revenue.html</span></a>
+        <a class="entry-link" href="admin/stats-product.html"><strong>商品销量</strong><span>admin/stats-product.html</span></a>
+        <a class="entry-link" href="admin/stats-invoice.html"><strong>发票统计</strong><span>admin/stats-invoice.html</span></a>
+        <a class="entry-link" href="admin/stats-enterprise.html"><strong>企业与锁统计</strong><span>admin/stats-enterprise.html</span></a>
+        <a class="entry-link" href="admin/lock-manage.html"><strong>CA锁台账</strong><span>admin/lock-manage.html</span></a>
+        <a class="entry-link" href="admin/lock-detail.html?id=2"><strong>CA锁详情</strong><span>admin/lock-detail.html?id=2</span></a>
+        <a class="entry-link" href="admin/lock-renew.html?lockId=3"><strong>延续 CA 锁</strong><span>admin/lock-renew.html</span></a>
+        <a class="entry-link" href="admin/lock-add.html"><strong>新增 CA 锁</strong><span>admin/lock-add.html</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="entry-footer">CA锁服务平台 · v2 静态 HTML 原型预览 · 版本说明见 docs/version-index.md</footer>
+</body>
+</html>

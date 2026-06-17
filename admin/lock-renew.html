@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>延续 CA 锁 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .page-lock-renew.content {
+      background: #f4f7f9;
+      padding: 12px 16px 14px;
+    }
+
+    .lock-renew-page {
+      width: 100%;
+      max-width: none;
+    }
+
+    .lock-renew-page-head {
+      margin-bottom: 8px;
+    }
+
+    .lock-renew-page-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .lock-renew-page-tip {
+      padding: 7px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #666;
+      background: #eef5ff;
+      border: 1px solid #d6e6ff;
+      border-radius: 4px;
+    }
+
+    .lock-renew-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lock-renew-card {
+      width: 100%;
+      padding: 12px 18px 14px;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .lock-renew-card[hidden] {
+      display: none;
+    }
+
+    .lock-renew-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f0f2f6;
+    }
+
+    .lock-renew-card-accent {
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: #2f63ff;
+      flex-shrink: 0;
+    }
+
+    .lock-renew-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #222;
+      line-height: 1.3;
+    }
+
+    .lock-renew-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+    }
+
+    .lock-renew-grid .form-group--full {
+      grid-column: 1 / -1;
+    }
+
+    .lock-renew-grid .form-group {
+      margin-bottom: 0;
+    }
+
+    .lock-renew-grid .form-group label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: #666;
+      line-height: 1.3;
+    }
+
+    .lock-renew-grid .form-group input,
+    .lock-renew-grid .form-group textarea {
+      width: 100%;
+    }
+
+    .page-lock-renew .form-group input {
+      height: 32px;
+      padding: 0 10px;
+    }
+
+    .page-lock-renew .form-group input[readonly] {
+      background: #f8fafc;
+      color: #333;
+    }
+
+    .page-lock-renew .audit-textarea {
+      min-height: 56px;
+      padding: 8px 10px;
+    }
+
+    .lock-renew-hint {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #a0a7b5;
+      line-height: 1.35;
+    }
+
+    .lock-search-combobox {
+      position: relative;
+    }
+
+    .lock-search-dropdown {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 220px;
+      overflow-y: auto;
+      margin: 0;
+      padding: 4px 0;
+      list-style: none;
+      background: #fff;
+      border: 1px solid #e8ebf2;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    .lock-search-dropdown[hidden] {
+      display: none;
+    }
+
+    .lock-search-dropdown-item {
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .lock-search-dropdown-item:hover,
+    .lock-search-dropdown-item.is-highlighted {
+      background: #f0f5ff;
+    }
+
+    .lock-search-dropdown-no {
+      font-size: 13px;
+      color: #222;
+      line-height: 1.45;
+    }
+
+    .lock-search-dropdown-meta {
+      margin-top: 2px;
+      font-size: 12px;
+      color: #a0a7b5;
+    }
+
+    .lock-renew-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 18px;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .lock-renew-actions[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .lock-renew-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text">
+          <strong>CA锁服务平台</strong>
+          <span>企业 CA 锁业务管理端</span>
+        </div>
+      </div>
+                                                                                          <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-audit-manage.html" class="sidebar-link">订单审核</a>
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="logistics-hub-manage.html" class="sidebar-link">物流管理</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link active">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="sidebar-collapse" aria-label="收起菜单" onclick="alert('菜单收起（演示）')">‹</button>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="lock-manage.html">CA锁台账</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">延续 CA</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">管理员</span>
+            <span class="topbar-user-meta">CA锁服务平台 · 2026-06-08 09:30</span>
+          </div>
+          <div class="topbar-avatar" aria-hidden="true">A</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content page-lock-renew">
+        <div class="lock-renew-page">
+          <div class="lock-renew-page-head">
+            <h2 class="lock-renew-page-title">延续 CA</h2>
+            <p class="lock-renew-page-tip">订单自动生成等特殊情况外，可独立办理延续登记。仅更新有效期并写入办理轨迹，不改变初始来源标识。</p>
+          </div>
+          <form id="renewForm" novalidate>
+            <input type="hidden" id="fieldLockId" value="" />
+            <div class="lock-renew-cards">
+              <section class="lock-renew-card" aria-labelledby="cardSearchTitle">
+                <div class="lock-renew-card-head">
+                  <span class="lock-renew-card-accent" aria-hidden="true"></span>
+                  <h3 class="lock-renew-card-title" id="cardSearchTitle">检索 CA 锁</h3>
+                </div>
+                <div class="lock-renew-grid">
+                  <div class="form-group form-group--full">
+                    <label for="fieldLockSearch">CA锁名称 / 锁号<span class="required">*</span></label>
+                    <div class="lock-search-combobox">
+                      <input type="text" id="fieldLockSearch" autocomplete="off" placeholder="输入锁名称或锁号搜索库内 CA 锁" required />
+                      <ul class="lock-search-dropdown" id="lockSearchDropdown" hidden></ul>
+                    </div>
+                    <p class="lock-renew-hint">从 CA 锁库中搜索并选择待延续的锁记录</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="lock-renew-card" id="cardLockInfo" hidden aria-labelledby="cardLockInfoTitle">
+                <div class="lock-renew-card-head">
+                  <span class="lock-renew-card-accent" aria-hidden="true"></span>
+                  <h3 class="lock-renew-card-title" id="cardLockInfoTitle">CA锁信息</h3>
+                </div>
+                <div class="lock-renew-grid">
+                  <div class="form-group">
+                    <label>CA锁号/名称</label>
+                    <input type="text" id="infoNo" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label>CA类型</label>
+                    <input type="text" id="infoType" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label>企业名称</label>
+                    <input type="text" id="infoEnterprise" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label>统一社会信用代码</label>
+                    <input type="text" id="infoCreditCode" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label>当前有效期始</label>
+                    <input type="text" id="infoValidStart" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label>当前有效期止</label>
+                    <input type="text" id="infoValidEnd" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label>状态</label>
+                    <input type="text" id="infoStatus" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label>初始来源</label>
+                    <input type="text" id="infoSource" readonly />
+                  </div>
+                </div>
+              </section>
+
+              <section class="lock-renew-card" id="cardRenewValid" hidden aria-labelledby="cardRenewValidTitle">
+                <div class="lock-renew-card-head">
+                  <span class="lock-renew-card-accent" aria-hidden="true"></span>
+                  <h3 class="lock-renew-card-title" id="cardRenewValidTitle">延续有效期</h3>
+                </div>
+                <div class="lock-renew-grid">
+                  <div class="form-group">
+                    <label for="fieldValidEnd">延续后有效期止<span class="required">*</span></label>
+                    <input type="date" id="fieldValidEnd" required />
+                  </div>
+                  <div class="form-group form-group--full">
+                    <label for="fieldRemark">内部备注</label>
+                    <textarea class="audit-textarea" id="fieldRemark" rows="2" placeholder="选填"></textarea>
+                  </div>
+                </div>
+                <p class="lock-renew-hint">延续后有效期止须晚于当前有效期止；保存后写入办理轨迹</p>
+              </section>
+            </div>
+
+            <div class="lock-renew-actions" id="renewActions" hidden>
+              <button type="submit" class="btn btn-primary">保存延续登记</button>
+              <a class="btn btn-default" href="lock-manage.html">取消</a>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var locks = [
+        { id: "2", no: "新疆天山建设工程有限公司482916", enterprise: "新疆天山建设工程有限公司", creditCode: "91650100MA773001001", type: "新疆CA", validStart: "2024-08-01", validEnd: "2026-07-15", status: "即将到期", source: "订单生成" },
+        { id: "3", no: "83620417", enterprise: "乌鲁木齐恒远建筑有限公司", creditCode: "91650100MA774005005", type: "翔晟CA", validStart: "2023-03-01", validEnd: "2027-02-28", status: "正常", source: "历史导入" },
+        { id: "4", no: "乌鲁木齐恒远建筑有限公司293847", enterprise: "乌鲁木齐恒远建筑有限公司", creditCode: "91650100MA774005005", type: "新疆CA", validStart: "2023-06-01", validEnd: "2026-05-31", status: "正常", source: "订单生成" }
+      ];
+
+      var fieldLockSearch = document.getElementById("fieldLockSearch");
+      var fieldLockId = document.getElementById("fieldLockId");
+      var lockSearchDropdown = document.getElementById("lockSearchDropdown");
+      var cardLockInfo = document.getElementById("cardLockInfo");
+      var cardRenewValid = document.getElementById("cardRenewValid");
+      var renewActions = document.getElementById("renewActions");
+      var fieldValidEnd = document.getElementById("fieldValidEnd");
+
+      var selectedLockId = null;
+      var highlightedIndex = -1;
+
+      function filterLocks(query) {
+        var q = query.trim();
+        if (!q) return [];
+        return locks.filter(function (lock) {
+          return lock.no.indexOf(q) !== -1 ||
+            lock.enterprise.indexOf(q) !== -1 ||
+            lock.creditCode.indexOf(q) !== -1;
+        }).slice(0, 8);
+      }
+
+      function renderDropdown(list) {
+        if (!list.length) {
+          lockSearchDropdown.hidden = true;
+          lockSearchDropdown.innerHTML = "";
+          highlightedIndex = -1;
+          return;
+        }
+        lockSearchDropdown.innerHTML = list.map(function (lock, index) {
+          return (
+            '<li class="lock-search-dropdown-item" data-id="' + lock.id + '" data-index="' + index + '">' +
+              '<div class="lock-search-dropdown-no">' + lock.no + "</div>" +
+              '<div class="lock-search-dropdown-meta">' + lock.enterprise + " · " + lock.type + " · 至 " + lock.validEnd + "</div>" +
+            "</li>"
+          );
+        }).join("");
+        lockSearchDropdown.hidden = false;
+        highlightedIndex = -1;
+      }
+
+      function hideDropdown() {
+        lockSearchDropdown.hidden = true;
+        highlightedIndex = -1;
+      }
+
+      function getDropdownItems() {
+        return Array.prototype.slice.call(lockSearchDropdown.querySelectorAll(".lock-search-dropdown-item"));
+      }
+
+      function clearSelection() {
+        selectedLockId = null;
+        fieldLockId.value = "";
+        cardLockInfo.hidden = true;
+        cardRenewValid.hidden = true;
+        renewActions.hidden = true;
+        fieldValidEnd.value = "";
+        fieldValidEnd.removeAttribute("min");
+      }
+
+      function selectLock(lock) {
+        selectedLockId = lock.id;
+        fieldLockId.value = lock.id;
+        fieldLockSearch.value = lock.no;
+
+        document.getElementById("infoNo").value = lock.no;
+        document.getElementById("infoType").value = lock.type;
+        document.getElementById("infoEnterprise").value = lock.enterprise;
+        document.getElementById("infoCreditCode").value = lock.creditCode;
+        document.getElementById("infoValidStart").value = lock.validStart;
+        document.getElementById("infoValidEnd").value = lock.validEnd;
+        document.getElementById("infoStatus").value = lock.status;
+        document.getElementById("infoSource").value = lock.source;
+
+        fieldValidEnd.min = lock.validEnd;
+        fieldValidEnd.value = "";
+
+        cardLockInfo.hidden = false;
+        cardRenewValid.hidden = false;
+        renewActions.hidden = false;
+        hideDropdown();
+      }
+
+      fieldLockSearch.addEventListener("input", function () {
+        var matched = locks.find(function (lock) {
+          return lock.id === selectedLockId && lock.no === fieldLockSearch.value.trim();
+        });
+        if (!matched) clearSelection();
+        renderDropdown(filterLocks(fieldLockSearch.value));
+      });
+
+      fieldLockSearch.addEventListener("focus", function () {
+        renderDropdown(filterLocks(fieldLockSearch.value));
+      });
+
+      lockSearchDropdown.addEventListener("mousedown", function (e) {
+        var item = e.target.closest(".lock-search-dropdown-item");
+        if (!item) return;
+        e.preventDefault();
+        var lock = locks.find(function (row) { return row.id === item.getAttribute("data-id"); });
+        if (lock) selectLock(lock);
+      });
+
+      fieldLockSearch.addEventListener("keydown", function (e) {
+        var items = getDropdownItems();
+        if (lockSearchDropdown.hidden || !items.length) return;
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          highlightedIndex = Math.min(highlightedIndex + 1, items.length - 1);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          highlightedIndex = Math.max(highlightedIndex - 1, 0);
+        } else if (e.key === "Enter" && highlightedIndex >= 0) {
+          e.preventDefault();
+          items[highlightedIndex].dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+          return;
+        } else if (e.key === "Escape") {
+          hideDropdown();
+          return;
+        } else {
+          return;
+        }
+        items.forEach(function (node, index) {
+          node.classList.toggle("is-highlighted", index === highlightedIndex);
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".lock-search-combobox")) hideDropdown();
+      });
+
+      var presetLockId = new URLSearchParams(location.search).get("lockId");
+      if (presetLockId) {
+        var preset = locks.find(function (lock) { return lock.id === presetLockId; });
+        if (preset) selectLock(preset);
+      }
+
+      document.getElementById("renewForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!selectedLockId) {
+          alert("请先搜索并选择待延续的 CA 锁");
+          return;
+        }
+        var lock = locks.find(function (l) { return l.id === selectedLockId; });
+        var end = fieldValidEnd.value;
+        if (!end) {
+          alert("请填写延续后的有效期止");
+          return;
+        }
+        if (end <= lock.validEnd) {
+          alert("延续后有效期止须晚于当前有效期止");
+          return;
+        }
+        alert(
+          "CA 锁延续登记已保存（演示）\n锁号/名称：" + lock.no +
+          "\n新有效期至：" + end +
+          "\n已写入办理轨迹，初始来源不变"
+        );
+        location.href = "lock-manage.html";
+      });
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

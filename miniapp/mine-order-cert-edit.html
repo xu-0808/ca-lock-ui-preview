@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>修改订单资料 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="mine-order-detail.html?id=6" id="navBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title">修改订单资料</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <div class="tip-bar tip-bar--compact tip-bar--warn">
+        <span>工作人员已驳回本订单资料，请根据驳回原因修改后重新提交。驳回原因：<strong id="rejectReason">授权书未加盖企业公章</strong></span>
+      </div>
+      <p class="form-intro">修改后将重新进入订单与资料审核，审核通过后继续办理本订单。<a class="guide-inline-link" href="product-apply-guide.html?from=apply">查看资料准备指南</a></p>
+
+      <section class="form-section">
+        <h2 class="form-section-title">关联订单</h2>
+        <dl class="order-summary">
+          <dt>订单编号</dt>
+          <dd id="orderNo">DD20260609001</dd>
+          <dt>办理类型</dt>
+          <dd id="orderService">新疆CA锁新购</dd>
+        </dl>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">企业基本信息</h2>
+        <div class="form-field">
+          <label class="form-label" for="corpName">企业名称<span class="required">*</span></label>
+          <input class="form-input" id="corpName" type="text" value="新疆丝路能源科技有限公司" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="creditCode">统一社会信用代码<span class="required">*</span></label>
+          <input class="form-input" id="creditCode" type="text" value="91650100MA774004004" maxlength="18" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label class="form-label" for="legalName">法人姓名<span class="required">*</span></label>
+            <input class="form-input" id="legalName" type="text" value="刘明" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="legalMobile">法人手机号<span class="required">*</span></label>
+            <input class="form-input" id="legalMobile" type="tel" value="13900139001" maxlength="11" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="legalIdNo">法人身份证号<span class="required">*</span></label>
+          <input class="form-input" id="legalIdNo" type="text" value="650102198801011234" maxlength="18" />
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">证明材料</h2>
+        <div class="upload-grid">
+          <div class="upload-item upload-item--done">
+            <div class="upload-item-head"><span class="upload-item-title">企业营业执照盖章扫描件<span class="required">*</span></span></div>
+            <div class="upload-item-foot">
+              <button type="button" class="btn-upload" onclick="alert('重新上传营业执照')">重新上传</button>
+            </div>
+          </div>
+          <div class="upload-item">
+            <div class="upload-item-head"><span class="upload-item-title">法人身份证扫描件<span class="required">*</span></span></div>
+            <div class="upload-item-foot">
+              <button type="button" class="btn-upload" onclick="alert('重新上传法人身份证扫描件')">重新上传</button>
+              <button type="button" class="btn-upload-outline" onclick="alert('查看示例（演示）')">查看示例</button>
+            </div>
+          </div>
+          <div class="upload-item">
+            <div class="upload-item-head"><span class="upload-item-title">企业授权书<span class="required">*</span></span></div>
+            <div class="upload-item-foot">
+              <button type="button" class="btn-upload" onclick="alert('重新上传授权书')">重新上传</button>
+              <button type="button" class="btn-upload-outline" onclick="alert('下载模板（演示）')">下载模板</button>
+            </div>
+          </div>
+        </div>
+        <p class="form-hint">经办人身份证将在下方拍摄采集，无需在此重复上传。</p>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">经办人信息</h2>
+        <p class="form-hint">请经办人本人重新拍摄身份证并完成身份确认。</p>
+        <div class="form-subsection">
+          <h3 class="form-subsection-title"><span class="form-subsection-step">1</span>经办人身份证</h3>
+          <div class="id-ocr-grid">
+            <button type="button" class="id-ocr-card is-done" id="idFrontBtn">
+              <span class="id-ocr-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="11" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M6 16c.8-1.5 2-2.5 3.5-2.5S12.2 14.5 13 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="id-ocr-card-label">人像面</span>
+              <span class="id-ocr-card-hint">已拍摄</span>
+            </button>
+            <button type="button" class="id-ocr-card is-done" id="idBackBtn">
+              <span class="id-ocr-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="11" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 16h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="id-ocr-card-label">国徽面</span>
+              <span class="id-ocr-card-hint">已拍摄</span>
+            </button>
+          </div>
+          <p class="form-hint" style="margin:0;">如需更换经办人，请点击上方卡片重新拍摄。</p>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label class="form-label" for="handlerName">经办人姓名<span class="required">*</span></label>
+            <input class="form-input form-input--readonly" id="handlerName" type="text" value="陈七" readonly />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="handlerIdNo">经办人身份证号<span class="required">*</span></label>
+            <input class="form-input form-input--readonly" id="handlerIdNo" type="text" value="650102199002021234" maxlength="18" readonly />
+          </div>
+        </div>
+        <div class="form-subsection">
+          <h3 class="form-subsection-title"><span class="form-subsection-step">2</span>本人确认</h3>
+          <div class="face-verify-box">
+            <div class="face-verify-preview" aria-hidden="true">
+              <span class="face-verify-preview-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c.5-3.5 3.5-6 7-6s6.5 2.5 7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="face-verify-preview-label">现场照片</span>
+            </div>
+            <div class="face-verify-actions">
+              <button type="button" class="btn btn-outline face-verify-btn" id="faceVerifyBtn">重新拍摄并确认</button>
+              <span class="verify-status verify-status--pass">已确认</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="handlerMobile">经办人手机号<span class="required">*</span></label>
+          <input class="form-input" id="handlerMobile" type="tel" value="13688886666" maxlength="11" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="email">邮箱</label>
+          <input class="form-input" id="email" type="email" placeholder="选填" value="chenqi@example.com" />
+        </div>
+      </section>
+
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="form-footer">
+      <button type="button" class="btn btn-primary" id="submitBtn">重新提交资料</button>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get("id") || "6";
+      document.getElementById("navBack").href = "mine-order-detail.html?id=" + id;
+      document.getElementById("submitBtn").addEventListener("click", function () {
+        alert("订单资料已重新提交，订单状态更新为「待审核」（演示）");
+        location.href = "mine-order-detail.html?id=" + id;
+      });
+    })();
+  </script>
+</body>
+</html>

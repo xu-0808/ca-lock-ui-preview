@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <title>支付成功 - CA锁服务平台</title>
+
+  <link rel="stylesheet" href="common.css" />
+
+</head>
+
+<body class="has-ui-reference">
+
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+
+  <div class="preview-workspace">
+
+  <div class="preview-panel">
+
+    <p class="preview-panel-label">产品原型设计</p>
+
+  <div class="phone-shell page-flow">
+
+    <header class="nav-bar nav-bar--back">
+
+      <a class="nav-back" href="product.html" aria-label="返回">
+
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+      </a>
+
+      <h1 class="nav-title">支付成功</h1>
+
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+
+    </header>
+
+    <div class="page-scroll">
+
+      <section class="result-panel">
+
+        <div class="result-icon result-icon--success" aria-hidden="true">
+
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        </div>
+
+        <h2 class="result-title" id="resultTitle">支付成功</h2>
+
+        <p class="result-desc" id="resultDesc">您已成功完成微信支付，订单已进入办理流程。可在「我的」中查看订单进度。</p>
+
+        <dl class="result-summary">
+
+          <dt>订单编号</dt>
+
+          <dd id="resultOrderNo">—</dd>
+
+          <dt>办理类型</dt>
+
+          <dd id="resultType">新疆CA锁新购</dd>
+
+          <dt>办理企业</dt>
+
+          <dd id="resultEnterprise">新疆天山建设工程有限公司</dd>
+
+          <dt id="resultSkuLabel" hidden>商品规格</dt>
+
+          <dd id="resultSku" hidden>新锁 含一年服务费</dd>
+
+          <dt id="resultShippingLabel" hidden>配送方式</dt>
+
+          <dd id="resultShipping" hidden>顺丰包邮</dd>
+
+          <dt id="resultPriceLabel">支付金额</dt>
+
+          <dd id="resultPrice" class="order-summary-price">¥430</dd>
+
+          <dt id="resultAddressLabel" hidden>收货地址</dt>
+
+          <dd id="resultAddress" hidden></dd>
+
+          <dt id="resultYearsLabel" hidden>延续年限</dt>
+
+          <dd id="resultYears" hidden>—</dd>
+
+          <dt id="resultExtraLabel">办理数量</dt>
+
+          <dd id="resultExtra">1 把</dd>
+
+          <dt>支付时间</dt>
+
+          <dd id="resultPaidAt">—</dd>
+
+          <dt>支付方式</dt>
+
+          <dd>微信支付</dd>
+
+          <dt>当前状态</dt>
+
+          <dd><span class="status-badge status-badge--pending" id="resultStatus">待邮寄</span></dd>
+
+        </dl>
+
+        <p class="result-desc result-desc--sub" id="resultNextHint">工作人员将审核订单与资料，通过后进入制锁/办理环节；若资料有问题，可在订单详情中修改后重新提交。</p>
+
+      </section>
+
+      <div class="result-actions">
+
+        <a class="btn btn-primary" href="mine-orders.html">查看我的订单</a>
+
+        <a class="btn btn-outline" href="product.html">返回商品购买</a>
+
+      </div>
+
+      <div class="spacer-bottom"></div>
+
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+
+  </div>
+
+  </div>
+
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+
+    <p class="preview-panel-label">UI 设计参照</p>
+
+    <div class="ui-reference-frame ui-reference-frame--pending">
+
+      <div class="ui-reference-placeholder">
+
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+
+        <p class="ui-reference-placeholder-hint">提供参照图后，路径示例：../assets/ui-reference/页面名.png</p>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  </div>
+
+  <script>
+
+    (function () {
+
+      var params = new URLSearchParams(location.search);
+
+      var isRenew = params.get("type") === "renew";
+
+      var stored = {};
+
+      try { stored = JSON.parse(sessionStorage.getItem("productApply") || "{}"); } catch (e) {}
+
+
+
+      if (isRenew) {
+
+        document.getElementById("resultType").textContent = "新疆CA锁延续";
+
+        document.getElementById("resultExtraLabel").textContent = "延续锁号/名称";
+
+        document.getElementById("resultExtra").textContent = stored.lockNo || "新疆天山建设工程有限公司482916";
+
+        document.getElementById("resultYearsLabel").hidden = false;
+
+        document.getElementById("resultYears").hidden = false;
+
+        document.getElementById("resultYears").textContent = (stored.years || 1) + " 年";
+
+        document.getElementById("resultNextHint").textContent = "工作人员将审核订单与资料，通过后办理延续；若资料有问题，可在订单详情中修改后重新提交。";
+
+        if (stored.orderStatus) {
+
+          document.getElementById("resultStatus").textContent = stored.orderStatus;
+
+        } else {
+
+          document.getElementById("resultStatus").textContent = "待受理审核";
+
+        }
+
+      }
+
+
+
+      if (stored.orderNo) {
+
+        document.getElementById("resultOrderNo").textContent = stored.orderNo;
+
+      }
+
+      if (stored.enterprise) {
+
+        document.getElementById("resultEnterprise").textContent = stored.enterprise;
+
+      }
+
+      if (stored.paidAt) {
+
+        document.getElementById("resultPaidAt").textContent = stored.paidAt;
+
+      }
+
+      if (stored.orderStatus) {
+        document.getElementById("resultStatus").textContent = stored.orderStatus;
+      } else if (!isRenew && stored.payStatus) {
+        document.getElementById("resultStatus").textContent = stored.orderStatus || "待受理审核";
+      }
+
+      if (stored.price) {
+
+        document.getElementById("resultPrice").textContent = "¥" + stored.price;
+
+      }
+
+      if (!isRenew) {
+
+        if (stored.sku) {
+
+          document.getElementById("resultSkuLabel").hidden = false;
+
+          document.getElementById("resultSku").hidden = false;
+
+          document.getElementById("resultSku").textContent = stored.sku;
+
+        }
+
+        if (stored.shipping) {
+
+          document.getElementById("resultShippingLabel").hidden = false;
+
+          document.getElementById("resultShipping").hidden = false;
+
+          document.getElementById("resultShipping").textContent = stored.shipping;
+
+        }
+
+        if (stored.addressRegion) {
+
+          document.getElementById("resultAddressLabel").hidden = false;
+
+          document.getElementById("resultAddress").hidden = false;
+
+          document.getElementById("resultAddress").textContent =
+
+            (stored.addressName || "") + " " +
+
+            (stored.addressPhone ? stored.addressPhone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2") : "") +
+
+            " · " + stored.addressRegion + " " + stored.addressDetail;
+
+        }
+
+        if (stored.qty) {
+
+          document.getElementById("resultExtra").textContent = stored.qty + " 把";
+
+        }
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+
+</html>
+

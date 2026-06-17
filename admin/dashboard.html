@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工作台 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text">
+          <strong>CA锁服务平台</strong>
+          <span>企业 CA 锁业务管理端</span>
+        </div>
+      </div>
+                                          <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root active"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-audit-manage.html" class="sidebar-link">订单审核</a>
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="logistics-hub-manage.html" class="sidebar-link">物流管理</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="sidebar-collapse" aria-label="收起菜单" onclick="alert('菜单收起（演示）')">‹</button>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">工作台</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name" id="topbarName">—</span>
+            <span class="topbar-user-meta" id="topbarMeta">—</span>
+          </div>
+          <div class="topbar-avatar" id="topbarAvatar" aria-hidden="true">—</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content page-dashboard" id="dashboardApp"></main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var PLATFORM_OVERVIEW = [
+        { id: "audit", label: "待审核", count: 3, href: "order-audit-manage.html", module: "订单审核", tone: "pending" },
+        { id: "order-pending", label: "订单待办理", count: 6, href: "order-manage.html?tab=pending", module: "订单办理", tone: "warning" },
+        { id: "logistics", label: "物流待打单", count: 2, href: "logistics-hub-manage.html?tab=pending", module: "物流管理", tone: "warning" },
+        { id: "invoice", label: "发票待处理", count: 2, href: "invoice-manage.html", module: "发票管理", tone: "success" },
+        { id: "orders-new", label: "今日新增订单", count: 3, href: "order-hub-manage.html", module: "订单台账", tone: "total" },
+        { id: "lock-expire", label: "即将到期 CA 锁", count: 8, href: "lock-manage.html", module: "CA锁台账", tone: "danger" }
+      ];
+
+      var ROLE_OVERVIEW_MINE = {
+        t1: ["audit", "orders-new"],
+        t2: ["order-pending", "logistics"],
+        finance: ["invoice"],
+        manager: []
+      };
+
+      var ROLES = {
+        t1: {
+          id: "t1",
+          roleLabel: "事务员1",
+          name: "李事务",
+          avatar: "T1",
+          desc: "订单资料审核与客户沟通；审核通过进入办理流程，或资料驳回、审核阶段订单退款。",
+          pendingTitle: "待我处理",
+          pending: [
+            { label: "待审核", count: 3, unit: "单", href: "order-audit-manage.html", tone: "primary" },
+            { label: "资料驳回待重提", count: 1, unit: "单", href: "order-audit-manage.html", tone: "warning" }
+          ],
+          shortcuts: [
+            { label: "订单审核", sub: "审核资料 / 驳回退款", href: "order-audit-manage.html", icon: "order" },
+            { label: "订单台账", sub: "全链路查阅", href: "order-hub-manage.html", icon: "hub" }
+          ],
+          feed: [
+            { text: "订单 DD20260605001 待审核，请优先处理", href: "order-audit-detail.html?id=1", action: "审核" },
+            { text: "订单 DD20260610001 客户已重新提交资料（第 2 次）", href: "order-audit-detail.html?id=7", action: "审核" },
+            { text: "订单 DD20260609001 资料驳回，等待客户在小程序修改重提", href: "order-audit-detail.html?id=6", action: "查看" }
+          ]
+        },
+        t2: {
+          id: "t2",
+          roleLabel: "事务员2",
+          name: "王办理",
+          avatar: "T2",
+          desc: "审核通过后的订单制锁、延续确认；顺丰打单发货在「管理中心 · 物流管理」集中办理。",
+          pendingTitle: "待我处理",
+          pending: [
+            { label: "订单待办理", count: 6, unit: "单", href: "order-manage.html?tab=pending", tone: "primary" },
+            { label: "物流待打单", count: 2, unit: "单", href: "logistics-hub-manage.html?tab=pending", tone: "warning" }
+          ],
+          shortcuts: [
+            { label: "订单办理", sub: "制锁 / 延续", href: "order-manage.html?tab=pending", icon: "order" },
+            { label: "物流管理", sub: "打单 / 轨迹", href: "logistics-hub-manage.html", icon: "logistics" }
+          ],
+          feed: [
+            { text: "订单 DD20260605001 待制锁，请优先处理", href: "order-detail.html?id=1", action: "办理" },
+            { text: "今日 2 单待生成顺丰运单并打印面单", href: "logistics-hub-manage.html?tab=pending", action: "打单" },
+            { text: "订单 DD20260602001 延续待确认完成", href: "order-detail.html?id=9", action: "办理" }
+          ]
+        },
+        finance: {
+          id: "finance",
+          roleLabel: "财务",
+          name: "赵财务",
+          avatar: "FN",
+          desc: "收款退款与发票开具红冲。",
+          pendingTitle: "待我处理",
+          pending: [
+            { label: "发票待处理", count: 2, unit: "条", href: "invoice-manage.html", tone: "primary" },
+            { label: "可退款订单", count: 7, unit: "单", href: "finance-order-manage.html?tab=refundable", tone: "warning" }
+          ],
+          shortcuts: [
+            { label: "收款退款", sub: "查阅与办理退款", href: "finance-order-manage.html", icon: "finance" },
+            { label: "发票管理", sub: "审核 / 开具 / 红冲", href: "invoice-manage.html", icon: "invoice" }
+          ],
+          feed: [
+            { text: "FP20260608002 待审核，请核对抬头与关联订单", href: "invoice-detail.html?id=2", action: "审核" },
+            { text: "FP20260605001 审核通过，待开具电子发票", href: "invoice-detail.html?id=1", action: "开票" },
+            { text: "订单 DD20260607001 可退款（待邮寄），客服协商后在此办理", href: "finance-order-detail.html?id=6#refund", action: "退款" }
+          ]
+        },
+        manager: {
+          id: "manager",
+          roleLabel: "管理",
+          name: "陈管理",
+          avatar: "M",
+          desc: "查阅各业务办件与经营数据；日常制锁发货请交由事务员2 办理。",
+          pendingTitle: "需关注",
+          pending: [
+            { label: "待审核", count: 3, unit: "单", href: "order-audit-manage.html", tone: "primary", readonly: true },
+            { label: "订单待办理", count: 6, unit: "单", href: "order-manage.html?tab=pending", tone: "default", readonly: true },
+            { label: "物流待打单", count: 2, unit: "单", href: "logistics-hub-manage.html?tab=pending", tone: "warning", readonly: true },
+            { label: "今日新增订单", count: 3, unit: "单", href: "order-hub-manage.html", tone: "default", readonly: true },
+            { label: "即将到期 CA 锁", count: 8, unit: "把", href: "lock-manage.html", tone: "danger", readonly: true }
+          ],
+          shortcuts: [
+            { label: "经营概览", sub: "核心 KPI 总览", href: "stats-overview.html", icon: "stats" },
+            { label: "订单台账", sub: "全链路查阅", href: "order-hub-manage.html", icon: "hub" },
+            { label: "物流管理", sub: "在途运单查阅", href: "logistics-hub-manage.html?tab=transit", icon: "logistics" },
+            { label: "企业台账", sub: "订单沉淀档案", href: "enterprise-list.html", icon: "enterprise" },
+            { label: "CA锁台账", sub: "在管锁与到期", href: "lock-manage.html", icon: "lock" }
+          ],
+          feed: [
+            { text: "本月营业收入 ¥ 12,860，较上月 +8.2%", href: "stats-revenue.html", action: "查看" },
+            { text: "8 把 CA 锁将在 30 天内到期", href: "lock-manage.html", action: "台账" },
+            { text: "2 单待审核、2 单物流待打单，请督促岗位办理", href: "order-hub-manage.html", action: "台账" }
+          ],
+          analytics: {
+            kpis: [
+              { label: "本月营收", value: "¥ 12,860", foot: "较上月 +8.2%", href: "stats-revenue.html" },
+              { label: "完成订单", value: "18", foot: "新购 11 · 延续 7", href: "stats-overview.html" },
+              { label: "已开票金额", value: "¥ 1,390", foot: "已开票 3 笔", href: "stats-invoice.html" },
+              { label: "在管 CA 锁", value: "156", foot: "30 天内到期 8 把", href: "stats-enterprise.html" }
+            ],
+            reports: [
+              { label: "收入分析", href: "stats-revenue.html" },
+              { label: "商品销量", href: "stats-product.html" },
+              { label: "发票统计", href: "stats-invoice.html" },
+              { label: "企业与锁", href: "stats-enterprise.html" }
+            ]
+          }
+        }
+      };
+
+      var ICONS = {
+        cert: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V4l8-2 8 2v16l-8 2-8-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10h6M9 14h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        invalid: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M15 9l-6 6M9 9l6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        finance: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        hub: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        order: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h12l2 3v13H4V4l2 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        logistics: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h11v8H3V7Z" stroke="currentColor" stroke-width="1.6"/><path d="M14 10h4l3 3v2h-7v-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17" r="2" stroke="currentColor" stroke-width="1.6"/></svg>',
+        invoice: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h10v18l-3-2-3 2-3-2-3 2V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        stats: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="14" width="3" height="6" rx="0.5" stroke="currentColor" stroke-width="1.6"/><rect x="10.5" y="10" width="3" height="10" rx="0.5" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="6" width="3" height="14" rx="0.5" stroke="currentColor" stroke-width="1.6"/></svg>',
+        enterprise: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-5h6v5" stroke="currentColor" stroke-width="1.6"/></svg>',
+        lock: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>'
+      };
+
+      var params = new URLSearchParams(location.search);
+      var roleId = params.get("role") || "t1";
+      if (!ROLES[roleId]) roleId = "t1";
+      var role = ROLES[roleId];
+
+      function iconHtml(key) {
+        return ICONS[key] || ICONS.hub;
+      }
+
+      function renderPlatformOverview(roleKey) {
+        var mineSet = {};
+        (ROLE_OVERVIEW_MINE[roleKey] || []).forEach(function (id) { mineSet[id] = true; });
+        return '<section class="dash-card dash-card--overview" aria-labelledby="dashOverviewTitle">' +
+          '<header class="dash-card-head">' +
+          '<div><h2 id="dashOverviewTitle">平台待办概览</h2>' +
+          '<p class="dash-card-sub">各模块待处理量汇总，全岗位可见；标「与我相关」为本岗位主责项</p></div>' +
+          '</header>' +
+          '<div class="dash-overview-grid">' +
+          PLATFORM_OVERVIEW.map(function (item) {
+            var mineCls = mineSet[item.id] ? " dash-overview-tile--mine" : "";
+            var mineTag = mineSet[item.id] ? '<span class="dash-overview-mine">与我相关</span>' : "";
+            return '<a class="dash-overview-tile dash-overview-tile--' + item.tone + mineCls + '" href="' + item.href + '">' +
+              mineTag +
+              '<span class="dash-overview-value">' + item.count + '</span>' +
+              '<span class="dash-overview-label">' + item.label + '</span>' +
+              '<span class="dash-overview-module">' + item.module + '</span>' +
+              '</a>';
+          }).join("") +
+          '</div></section>';
+      }
+
+      function renderPending(items, title) {
+        if (!items.length) {
+          return '<section class="dash-card"><header class="dash-card-head"><h2>' + title + '</h2></header><p class="dash-empty">暂无待办，辛苦了。</p></section>';
+        }
+        return '<section class="dash-card dash-card--pending">' +
+          '<header class="dash-card-head"><h2>' + title + '</h2><span class="dash-card-hint">点击进入办理</span></header>' +
+          '<ul class="dash-pending-list">' +
+          items.map(function (item) {
+            return '<li class="dash-pending-item dash-pending-item--' + item.tone + '">' +
+              '<a href="' + item.href + '">' +
+              '<span class="dash-pending-label">' + item.label + (item.readonly ? ' <em class="dash-pending-tag">查阅</em>' : '') + '</span>' +
+              '<span class="dash-pending-count"><strong>' + item.count + '</strong><small>' + item.unit + '</small></span>' +
+              '</a></li>';
+          }).join("") +
+          '</ul></section>';
+      }
+
+      function renderShortcuts(items) {
+        return '<section class="dash-card dash-card--shortcuts">' +
+          '<header class="dash-card-head"><h2>快捷入口</h2></header>' +
+          '<div class="dash-shortcuts dash-shortcuts--' + Math.min(items.length, 4) + '">' +
+          items.map(function (s) {
+            return '<a class="dash-shortcut" href="' + s.href + '">' +
+              '<span class="dash-shortcut-icon">' + iconHtml(s.icon) + '</span>' +
+              '<span class="dash-shortcut-text"><strong>' + s.label + '</strong><small>' + s.sub + '</small></span>' +
+              '</a>';
+          }).join("") +
+          '</div></section>';
+      }
+
+      function renderFeed(items) {
+        return '<section class="dash-card dash-card--feed">' +
+          '<header class="dash-card-head"><h2>近期动态</h2><span class="dash-card-hint">演示：摘自各模块示例订单/发票状态</span></header>' +
+          '<ul class="dash-feed-list">' +
+          items.map(function (item) {
+            return '<li class="dash-feed-item"><span class="dash-feed-dot" aria-hidden="true"></span>' +
+              '<p class="dash-feed-text">' + item.text + '</p>' +
+              '<a class="btn-link dash-feed-action" href="' + item.href + '">' + item.action + '</a></li>';
+          }).join("") +
+          '</ul></section>';
+      }
+
+      function renderAnalytics(data) {
+        if (!data) return "";
+        return '<section class="dash-card dash-card--analytics">' +
+          '<header class="dash-card-head dash-card-head--split">' +
+          '<div><h2>经营数据速览</h2><p class="dash-card-sub">仅管理角色可见 · 数据口径与「经营分析」一致</p></div>' +
+          '<a class="btn-link" href="stats-overview.html">进入经营分析 →</a>' +
+          '</header>' +
+          '<div class="dash-kpi-row">' +
+          data.kpis.map(function (k) {
+            return '<a class="dash-kpi" href="' + k.href + '">' +
+              '<span class="dash-kpi-label">' + k.label + '</span>' +
+              '<span class="dash-kpi-value">' + k.value + '</span>' +
+              '<span class="dash-kpi-foot">' + k.foot + '</span></a>';
+          }).join("") +
+          '</div>' +
+          '<div class="dash-report-links">' +
+          data.reports.map(function (r) {
+            return '<a class="dash-report-link" href="' + r.href + '">' + r.label + '</a>';
+          }).join("") +
+          '</div></section>';
+      }
+
+      function renderRoleSwitch(current) {
+        var options = [
+          { id: "t1", label: "事务员1" },
+          { id: "t2", label: "事务员2" },
+          { id: "finance", label: "财务" },
+          { id: "manager", label: "管理" }
+        ];
+        return '<div class="dash-demo-bar">' +
+          '<span class="dash-demo-label">演示切换角色</span>' +
+          '<div class="dash-demo-switch">' +
+          options.map(function (o) {
+            var cls = o.id === current ? " is-active" : "";
+            return '<a class="dash-demo-pill' + cls + '" href="dashboard.html?role=' + o.id + '">' + o.label + '</a>';
+          }).join("") +
+          '</div></div>';
+      }
+
+      document.getElementById("topbarName").textContent = role.name;
+      document.getElementById("topbarMeta").textContent = role.roleLabel + " · 2026-06-16";
+      document.getElementById("topbarAvatar").textContent = role.avatar;
+
+      document.getElementById("dashboardApp").innerHTML =
+        '<div class="dash-hero">' +
+          '<div class="dash-hero-body">' +
+            '<p class="dash-hero-eyebrow">工作台</p>' +
+            '<h1 class="dash-hero-title">您好，' + role.name + '</h1>' +
+            '<p class="dash-hero-desc">' + role.desc + '</p>' +
+          '</div>' +
+          '<div class="dash-hero-aside">' +
+            '<span class="dash-role-badge">' + role.roleLabel + '</span>' +
+            '<time class="dash-hero-date" datetime="2026-06-16">2026年6月16日 星期二</time>' +
+          '</div>' +
+        '</div>' +
+        renderRoleSwitch(roleId) +
+        renderPlatformOverview(roleId) +
+        '<div class="dash-layout">' +
+          '<div class="dash-col-main">' +
+            renderPending(role.pending, role.pendingTitle) +
+            renderFeed(role.feed) +
+          '</div>' +
+          '<div class="dash-col-side">' +
+            renderShortcuts(role.shortcuts) +
+          '</div>' +
+        '</div>' +
+        renderAnalytics(role.analytics);
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

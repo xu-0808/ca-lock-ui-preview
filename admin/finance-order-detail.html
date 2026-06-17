@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>收款退款详情 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text"><strong>CA锁服务平台</strong><span>企业 CA 锁业务管理端</span></div>
+      </div>
+                                                                                          <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-audit-manage.html" class="sidebar-link">订单审核</a>
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link active">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="logistics-hub-manage.html" class="sidebar-link">物流管理</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a><span class="breadcrumb-sep">/</span>
+          <a href="finance-order-manage.html">收款退款</a><span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumbNo">—</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info"><span class="topbar-user-name">赵财务</span><span class="topbar-user-meta">财务角色 · 2026-06-16</span></div>
+          <div class="topbar-avatar" aria-hidden="true">FN</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content" id="mainContent">
+        <div class="order-detail-summary">
+          <div class="order-detail-summary-head">
+            <div class="order-detail-summary-title">
+              <span class="order-detail-summary-label">订单收款</span>
+              <h1 id="orderNo">—</h1>
+              <span class="order-detail-tag" id="bizTag">—</span>
+            </div>
+            <a class="btn btn-default btn-sm" href="finance-order-manage.html">返回列表</a>
+          </div>
+          <div class="order-detail-summary-stats">
+            <div class="order-detail-stat-card"><div class="label">订单金额</div><div class="value" id="statAmount">—</div></div>
+            <div class="order-detail-stat-card"><div class="label">已退金额</div><div class="value" id="statRefunded">—</div></div>
+            <div class="order-detail-stat-card"><div class="label">可退余额</div><div class="value" id="statRemain">—</div></div>
+            <div class="order-detail-stat-card"><div class="label">支付时间</div><div class="value" id="statPaid">—</div></div>
+          </div>
+          <div class="order-detail-status-banner order-detail-status-banner--pending" id="statusBanner">
+            <h3 class="order-detail-status-title" id="statusTitle">—</h3>
+            <p class="order-detail-status-desc" id="statusDesc">—</p>
+          </div>
+        </div>
+
+        <div class="order-detail-zone order-detail-zone--info">
+          <div class="order-detail-zone-head">
+            <span class="order-detail-zone-badge order-detail-zone-badge--info">查阅</span>
+            <div class="order-detail-zone-head-text">
+              <h2 class="order-detail-zone-title">订单信息</h2>
+              <p class="order-detail-zone-desc">商品、下单人、支付与企业信息，供财务核对后再办理退款</p>
+            </div>
+          </div>
+          <div class="order-detail-zone-body">
+            <section class="ent-detail-section ent-detail-section--in-zone">
+              <div class="ent-detail-section-head"><div><h3>商品信息</h3><p>与小程序下单页、订单办理详情一致</p></div></div>
+              <div class="ent-detail-section-body">
+                <div class="audit-block audit-block--compact audit-block--flat">
+                  <dl class="audit-dl audit-dl--2col" id="productInfo"></dl>
+                </div>
+              </div>
+            </section>
+            <section class="ent-detail-section ent-detail-section--in-zone">
+              <div class="ent-detail-section-head"><div><h3>下单人</h3><p>小程序支付账号与订单经办人</p></div></div>
+              <div class="ent-detail-section-body">
+                <div class="audit-block audit-block--compact audit-block--flat">
+                  <dl class="audit-dl audit-dl--2col" id="buyerInfo"></dl>
+                </div>
+              </div>
+            </section>
+            <section class="ent-detail-section ent-detail-section--in-zone">
+              <div class="ent-detail-section-head"><div><h3>支付信息</h3><p>对接微信商户号支付结果，退款时将引用以下单号</p></div></div>
+              <div class="ent-detail-section-body">
+                <div class="audit-block audit-block--compact audit-block--flat">
+                  <dl class="audit-dl audit-dl--2col" id="paymentInfo"></dl>
+                </div>
+              </div>
+            </section>
+            <section class="ent-detail-section ent-detail-section--in-zone">
+              <div class="ent-detail-section-head"><div><h3>企业与业务</h3><p>业务进度仅供参考；制锁发货请至订单办理</p></div></div>
+              <div class="ent-detail-section-body">
+                <div class="audit-block audit-block--compact audit-block--flat">
+                  <dl class="audit-dl audit-dl--2col" id="bizInfo"></dl>
+                </div>
+              </div>
+            </section>
+            <p class="stats-note">业务办理请至 <a class="btn-link" href="#" id="linkBizOrder">订单办理详情</a>（业务人员权限）。</p>
+          </div>
+        </div>
+
+        <div class="order-detail-zone order-detail-zone--info" id="refundHistoryZone" hidden>
+          <div class="order-detail-zone-head">
+            <span class="order-detail-zone-badge order-detail-zone-badge--info">记录</span>
+            <div class="order-detail-zone-head-text">
+              <h2 class="order-detail-zone-title">退款记录</h2>
+              <p class="order-detail-zone-desc">同一订单可多次发起退款，累计退款金额不超过订单支付金额</p>
+            </div>
+          </div>
+          <div class="order-detail-zone-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>退款单号</th>
+                    <th>退款金额</th>
+                    <th>微信退款单号</th>
+                    <th>退款原因</th>
+                    <th>操作人</th>
+                    <th>退款时间</th>
+                    <th class="col-actions">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="refundHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-detail-zone order-detail-zone--work" id="refundZone">
+          <div class="order-detail-zone-head">
+            <span class="order-detail-zone-badge">办理</span>
+            <div class="order-detail-zone-head-text">
+              <h2 class="order-detail-zone-title">退款</h2>
+              <p class="order-detail-zone-desc" id="refundZoneDesc">—</p>
+            </div>
+          </div>
+          <div class="order-detail-zone-body">
+            <section class="ent-detail-section ent-detail-section--in-zone">
+              <div class="ent-detail-section-body invoice-handle-body" id="refundBody"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var orders = {
+        "1": {
+          no: "DD20260605001", biz: "new", service: "新疆CA锁新购", enterprise: "乌鲁木齐恒远建筑有限公司", creditCode: "91650100MA772345602",
+          applicant: "王五", mobile: "13790129012", wxId: "oMn7oP8qR9sT0uV1wX2yZ3aB4",
+          sku: "新锁 含一年服务费", shipping: "顺丰包邮", qty: 1,
+          amount: 430, payMethod: "微信支付", paidAt: "2026-06-05 16:20",
+          wxOutTradeNo: "DD20260605001", wxTransactionId: "4200001985202506051620123456",
+          bizStatus: "待制锁", invoice: "未开票", refundStatus: "none", refunds: []
+        },
+        "2": {
+          no: "DD20260603002", biz: "new", service: "新疆CA锁新购", enterprise: "新疆天山建设工程有限公司", creditCode: "91650100MA771234501",
+          applicant: "张三", mobile: "13812341234", wxId: "oXk8m2aB3cD4eF5gH6iJ7kL8",
+          sku: "新锁 含三年服务费", shipping: "顺丰包邮", qty: 1,
+          amount: 730, payMethod: "微信支付", paidAt: "2026-06-03 10:16",
+          wxOutTradeNo: "DD20260603002", wxTransactionId: "4200001985202506031016234567",
+          bizStatus: "已邮寄", invoice: "未开票", refundStatus: "partial",
+          refunds: [
+            { detailId: "1", no: "TK20260604001", amount: 200, reason: "客户协商退部分服务费", handler: "赵财务", refundedAt: "2026-06-04 15:20", wxRefundId: "5030000120250604152034567890" }
+          ]
+        },
+        "3": {
+          no: "DD20260528001", biz: "new", service: "新疆CA锁新购", enterprise: "新疆昆仑市政工程有限公司", creditCode: "91650100MA773001001",
+          applicant: "李四", mobile: "13956785678", wxId: "oPq3rS4tU5vW6xY7zA8bC9dE0",
+          sku: "新锁 含一年服务费", shipping: "顺丰到付", qty: 2,
+          amount: 430, payMethod: "微信支付", paidAt: "2026-05-28 11:02",
+          wxOutTradeNo: "DD20260528001", wxTransactionId: "4200001985202505281102345678",
+          bizStatus: "已完成", invoice: "已开票（已红冲）", refundStatus: "full",
+          refunds: [
+            { detailId: "2", no: "TK20260528001", amount: 430, reason: "客户协商退费，误购", handler: "赵财务", refundedAt: "2026-05-29 16:20", wxRefundId: "5030000120250529162034567891" }
+          ]
+        },
+        "4": {
+          no: "DD20260520002", biz: "renew", service: "新疆CA锁延续", enterprise: "新疆天山建设工程有限公司", creditCode: "91650100MA771234501",
+          applicant: "张三", mobile: "13812341234", wxId: "oXk8m2aB3cD4eF5gH6iJ7kL8",
+          sku: "延续 一年服务费", years: 1, lockNo: "新疆天山建设工程有限公司482916",
+          amount: 200, payMethod: "微信支付", paidAt: "2026-05-20 09:31",
+          wxOutTradeNo: "DD20260520002", wxTransactionId: "4200001985202505200931456789",
+          bizStatus: "已完成", invoice: "待开票", refundStatus: "none", refunds: []
+        },
+        "6": {
+          no: "DD20260607001", biz: "new", service: "新疆CA锁新购", enterprise: "新疆西域交通建设集团有限公司", creditCode: "91650100MA774567890",
+          applicant: "赵六", mobile: "13699887766", wxId: "oAb1cD2eF3gH4iJ5kL6mN7oP8",
+          sku: "新锁 含三年服务费", shipping: "顺丰包邮", qty: 1,
+          amount: 730, payMethod: "微信支付", paidAt: "2026-06-07 09:15",
+          wxOutTradeNo: "DD20260607001", wxTransactionId: "4200001985202506070915567890",
+          bizStatus: "待邮寄", invoice: "未开票", refundStatus: "none", refunds: []
+        },
+        "9": {
+          no: "DD20260602001", biz: "new", service: "新疆CA锁新购", enterprise: "新疆天山建设工程有限公司", creditCode: "91650100MA771234501",
+          applicant: "张三", mobile: "13812341234", wxId: "oXk8m2aB3cD4eF5gH6iJ7kL8",
+          sku: "新锁 含三年服务费", shipping: "顺丰包邮", qty: 1,
+          amount: 730, payMethod: "微信支付", paidAt: "2026-06-02 15:55",
+          wxOutTradeNo: "DD20260602001", wxTransactionId: "4200001985202506021555678901",
+          bizStatus: "待制锁", invoice: "未开票", refundStatus: "none", refunds: []
+        }
+      };
+
+      function refundedTotal(o) {
+        return (o.refunds || []).reduce(function (sum, r) { return sum + r.amount; }, 0);
+      }
+
+      function remainRefundable(o) {
+        return Math.max(0, +(o.amount - refundedTotal(o)).toFixed(2));
+      }
+
+      function refundStatusLabel(o) {
+        var total = refundedTotal(o);
+        if (total <= 0) return "—";
+        if (total >= o.amount) return "已全额退款";
+        return "部分退款（已退 ¥ " + total.toFixed(2) + "）";
+      }
+
+      var id = new URLSearchParams(location.search).get("id") || "1";
+      var o = orders[id];
+      if (!o) { document.getElementById("mainContent").innerHTML = "<p>订单不存在</p>"; return; }
+
+      var refunded = refundedTotal(o);
+      var remain = remainRefundable(o);
+
+      document.getElementById("breadcrumbNo").textContent = o.no;
+      document.getElementById("orderNo").textContent = o.no;
+      document.getElementById("bizTag").textContent = o.biz === "renew" ? "延续" : "新购";
+      document.getElementById("statAmount").textContent = "¥ " + o.amount.toFixed(2);
+      document.getElementById("statRefunded").textContent = refunded > 0 ? "¥ " + refunded.toFixed(2) : "—";
+      document.getElementById("statRemain").textContent = "¥ " + remain.toFixed(2);
+      document.getElementById("statPaid").textContent = o.paidAt;
+      document.getElementById("linkBizOrder").href = "order-detail.html?id=" + id;
+
+      var productHtml =
+        "<dt>服务名称</dt><dd>" + o.service + "</dd>" +
+        "<dt>业务类型</dt><dd>" + (o.biz === "renew" ? "延续" : "新购") + "</dd>" +
+        "<dt>商品规格</dt><dd>" + o.sku + "</dd>";
+      if (o.biz === "new") {
+        productHtml +=
+          "<dt>配送方式</dt><dd>" + o.shipping + "</dd>" +
+          "<dt>办理数量</dt><dd>" + o.qty + " 把</dd>";
+      } else {
+        productHtml +=
+          "<dt>延续锁号</dt><dd>" + (o.lockNo || "—") + "</dd>" +
+          "<dt>延续年限</dt><dd>" + (o.years || 1) + " 年</dd>";
+      }
+      productHtml += "<dt>订单金额</dt><dd>¥ " + o.amount.toFixed(2) + "</dd>";
+      document.getElementById("productInfo").innerHTML = productHtml;
+
+      document.getElementById("buyerInfo").innerHTML =
+        "<dt>经办人姓名</dt><dd>" + o.applicant + "</dd>" +
+        "<dt>经办人手机号</dt><dd>" + o.mobile + "</dd>" +
+        '<dt>购买人微信 OpenID</dt><dd class="col-code">' + o.wxId + "</dd>" +
+        "<dt>下单企业</dt><dd>" + o.enterprise + "</dd>";
+
+      document.getElementById("paymentInfo").innerHTML =
+        "<dt>支付方式</dt><dd>" + o.payMethod + "</dd>" +
+        "<dt>支付时间</dt><dd>" + o.paidAt + "</dd>" +
+        '<dt>商户订单号</dt><dd class="col-code">' + o.wxOutTradeNo + "</dd>" +
+        '<dt>微信支付订单号</dt><dd class="col-code">' + o.wxTransactionId + "</dd>" +
+        "<dt>累计已退</dt><dd>" + (refunded > 0 ? "¥ " + refunded.toFixed(2) : "—") + "</dd>" +
+        "<dt>可退余额</dt><dd>¥ " + remain.toFixed(2) + "</dd>";
+
+      document.getElementById("bizInfo").innerHTML =
+        "<dt>企业名称</dt><dd>" + o.enterprise + "</dd>" +
+        "<dt>统一社会信用代码</dt><dd>" + o.creditCode + "</dd>" +
+        "<dt>业务状态</dt><dd>" + o.bizStatus + "</dd>" +
+        "<dt>开票状态</dt><dd>" + o.invoice + "</dd>" +
+        "<dt>退款状态</dt><dd>" + refundStatusLabel(o) + "</dd>";
+
+      var historyZone = document.getElementById("refundHistoryZone");
+      var historyBody = document.getElementById("refundHistoryBody");
+      if (o.refunds && o.refunds.length) {
+        historyZone.hidden = false;
+        historyBody.innerHTML = o.refunds.map(function (r) {
+          return "<tr>" +
+            "<td>" + r.no + "</td>" +
+            "<td>¥ " + r.amount.toFixed(2) + "</td>" +
+            '<td class="col-code">' + r.wxRefundId + "</td>" +
+            "<td>" + r.reason + "</td>" +
+            "<td>" + r.handler + "</td>" +
+            "<td>" + r.refundedAt + "</td>" +
+            '<td class="col-actions"><a class="btn-link" href="refund-detail.html?id=' + r.detailId + '">查看</a></td>' +
+            "</tr>";
+        }).join("");
+      }
+
+      var body = document.getElementById("refundBody");
+      var desc = document.getElementById("refundZoneDesc");
+      var banner = document.getElementById("statusBanner");
+
+      if (remain <= 0) {
+        document.getElementById("statusTitle").textContent = "已全额退款";
+        document.getElementById("statusDesc").textContent = "累计退款 ¥ " + refunded.toFixed(2) + "，款项已原路退回用户微信。";
+        banner.className = "order-detail-status-banner order-detail-status-banner--success";
+        desc.textContent = "该订单支付金额已全部退回，不可再次发起退款";
+        body.innerHTML = '<p class="order-workflow-done-note">如需查阅单笔退款详情，请在上方的退款记录中点击查看。</p>';
+      } else if (refunded > 0) {
+        document.getElementById("statusTitle").textContent = "部分退款，可继续退";
+        document.getElementById("statusDesc").textContent = "已退 ¥ " + refunded.toFixed(2) + "，还可退 ¥ " + remain.toFixed(2) + "。";
+        banner.className = "order-detail-status-banner order-detail-status-banner--pending";
+        renderRefundForm(body, desc, o, remain, refunded);
+      } else {
+        document.getElementById("statusTitle").textContent = "可办理退款";
+        document.getElementById("statusDesc").textContent = "定制商品不支持客户在小程序申请退款；客户联系客服后，请在此发起微信原路退款。";
+        banner.className = "order-detail-status-banner order-detail-status-banner--pending";
+        renderRefundForm(body, desc, o, remain, refunded);
+      }
+
+      function renderRefundForm(body, desc, order, maxAmount, alreadyRefunded) {
+        desc.textContent = "对接微信商户号退款接口，支持全额或部分原路退回；同一订单可多次退款，累计不超过支付金额";
+        var invoiceBlocked = order.invoice.indexOf("已开票") >= 0 && order.invoice.indexOf("红冲") < 0;
+        body.innerHTML =
+          '<p class="stats-note" style="margin-bottom:16px;">本次最多可退 <strong>¥ ' + maxAmount.toFixed(2) + '</strong>' +
+          (alreadyRefunded > 0 ? '（订单 ¥ ' + order.amount.toFixed(2) + '，已退 ¥ ' + alreadyRefunded.toFixed(2) + '）' : "") +
+          "。提交后将调用微信退款 API，款项退回用户微信支付账户。</p>" +
+          '<div class="form-group"><label for="refundReason">退款原因<span class="required">*</span></label><textarea class="audit-textarea" id="refundReason" rows="3" placeholder="如：客户联系客服协商退费、重复下单、部分退服务费等"></textarea></div>' +
+          '<div class="form-group"><label for="refundAmountInput">本次退款金额（元）<span class="required">*</span></label>' +
+          '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+          '<input type="number" id="refundAmountInput" min="0.01" max="' + maxAmount + '" step="0.01" value="' + maxAmount.toFixed(2) + '" style="max-width:160px;padding:6px 10px;border:1px solid #d9d9d9;border-radius:4px;" />' +
+          '<button type="button" class="btn btn-default btn-sm" id="btnFillRemain">填入可退余额</button>' +
+          '</div>' +
+          '<p class="stats-note" style="margin-top:6px;">可小于订单金额进行部分退款；若仍需继续退，可再次发起，直至累计达到 ¥ ' + order.amount.toFixed(2) + "。</p></div>" +
+          (invoiceBlocked
+            ? '<div class="page-alert" style="margin-bottom:12px;"><span class="page-alert-text">该订单已开票，请先完成发票红冲再退款</span></div>'
+            : '<p class="stats-note">已开票订单须先红冲发票后再退款。</p>') +
+          '<div class="order-workflow-actions"><button type="button" class="btn btn-primary btn-sm" id="btnSubmitRefund">确认退款</button></div>';
+
+        document.getElementById("btnFillRemain").addEventListener("click", function () {
+          document.getElementById("refundAmountInput").value = maxAmount.toFixed(2);
+        });
+
+        document.getElementById("btnSubmitRefund").addEventListener("click", function () {
+          var reason = (document.getElementById("refundReason").value || "").trim();
+          var amountVal = parseFloat(document.getElementById("refundAmountInput").value);
+          if (!reason) { alert("请填写退款原因"); return; }
+          if (!amountVal || amountVal <= 0) { alert("请输入有效的退款金额"); return; }
+          if (amountVal > maxAmount + 0.001) {
+            alert("退款金额不能超过可退余额 ¥ " + maxAmount.toFixed(2));
+            return;
+          }
+          if (invoiceBlocked) {
+            alert("该订单已开票，请先在发票管理中完成红冲后再退款。");
+            return;
+          }
+          var isFull = Math.abs(amountVal - maxAmount) < 0.001 && Math.abs(maxAmount + alreadyRefunded - order.amount) < 0.001;
+          var msg = "确认退款 ¥ " + amountVal.toFixed(2) + "？\n将调用微信商户号退款接口原路退回用户微信。";
+          if (!isFull) msg += "\n（部分退款，订单仍可继续退剩余 ¥ " + (maxAmount - amountVal).toFixed(2) + "）";
+          if (!confirm(msg)) return;
+          alert("退款成功（演示），微信退款单号 5030000120250616" + Date.now().toString().slice(-6) + "，已退回用户微信。");
+          location.href = remainRefundable(order) - amountVal <= 0.001
+            ? "finance-order-manage.html?tab=refunded"
+            : "finance-order-detail.html?id=" + id;
+        });
+      }
+
+      if (location.hash === "#refund") {
+        document.getElementById("refundZone").scrollIntoView({ behavior: "smooth" });
+      }
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

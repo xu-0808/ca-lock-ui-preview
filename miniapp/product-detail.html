@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>商品详情 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow page-product-detail">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="product.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title" id="pageTitle">商品详情</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <div class="product-gallery">
+        <div class="product-gallery-viewport" id="galleryViewport">
+          <div class="product-gallery-track" id="galleryTrack"></div>
+        </div>
+        <span class="product-gallery-indicator" id="galleryIndicator">1/3</span>
+        <div class="product-gallery-dots" id="galleryDots"></div>
+      </div>
+
+      <div class="product-info-head">
+        <div class="product-price-block">
+          <p class="product-price"><span class="currency">¥</span><span id="productPrice">430</span><span class="suffix" id="priceSuffix" hidden></span></p>
+        </div>
+        <div class="product-title-block">
+          <h2 class="product-title" id="productTitle">「新锁」新疆CA锁企业机构数字认证服务</h2>
+        </div>
+      </div>
+
+      <div class="product-options" id="productOptions">
+        <button type="button" class="product-row product-row--clickable" id="addressRow">
+          <span class="product-row-label">送至</span>
+          <div class="product-row-value" id="addressBarMain"></div>
+          <svg class="product-row-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="product-row">
+          <span class="product-row-label">选择</span>
+          <div class="product-row-value" id="selectArea"></div>
+        </div>
+        <div class="product-row" id="qtyRow">
+          <span class="product-row-label">数量</span>
+          <div class="product-row-value">
+            <div class="product-qty-stepper">
+              <button type="button" class="product-qty-btn" id="qtyMinus" aria-label="减少">−</button>
+              <input class="product-qty-input" id="lockQty" type="text" value="1" readonly aria-label="数量" />
+              <button type="button" class="product-qty-btn" id="qtyPlus" aria-label="增加">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-row" id="courierRow">
+          <span class="product-row-label">快递</span>
+          <span class="product-row-value" id="courierValue">顺丰速运</span>
+        </div>
+        <a class="product-row product-row--clickable product-row--guide" id="guideRow" href="product-apply-guide.html?type=new&from=detail">
+          <span class="product-row-label">资料准备</span>
+          <span class="product-row-value product-row-value--emph">查看办理资料准备指南</span>
+          <svg class="product-row-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="product-row">
+          <span class="product-row-label">说明</span>
+          <span class="product-row-value" id="serviceNote">下单时需一并填写企业资料与证明材料，支付后由工作人员审核订单与资料。</span>
+        </div>
+      </div>
+
+      <div class="product-detail-head">商品详情</div>
+
+      <div class="product-detail-images" id="detailImages"></div>
+
+      <div class="spacer-bottom"></div>
+    </div>
+
+    <div class="product-detail-bar">
+      <button type="button" class="product-detail-service" onclick="alert('已打开客服咨询入口')">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14a8 8 0 0116 0v2.2a2.8 2.8 0 01-2.8 2.8H14l-3.5 3v-3H6.8A2.8 2.8 0 014 16.2V14z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>客服</span>
+      </button>
+      <a class="product-detail-buy" id="buyBtn" href="product-apply.html?type=new">立即购买</a>
+    </div>
+
+    <div class="preview-modal preview-modal--sheet" id="addressModal" hidden>
+      <div class="preview-modal-dialog preview-modal-dialog--sheet">
+        <div class="preview-modal-head">
+          <h3 class="preview-modal-title">选择收货地址</h3>
+          <button type="button" class="preview-modal-close" id="addressModalClose" aria-label="关闭">×</button>
+        </div>
+        <div class="preview-modal-body">
+          <div class="apply-option-list" id="addressList"></div>
+          <button type="button" class="btn btn-outline btn-block address-add-btn" id="addAddressBtn">+ 新增收货地址</button>
+          <div class="address-form-panel" id="newAddressPanel" hidden>
+            <div class="form-field">
+              <label class="form-label" for="addrName">收货人</label>
+              <input class="form-input" id="addrName" type="text" placeholder="请输入收货人姓名" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="addrPhone">手机号</label>
+              <input class="form-input" id="addrPhone" type="tel" placeholder="请输入收货人手机号" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="addrRegion">所在地区</label>
+              <input class="form-input" id="addrRegion" type="text" placeholder="省 / 市 / 区" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="addrDetail">详细地址</label>
+              <input class="form-input" id="addrDetail" type="text" placeholder="街道、楼栋、楼层、门牌号等" />
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="saveAddressBtn">保存并使用</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">提供参照图后，路径示例：../assets/ui-reference/页面名.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var PLACEHOLDER_ICON =
+        '<svg class="product-img-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+          '<rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/>' +
+          '<circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/>' +
+          '<path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>';
+
+      var isRenew = new URLSearchParams(location.search).get("type") === "renew";
+      var configs = {
+        new: {
+          title: "「新锁」新疆CA锁企业机构数字认证服务",
+          price: 430,
+          combos: [
+            { id: "new-1y-free", sku: "新锁 含一年服务费", shipping: "顺丰包邮", shippingType: "free", price: 430 },
+            { id: "new-3y-free", sku: "新锁 含三年服务费", shipping: "顺丰包邮", shippingType: "free", price: 730 },
+            { id: "new-1y-cod", sku: "新锁 含一年服务费", shipping: "顺丰到付", shippingType: "cod", price: 400 },
+            { id: "new-3y-cod", sku: "新锁 含三年服务费", shipping: "顺丰到付", shippingType: "cod", price: 700 }
+          ],
+          note: "须经办人本人购买；填写企业、法人及经办人信息，上传营业执照、法人身份证与授权书，支付后由工作人员审核订单与资料。",
+          courier: "顺丰速运",
+          applyType: "new",
+          gallery: [
+            { label: "主图 1", file: "xjca-new-banner-1.png", w: 800, h: 800, ready: true },
+            { label: "主图 2", file: "xjca-new-banner-2.png", w: 800, h: 800, ready: true },
+            { label: "主图 3", file: "xjca-new-banner-3.png", w: 800, h: 800, ready: true }
+          ],
+          details: [
+            { label: "详情长图 1", file: "xjca-new-detail-1.png", w: 750, h: 1600 },
+            { label: "详情长图 2", file: "xjca-new-detail-2.png", w: 750, h: 1600 }
+          ]
+        },
+        renew: {
+          title: "新疆CA锁延续 · 数字证书延期服务",
+          price: 200,
+          combos: [
+            { id: "renew-1y", sku: "延续 一年服务费", shipping: "无需邮寄", shippingType: "none", price: 200 }
+          ],
+          note: "须经办人本人购买；填写企业、法人及经办人信息，上传证明材料，支付后由工作人员审核订单与资料。",
+          courier: "无需邮寄",
+          applyType: "renew",
+          gallery: [
+            { label: "主图 1", file: "xjca-renew-banner-1.png", w: 800, h: 800 },
+            { label: "主图 2", file: "xjca-renew-banner-2.png", w: 800, h: 800 }
+          ],
+          details: [
+            { label: "详情长图 1", file: "xjca-renew-detail-1.png", w: 750, h: 1600 }
+          ]
+        }
+      };
+
+      var cfg = isRenew ? configs.renew : configs.new;
+
+      function placeholderHtml(item, variant) {
+        return (
+          '<div class="product-img-placeholder product-img-placeholder--' + variant + '">' +
+            PLACEHOLDER_ICON +
+            '<p class="product-img-placeholder-label">' + item.label + '</p>' +
+            '<p class="product-img-placeholder-size">' + item.w + ' × ' + item.h + ' px</p>' +
+            '<p class="product-img-placeholder-file">assets/product/' + item.file + '</p>' +
+          '</div>'
+        );
+      }
+
+      document.getElementById("pageTitle").textContent = isRenew ? "新疆CA锁延续" : "新疆CA锁新购";
+      document.getElementById("productTitle").textContent = cfg.title;
+      document.getElementById("serviceNote").textContent = cfg.note;
+      document.getElementById("courierValue").textContent = cfg.courier || "顺丰速运";
+      var addressRow = document.getElementById("addressRow");
+      var qtyRow = document.getElementById("qtyRow");
+      var lockQtyInput = document.getElementById("lockQty");
+      var selectedAddressId = null;
+      var addresses = [];
+
+      if (isRenew) {
+        addressRow.hidden = true;
+        document.getElementById("courierRow").hidden = true;
+        initQtyStepper({ min: 1, max: 5, onChange: updatePriceDisplay });
+      } else {
+        initAddressPicker();
+        initQtyStepper({ min: 1, max: 3 });
+      }
+      document.getElementById("buyBtn").href = "product-apply.html?type=" + cfg.applyType;
+      document.getElementById("guideRow").href = "product-apply-guide.html?type=" + cfg.applyType + "&from=detail";
+
+      var galleryViewport = document.getElementById("galleryViewport");
+      var galleryTrack = document.getElementById("galleryTrack");
+      var galleryIndicator = document.getElementById("galleryIndicator");
+      var galleryDots = document.getElementById("galleryDots");
+      var slideCount = cfg.gallery.length;
+      var currentIndex = 0;
+      var autoTimer = null;
+      var resumeTimer = null;
+      var dragStartX = 0;
+      var dragDeltaX = 0;
+      var isDragging = false;
+
+      galleryTrack.innerHTML = cfg.gallery.map(function (item) {
+        var slide = item.ready
+          ? '<img src="../assets/product/' + item.file + '" alt="' + cfg.title + ' ' + item.label + '" draggable="false" />'
+          : placeholderHtml(item, "square");
+        return '<div class="product-gallery-slide">' + slide + '</div>';
+      }).join("");
+
+      function updateGalleryUI(index) {
+        galleryIndicator.textContent = (index + 1) + "/" + slideCount;
+        galleryDots.querySelectorAll(".product-gallery-dot").forEach(function (dot, i) {
+          dot.classList.toggle("is-active", i === index);
+        });
+      }
+
+      function setGallerySlide(index, animate) {
+        currentIndex = (index + slideCount) % slideCount;
+        galleryTrack.classList.toggle("is-dragging", !animate);
+        galleryTrack.style.transform = "translateX(-" + (currentIndex * 100) + "%)";
+        updateGalleryUI(currentIndex);
+      }
+
+      function stopAutoPlay() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        if (slideCount <= 1) return;
+        autoTimer = setInterval(function () {
+          setGallerySlide(currentIndex + 1, true);
+        }, 2000);
+      }
+
+      function pauseAutoPlay(ms) {
+        stopAutoPlay();
+        if (resumeTimer) clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(startAutoPlay, ms || 3000);
+      }
+
+      galleryDots.innerHTML = cfg.gallery.map(function (_, i) {
+        return '<button type="button" class="product-gallery-dot' + (i === 0 ? " is-active" : "") + '" aria-label="第' + (i + 1) + '张"></button>';
+      }).join("");
+
+      galleryDots.addEventListener("click", function (e) {
+        var dot = e.target.closest(".product-gallery-dot");
+        if (!dot) return;
+        var dots = Array.prototype.slice.call(galleryDots.querySelectorAll(".product-gallery-dot"));
+        var index = dots.indexOf(dot);
+        if (index < 0) return;
+        setGallerySlide(index, true);
+        pauseAutoPlay();
+      });
+
+      function onDragStart(clientX) {
+        isDragging = true;
+        dragStartX = clientX;
+        dragDeltaX = 0;
+        galleryViewport.classList.add("is-dragging");
+        galleryTrack.classList.add("is-dragging");
+        stopAutoPlay();
+      }
+
+      function onDragMove(clientX) {
+        if (!isDragging) return;
+        dragDeltaX = clientX - dragStartX;
+        var width = galleryViewport.clientWidth || 1;
+        var offset = -currentIndex * 100 + (dragDeltaX / width) * 100;
+        galleryTrack.style.transform = "translateX(" + offset + "%)";
+      }
+
+      function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        galleryViewport.classList.remove("is-dragging");
+        galleryTrack.classList.remove("is-dragging");
+        var width = galleryViewport.clientWidth || 1;
+        var threshold = width * 0.18;
+        if (dragDeltaX <= -threshold) {
+          setGallerySlide(currentIndex + 1, true);
+        } else if (dragDeltaX >= threshold) {
+          setGallerySlide(currentIndex - 1, true);
+        } else {
+          setGallerySlide(currentIndex, true);
+        }
+        pauseAutoPlay();
+      }
+
+      galleryViewport.addEventListener("pointerdown", function (e) {
+        if (e.button > 0) return;
+        galleryViewport.setPointerCapture(e.pointerId);
+        onDragStart(e.clientX);
+      });
+
+      galleryViewport.addEventListener("pointermove", function (e) {
+        if (!isDragging) return;
+        onDragMove(e.clientX);
+        if (Math.abs(dragDeltaX) > 6) e.preventDefault();
+      }, { passive: false });
+
+      galleryViewport.addEventListener("pointerup", function (e) {
+        if (galleryViewport.hasPointerCapture(e.pointerId)) {
+          galleryViewport.releasePointerCapture(e.pointerId);
+        }
+        onDragEnd();
+      });
+
+      galleryViewport.addEventListener("pointercancel", function (e) {
+        if (galleryViewport.hasPointerCapture(e.pointerId)) {
+          galleryViewport.releasePointerCapture(e.pointerId);
+        }
+        onDragEnd();
+      });
+
+      setGallerySlide(0, false);
+      startAutoPlay();
+
+      document.getElementById("detailImages").innerHTML = cfg.details.map(function (item) {
+        return placeholderHtml(item, "detail");
+      }).join("");
+
+      var selectArea = document.getElementById("selectArea");
+      var priceEl = document.getElementById("productPrice");
+      var suffixEl = document.getElementById("priceSuffix");
+
+      function getActiveCombo() {
+        var checked = selectArea.querySelector('input[name="productCombo"]:checked');
+        if (!checked) return null;
+        return {
+          id: checked.value,
+          sku: checked.dataset.sku,
+          shipping: checked.dataset.shipping,
+          shippingType: checked.dataset.shippingType,
+          price: Number(checked.dataset.price)
+        };
+      }
+
+      function updatePriceDisplay() {
+        var combo = getActiveCombo();
+        if (!combo) return;
+        if (isRenew) {
+          var years = Number(lockQtyInput.value) || 1;
+          priceEl.textContent = String(combo.price * years);
+        } else {
+          priceEl.textContent = String(combo.price);
+        }
+        suffixEl.hidden = true;
+      }
+
+      if (cfg.combos) {
+        selectArea.innerHTML =
+          '<div class="product-combo-list">' +
+          cfg.combos.map(function (combo, i) {
+            var titleText = combo.shippingType === "none" ? combo.sku : combo.sku + " · " + combo.shipping;
+            return (
+              '<div class="product-combo">' +
+                '<input type="radio" name="productCombo" id="' + combo.id + '" value="' + combo.id + '"' +
+                  ' data-sku="' + combo.sku + '" data-shipping="' + combo.shipping + '"' +
+                  ' data-shipping-type="' + combo.shippingType + '" data-price="' + combo.price + '"' +
+                  (i === 0 ? " checked" : "") + ' />' +
+                '<label for="' + combo.id + '">' +
+                  '<span class="product-combo-title">' + titleText + '</span>' +
+                  '<span class="product-combo-price">¥' + combo.price + '</span>' +
+                '</label>' +
+              '</div>'
+            );
+          }).join("") +
+          '</div>';
+        selectArea.addEventListener("change", updatePriceDisplay);
+        updatePriceDisplay();
+      } else if (cfg.skus) {
+        selectArea.innerHTML =
+          '<div class="product-sku-tags">' +
+          cfg.skus.map(function (sku, i) {
+            return '<span class="product-sku-tag' + (i === 0 ? " is-active" : "") + '">' + sku + "</span>";
+          }).join("") +
+          '</div>';
+        priceEl.textContent = String(cfg.price);
+        suffixEl.textContent = cfg.suffix || "起";
+        suffixEl.hidden = false;
+        selectArea.addEventListener("click", function (e) {
+          var tag = e.target.closest(".product-sku-tag");
+          if (!tag) return;
+          selectArea.querySelectorAll(".product-sku-tag").forEach(function (el) {
+            el.classList.remove("is-active");
+          });
+          tag.classList.add("is-active");
+        });
+      }
+
+      function maskPhone(phone) {
+        return phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2");
+      }
+
+      function loadAddresses() {
+        try {
+          var saved = JSON.parse(sessionStorage.getItem("userAddresses") || "null");
+          if (saved && saved.length) return saved;
+        } catch (e) {}
+        return [
+          {
+            id: "addr1",
+            name: "张三",
+            phone: "13812341234",
+            region: "新疆维吾尔自治区 乌鲁木齐市 天山区",
+            detail: "人民路 88 号天山大厦 12 层",
+            isDefault: true
+          },
+          {
+            id: "addr2",
+            name: "张三",
+            phone: "13812341234",
+            region: "新疆维吾尔自治区 乌鲁木齐市 沙依巴克区",
+            detail: "友好南路 66 号恒远大厦 8 层",
+            isDefault: false
+          }
+        ];
+      }
+
+      function saveAddresses() {
+        sessionStorage.setItem("userAddresses", JSON.stringify(addresses));
+      }
+
+      function getAddressById(id) {
+        return addresses.find(function (item) { return item.id === id; }) || null;
+      }
+
+      function renderAddressBar() {
+        var main = document.getElementById("addressBarMain");
+        var addr = selectedAddressId ? getAddressById(selectedAddressId) : null;
+        if (!addr) {
+          main.innerHTML = '<p class="product-address-empty">添加收货地址</p><p class="product-delivery-hint">顺丰可配送全国各地</p>';
+          return;
+        }
+        main.innerHTML =
+          '<p class="product-address-line">' + addr.region + ' ' + addr.detail + '</p>' +
+          '<p class="product-address-contact">' + addr.name + ' ' + maskPhone(addr.phone) + '</p>';
+      }
+
+      function renderAddressList() {
+        var list = document.getElementById("addressList");
+        if (!addresses.length) {
+          list.innerHTML = '<p class="form-hint" style="text-align:center;padding:12px 0;">暂无收货地址，请新增</p>';
+          return;
+        }
+        list.innerHTML = addresses.map(function (addr) {
+          return (
+            '<div class="apply-option">' +
+              '<input type="radio" name="address" id="' + addr.id + '" value="' + addr.id + '"' +
+                (addr.id === selectedAddressId ? " checked" : "") + ' />' +
+              '<label for="' + addr.id + '">' +
+                '<p class="apply-option-title">' + addr.name + ' ' + maskPhone(addr.phone) +
+                  (addr.isDefault ? '<span class="address-tag">默认</span>' : '') + '</p>' +
+                '<p class="apply-option-meta">' + addr.region + ' ' + addr.detail + '</p>' +
+              '</label>' +
+            '</div>'
+          );
+        }).join("");
+        list.querySelectorAll('input[name="address"]').forEach(function (radio) {
+          radio.addEventListener("change", function () {
+            selectedAddressId = radio.value;
+            renderAddressBar();
+            document.getElementById("addressModal").hidden = true;
+          });
+        });
+      }
+
+      function initAddressPicker() {
+        addresses = loadAddresses();
+        var defaultAddr = addresses.find(function (a) { return a.isDefault; });
+        selectedAddressId = (defaultAddr && defaultAddr.id) || (addresses[0] && addresses[0].id) || null;
+        renderAddressBar();
+        addressRow.addEventListener("click", function () {
+          renderAddressList();
+          document.getElementById("newAddressPanel").hidden = true;
+          document.getElementById("addressModal").hidden = false;
+        });
+        document.getElementById("addressModalClose").addEventListener("click", function () {
+          document.getElementById("addressModal").hidden = true;
+        });
+        document.getElementById("addressModal").addEventListener("click", function (e) {
+          if (e.target === document.getElementById("addressModal")) {
+            document.getElementById("addressModal").hidden = true;
+          }
+        });
+        document.getElementById("addAddressBtn").addEventListener("click", function () {
+          document.getElementById("newAddressPanel").hidden = false;
+        });
+        document.getElementById("saveAddressBtn").addEventListener("click", function () {
+          var name = document.getElementById("addrName").value.trim();
+          var phone = document.getElementById("addrPhone").value.trim();
+          var region = document.getElementById("addrRegion").value.trim();
+          var detail = document.getElementById("addrDetail").value.trim();
+          if (!name || !phone || !region || !detail) {
+            alert("请完整填写收货地址");
+            return;
+          }
+          var id = "addr-" + Date.now();
+          addresses.forEach(function (a) { a.isDefault = false; });
+          addresses.push({ id: id, name: name, phone: phone, region: region, detail: detail, isDefault: true });
+          selectedAddressId = id;
+          saveAddresses();
+          renderAddressBar();
+          document.getElementById("newAddressPanel").hidden = true;
+          document.getElementById("addressModal").hidden = true;
+          document.getElementById("addrName").value = "";
+          document.getElementById("addrPhone").value = "";
+          document.getElementById("addrRegion").value = "";
+          document.getElementById("addrDetail").value = "";
+        });
+      }
+
+      function initQtyStepper(options) {
+        options = options || {};
+        var min = options.min != null ? options.min : 1;
+        var max = options.max != null ? options.max : 3;
+        var onChange = options.onChange;
+        function setVal(val) {
+          lockQtyInput.value = String(val);
+          if (onChange) onChange(val);
+        }
+        document.getElementById("qtyMinus").onclick = function () {
+          setVal(Math.max(min, Number(lockQtyInput.value) - 1));
+        };
+        document.getElementById("qtyPlus").onclick = function () {
+          setVal(Math.min(max, Number(lockQtyInput.value) + 1));
+        };
+      }
+
+      document.getElementById("buyBtn").addEventListener("click", function (e) {
+        if (!isRenew && !selectedAddressId) {
+          e.preventDefault();
+          alert("请先添加收货地址");
+          addressRow.click();
+          return;
+        }
+        var payload = { type: cfg.applyType };
+        var combo = getActiveCombo();
+        if (combo) {
+          payload.comboId = combo.id;
+          payload.sku = combo.sku;
+          payload.shipping = combo.shipping;
+          payload.shippingType = combo.shippingType;
+          payload.price = combo.price;
+        } else {
+          var activeTag = selectArea.querySelector(".product-sku-tag.is-active");
+          payload.sku = activeTag ? activeTag.textContent.trim() : "";
+          if (cfg.price) payload.price = Number(cfg.price);
+        }
+        if (isRenew) {
+          payload.years = Number(lockQtyInput.value) || 1;
+          payload.pricePerYear = combo ? combo.price : cfg.price;
+          payload.price = payload.pricePerYear * payload.years;
+          payload.optionLabel = payload.sku;
+        } else {
+          payload.qty = lockQtyInput.value;
+          var addr = getAddressById(selectedAddressId);
+          if (addr) {
+            payload.addressId = addr.id;
+            payload.addressName = addr.name;
+            payload.addressPhone = addr.phone;
+            payload.addressRegion = addr.region;
+            payload.addressDetail = addr.detail;
+            payload.addressFull = addr.region.replace(/\s/g, "") + addr.detail;
+          }
+        }
+        sessionStorage.setItem("productDetail", JSON.stringify(payload));
+      });
+    })();
+  </script>
+</body>
+</html>

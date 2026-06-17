@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>填写开票信息 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow page-invoice-apply">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="mine-invoices.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title">填写开票信息</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <section class="form-section">
+        <h2 class="form-section-title">开票订单 <span class="invoice-selected-count" id="orderCount">0 笔</span></h2>
+        <ul class="invoice-selected-orders" id="selectedOrderList"></ul>
+        <dl class="order-summary">
+          <dt>合计金额</dt>
+          <dd id="summaryAmount" class="order-summary-price">—</dd>
+        </dl>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">发票信息</h2>
+        <div class="form-field">
+          <label class="form-label">发票类型<span class="required">*</span></label>
+          <div class="apply-option-list invoice-type-list">
+            <div class="apply-option">
+              <input type="radio" name="invoiceType" id="typeNormal" value="normal" checked />
+              <label for="typeNormal">
+                <p class="apply-option-title">增值税电子普通发票</p>
+              </label>
+            </div>
+            <div class="apply-option">
+              <input type="radio" name="invoiceType" id="typeSpecial" value="special" />
+              <label for="typeSpecial">
+                <p class="apply-option-title">增值税电子专用发票</p>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="invoiceTitle">发票抬头<span class="required">*</span></label>
+          <input class="form-input" id="invoiceTitle" type="text" placeholder="请输入发票抬头" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="invoiceTaxNo">纳税人识别号<span class="required">*</span></label>
+          <input class="form-input" id="invoiceTaxNo" type="text" placeholder="请输入税号" maxlength="20" />
+        </div>
+        <div id="specialFields" hidden>
+          <div class="form-field">
+            <label class="form-label" for="bankName">开户银行<span class="required">*</span></label>
+            <input class="form-input" id="bankName" type="text" placeholder="请输入开户银行" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="bankAccount">银行账号<span class="required">*</span></label>
+            <input class="form-input" id="bankAccount" type="text" placeholder="请输入银行账号" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="regAddress">注册地址<span class="required">*</span></label>
+            <input class="form-input" id="regAddress" type="text" placeholder="请输入注册地址" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="regPhone">注册电话<span class="required">*</span></label>
+            <input class="form-input" id="regPhone" type="text" placeholder="请输入注册电话" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="email">接收邮箱<span class="required">*</span></label>
+          <input class="form-input" id="email" type="email" placeholder="用于接收电子发票" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="remark">备注</label>
+          <textarea class="form-textarea" id="remark" rows="2" placeholder="选填"></textarea>
+        </div>
+      </section>
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="form-footer form-footer--pay">
+      <div class="form-footer-pay-bar">
+        <p class="form-footer-pay-total">合计 <em id="bottomAmount">¥0.00</em></p>
+        <button type="button" class="btn btn-primary form-footer-pay-btn" id="submitBtn">提交申请</button>
+      </div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">路径示例：../assets/ui-reference/填写开票信息.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var orderMap = {
+        "3": { no: "DD20260528001", service: "新疆CA锁新购", amount: 430, refundStatus: "refunded" },
+        "4": { no: "DD20260520002", service: "新疆CA锁延续", amount: 200 },
+        "6": { no: "DD20260308006", service: "新疆CA锁新购", amount: 430 },
+        "7": { no: "DD20260515001", service: "新疆CA锁延续", amount: 380 },
+        "8": { no: "DD20260510002", service: "新疆CA锁新购", amount: 450 }
+      };
+
+      var ids = (new URLSearchParams(location.search).get("ids") || "").split(",").filter(Boolean);
+      var hasBlocked = ids.some(function (id) {
+        var o = orderMap[id];
+        return !o || o.refundStatus === "refunded";
+      });
+      if (hasBlocked) {
+        alert("所选订单中包含已退款或不可开票订单，请返回重新选择。");
+        location.href = "mine-invoices.html";
+        return;
+      }
+
+      var selected = ids.map(function (id) {
+        var o = orderMap[id];
+        return o ? { id: id, no: o.no, service: o.service, amount: o.amount } : null;
+      }).filter(Boolean);
+
+      if (!selected.length) {
+        location.href = "mine-invoices.html";
+        return;
+      }
+
+      var total = selected.reduce(function (s, o) { return s + o.amount; }, 0);
+      document.getElementById("orderCount").textContent = "（" + selected.length + " 笔）";
+      document.getElementById("summaryAmount").textContent = "¥" + total.toFixed(2);
+      document.getElementById("bottomAmount").textContent = "¥" + total.toFixed(2);
+      document.getElementById("selectedOrderList").innerHTML = selected.map(function (o) {
+        return '<li class="invoice-selected-order-item">' +
+          '<div><span class="invoice-selected-order-service">' + o.no + '</span>' +
+          '<span class="invoice-selected-order-meta">' + o.service + ' · ¥' + o.amount.toFixed(2) + '</span></div>' +
+        '</li>';
+      }).join("");
+
+      document.querySelectorAll('input[name="invoiceType"]').forEach(function (input) {
+        input.addEventListener("change", function () {
+          document.getElementById("specialFields").hidden = input.value !== "special" || !input.checked;
+        });
+      });
+
+      document.getElementById("submitBtn").addEventListener("click", function () {
+        var title = document.getElementById("invoiceTitle").value.trim();
+        var taxNo = document.getElementById("invoiceTaxNo").value.trim();
+        if (!title || !taxNo) {
+          alert("请填写发票抬头和纳税人识别号");
+          return;
+        }
+        if (document.getElementById("typeSpecial").checked) {
+          var fields = ["bankName", "bankAccount", "regAddress", "regPhone"];
+          for (var i = 0; i < fields.length; i++) {
+            if (!document.getElementById(fields[i]).value.trim()) {
+              alert("请完整填写专票信息");
+              return;
+            }
+          }
+        }
+        if (!document.getElementById("email").value.trim()) {
+          alert("请填写接收邮箱");
+          return;
+        }
+        alert("开票申请已提交（演示）");
+        location.href = "mine-invoices.html";
+      });
+    })();
+  </script>
+</body>
+</html>

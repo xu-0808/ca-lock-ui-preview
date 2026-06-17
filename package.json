@@ -1,0 +1,16 @@
+{
+  "name": "ca-lock-ui-preview",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "crop:home-hero": "node scripts/crop-home-hero.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
