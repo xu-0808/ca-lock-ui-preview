@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>订单详情 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow page-order-detail">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="mine-orders.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title">订单详情</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <section class="order-status-banner" id="statusBanner">
+        <h2 class="order-status-title" id="statusTitle">已邮寄</h2>
+        <p class="order-status-desc" id="statusDesc">—</p>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">办理进度</h2>
+        <ol class="order-progress" id="orderProgress"></ol>
+      </section>
+
+      <section class="form-section" id="logisticsSection" hidden>
+        <h2 class="form-section-title">物流信息</h2>
+        <p class="logistics-wechat-hint" id="wechatHint">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>揽收、派送、签收等节点将通过<strong>微信服务通知</strong>推送给您，无需手动查询单号。</span>
+        </p>
+        <div class="logistics-summary">
+          <div class="logistics-summary-main">
+            <p class="logistics-status-now" id="logisticsNow">运输中</p>
+            <p class="logistics-courier-line"><span id="detailCourier">顺丰速运</span> · <span id="detailTracking">—</span></p>
+          </div>
+          <button type="button" class="btn btn-outline logistics-view-btn" id="viewLogisticsBtn">查看物流</button>
+        </div>
+        <ol class="logistics-track" id="logisticsTrack"></ol>
+        <p class="form-hint" id="confirmHint">物流签收后订单将自动完成；您也可提前点击「确认收货」。若签收后 3 日仍未更新，请联系客服。</p>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">订单信息</h2>
+        <dl class="order-summary">
+          <dt>订单编号</dt>
+          <dd id="detailNo">—</dd>
+          <dt>办理类型</dt>
+          <dd id="detailService">—</dd>
+          <dt>办理企业</dt>
+          <dd id="detailEnterprise">—</dd>
+          <dt id="detailSkuLabel" hidden>商品规格</dt>
+          <dd id="detailSku" hidden>—</dd>
+          <dt id="detailLockLabel" hidden>延续锁号/名称</dt>
+          <dd id="detailLock" hidden>—</dd>
+          <dt id="detailQtyLabel" hidden>办理数量</dt>
+          <dd id="detailQty" hidden>—</dd>
+          <dt>订单金额</dt>
+          <dd id="detailAmount" class="order-summary-price">—</dd>
+          <dt>支付时间</dt>
+          <dd id="detailPaid">—</dd>
+          <dt>支付方式</dt>
+          <dd>微信支付</dd>
+          <dt id="detailCompletedLabel" hidden>完成时间</dt>
+          <dd id="detailCompleted" hidden>—</dd>
+          <dt id="detailRefundLabel" hidden>退款时间</dt>
+          <dd id="detailRefund" hidden>—</dd>
+        </dl>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">申请人信息</h2>
+        <dl class="order-summary">
+          <dt>姓名</dt>
+          <dd id="detailApplicant">—</dd>
+        </dl>
+      </section>
+
+      <section class="form-section" id="addressSection" hidden>
+        <h2 class="form-section-title">收货地址</h2>
+        <p class="order-address" id="detailAddress">—</p>
+      </section>
+
+      <section class="form-section" id="refundHintSection">
+        <p class="form-hint order-refund-hint">本商品为定制办理，暂不支持在线申请退款。如有退费需求请联系客服，工作人员核实后将为您处理。</p>
+      </section>
+
+      <div class="order-detail-actions" id="detailActions"></div>
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">路径示例：../assets/ui-reference/订单详情.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var orders = {
+        "1": {
+          no: "DD20260605001", service: "新疆CA锁新购", type: "new",
+          enterprise: "乌鲁木齐恒远建筑有限公司", applicant: "王五",
+          amount: 430, status: "to_ship", statusLabel: "待邮寄",
+          statusDesc: "支付已完成，工作人员正在制作 CA 锁，完成后将安排邮寄。",
+          paidAt: "2026-06-05 16:20",
+          sku: "新锁 含一年服务费", qty: 1,
+          address: "王五 137****9012 · 新疆乌鲁木齐市天山区人民路 88 号",
+          refundStatus: "refunded", refundId: "1",
+          refundedAt: "2026-06-06 10:35",
+          refundDesc: "订单已退款，款项已原路退回。业务未开始，无需继续办理。",
+          progress: [
+            { label: "支付完成", done: true },
+            { label: "待邮寄", done: true },
+            { label: "已邮寄", done: false },
+            { label: "已完成", done: false }
+          ]
+        },
+        "2": {
+          no: "DD20260603002", service: "新疆CA锁新购", type: "new",
+          enterprise: "新疆天山建设工程有限公司", applicant: "张三",
+          amount: 730, status: "shipped", statusLabel: "已邮寄",
+          statusDesc: "CA 锁已寄出，物流进度将同步更新并推送微信通知。",
+          paidAt: "2026-06-03 10:16", shippedAt: "2026-06-04 14:30",
+          sku: "新锁 含三年服务费", qty: 1,
+          courier: "顺丰速运", trackingNo: "SF1324567890123",
+          logisticsNow: "运输中",
+          logisticsTrack: [
+            { status: "已揽收", time: "2026-06-04 16:30", active: false },
+            { status: "运输中", time: "2026-06-05 08:12", active: true },
+            { status: "派送中", time: "", active: false },
+            { status: "已签收", time: "", active: false }
+          ],
+          address: "张三 138****1234 · 新疆乌鲁木齐市水磨沟区红光山路 168 号",
+          progress: [
+            { label: "支付完成", done: true },
+            { label: "待邮寄", done: true },
+            { label: "已邮寄", done: true },
+            { label: "已完成", done: false }
+          ]
+        },
+        "3": {
+          no: "DD20260528001", service: "新疆CA锁新购", type: "new",
+          enterprise: "新疆昆仑市政工程有限公司", applicant: "李四",
+          amount: 430, status: "done", statusLabel: "已完成",
+          statusDesc: "订单已完成，如有疑问请联系客服。",
+          paidAt: "2026-05-28 11:02", shippedAt: "2026-05-29 09:00",
+          completedAt: "2026-05-30 16:20",
+          sku: "新锁 含一年服务费", qty: 2,
+          courier: "顺丰速运", trackingNo: "SF1324987654321",
+          invoiceStatus: "issued", invoiceId: "4",
+          refundStatus: "refunded", refundId: "2",
+          refundedAt: "2026-05-29 16:20",
+          refundDesc: "订单已退款，款项已原路退回。本订单不可再申请开票。",
+          logisticsNow: "已签收",
+          logisticsTrack: [
+            { status: "已揽收", time: "2026-05-29 10:20", active: false },
+            { status: "运输中", time: "2026-05-29 18:40", active: false },
+            { status: "派送中", time: "2026-05-30 09:15", active: false },
+            { status: "已签收", time: "2026-05-30 14:08", active: true }
+          ],
+          address: "李四 139****5678 · 新疆乌鲁木齐市沙依巴克区友好路 66 号",
+          progress: [
+            { label: "支付完成", done: true },
+            { label: "待邮寄", done: true },
+            { label: "已邮寄", done: true },
+            { label: "已完成", done: true }
+          ]
+        },
+        "5": {
+          no: "DD20260608001", service: "新疆CA锁延续", type: "renew",
+          enterprise: "乌鲁木齐恒远建筑有限公司", applicant: "王五",
+          amount: 400, status: "pending", statusLabel: "待办理",
+          statusDesc: "支付已完成，工作人员正在办理延续，完成后将更新证书有效期。",
+          paidAt: "2026-06-08 14:30",
+          lockNo: "乌鲁木齐恒远建筑有限公司637182",
+          years: 2,
+          sku: "延续 一年服务费",
+          progress: [
+            { label: "支付完成", done: true },
+            { label: "办理完成", done: false }
+          ]
+        },
+        "4": {
+          no: "DD20260520002", service: "新疆CA锁延续", type: "renew",
+          enterprise: "新疆天山建设工程有限公司", applicant: "张三",
+          amount: 200, status: "done", statusLabel: "已完成",
+          statusDesc: "延续业务已办理完成，无需邮寄。",
+          paidAt: "2026-05-20 09:31", completedAt: "2026-05-21 11:00",
+          lockNo: "新疆天山建设工程有限公司482916",
+          years: 1,
+          sku: "延续 1 年服务费",
+          invoiceStatus: "pending",
+          invoiceId: "1",
+          progress: [
+            { label: "支付完成", done: true },
+            { label: "办理完成", done: true }
+          ]
+        }
+      };
+
+      var id = new URLSearchParams(location.search).get("id") || "2";
+      var order = orders[id] || orders["2"];
+      var isRefunded = order.refundStatus === "refunded";
+      var banner = document.getElementById("statusBanner");
+
+      if (isRefunded) {
+        document.getElementById("statusTitle").textContent = "已退款";
+        document.getElementById("statusDesc").textContent = order.refundDesc || "订单已退款，款项已原路退回。";
+        banner.className = "order-status-banner order-status-banner--refunded";
+        document.getElementById("refundHintSection").hidden = true;
+        document.getElementById("detailRefundLabel").hidden = false;
+        document.getElementById("detailRefund").hidden = false;
+        document.getElementById("detailRefund").textContent = order.refundedAt || "—";
+      } else {
+        document.getElementById("statusTitle").textContent = order.statusLabel;
+        document.getElementById("statusDesc").textContent = order.statusDesc;
+        banner.className = "order-status-banner order-status-banner--" + order.status;
+      }
+
+      document.getElementById("detailNo").textContent = order.no;
+      document.getElementById("detailService").textContent = order.service;
+      document.getElementById("detailEnterprise").textContent = order.enterprise;
+      document.getElementById("detailApplicant").textContent = order.applicant;
+      document.getElementById("detailAmount").textContent = "¥" + order.amount.toFixed(2);
+      document.getElementById("detailPaid").textContent = order.paidAt;
+
+      if (order.type === "new") {
+        document.getElementById("detailSkuLabel").hidden = false;
+        document.getElementById("detailSku").hidden = false;
+        document.getElementById("detailSku").textContent = order.sku || "—";
+        document.getElementById("detailQtyLabel").hidden = false;
+        document.getElementById("detailQty").hidden = false;
+        document.getElementById("detailQty").textContent = (order.qty || 1) + " 把";
+        document.getElementById("addressSection").hidden = false;
+        document.getElementById("detailAddress").textContent = order.address || "—";
+      } else {
+        document.getElementById("detailSkuLabel").hidden = false;
+        document.getElementById("detailSku").hidden = false;
+        document.getElementById("detailSkuLabel").textContent = "服务规格";
+        document.getElementById("detailSku").textContent = order.sku || "—";
+        document.getElementById("detailQtyLabel").hidden = false;
+        document.getElementById("detailQty").hidden = false;
+        document.getElementById("detailQtyLabel").textContent = "延续年限";
+        document.getElementById("detailQty").textContent = (order.years || 1) + " 年";
+        document.getElementById("detailLockLabel").hidden = false;
+        document.getElementById("detailLock").hidden = false;
+        document.getElementById("detailLock").textContent = order.lockNo || "—";
+      }
+
+      if (!isRefunded && (order.shippedAt || order.trackingNo)) {
+        document.getElementById("logisticsSection").hidden = false;
+        document.getElementById("detailCourier").textContent = order.courier || "—";
+        document.getElementById("detailTracking").textContent = order.trackingNo || "—";
+        if (order.logisticsNow) {
+          document.getElementById("logisticsNow").textContent = order.logisticsNow;
+        }
+        if (order.logisticsTrack && order.logisticsTrack.length) {
+          var trackEl = document.getElementById("logisticsTrack");
+          order.logisticsTrack.forEach(function (node) {
+            var li = document.createElement("li");
+            li.className = "logistics-track-item" + (node.active ? " is-active" : "");
+            li.innerHTML =
+              '<span class="logistics-track-status">' + node.status + '</span>' +
+              (node.time ? '<span class="logistics-track-time">' + node.time + '</span>' : "");
+            trackEl.appendChild(li);
+          });
+        }
+        document.getElementById("viewLogisticsBtn").addEventListener("click", function () {
+          alert("打开微信物流详情组件（演示）");
+        });
+        if (order.status === "done") {
+          document.getElementById("confirmHint").hidden = true;
+          document.getElementById("wechatHint").hidden = true;
+        }
+      }
+
+      if (order.completedAt) {
+        document.getElementById("detailCompletedLabel").hidden = false;
+        document.getElementById("detailCompleted").hidden = false;
+        document.getElementById("detailCompleted").textContent = order.completedAt;
+      }
+
+      var progressEl = document.getElementById("orderProgress");
+      order.progress.forEach(function (step, index) {
+        var li = document.createElement("li");
+        var done = isRefunded ? step.label === "支付完成" : step.done;
+        li.className = "order-progress-step" + (done ? " is-done" : "") + (index === order.progress.length - 1 ? " is-last" : "");
+        li.innerHTML =
+          '<span class="order-progress-dot" aria-hidden="true"></span>' +
+          '<span class="order-progress-label">' + step.label + '</span>';
+        progressEl.appendChild(li);
+      });
+
+      var actions = document.getElementById("detailActions");
+      if (isRefunded) {
+        actions.innerHTML =
+          '<a class="btn btn-outline" href="mine-refund-detail.html?id=' + (order.refundId || "2") + '">查看退款记录</a>';
+      } else if (order.status === "shipped") {
+        actions.innerHTML =
+          '<button type="button" class="btn btn-primary" id="confirmReceiptBtn">确认收货</button>';
+        document.getElementById("confirmReceiptBtn").addEventListener("click", function () {
+          alert("已确认收货，订单已完成（演示）");
+        });
+      } else if (order.status === "done") {
+        if (order.invoiceStatus === "pending") {
+          actions.innerHTML =
+            '<a class="btn btn-outline" href="mine-invoice-detail.html?id=' + (order.invoiceId || "1") + '">查看开票申请</a>';
+        } else if (order.invoiceStatus === "issued" || order.invoiceStatus === "rejected" || order.invoiceStatus === "red_flushed") {
+          actions.innerHTML =
+            '<a class="btn btn-outline" href="mine-invoice-detail.html?id=' + (order.invoiceId || "1") + '">查看发票</a>';
+        } else {
+          actions.innerHTML =
+            '<a class="btn btn-outline" href="mine-invoices.html?select=' + id + '">申请开票</a>';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

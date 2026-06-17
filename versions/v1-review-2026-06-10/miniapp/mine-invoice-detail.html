@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <title>发票详情 - CA锁服务平台</title>
+
+  <link rel="stylesheet" href="common.css" />
+
+</head>
+
+<body class="has-ui-reference">
+
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+
+  <div class="preview-workspace">
+
+  <div class="preview-panel">
+
+    <p class="preview-panel-label">产品原型设计</p>
+
+  <div class="phone-shell page-flow page-invoice-detail">
+
+    <header class="nav-bar nav-bar--back">
+
+      <a class="nav-back" href="mine-invoices.html" aria-label="返回">
+
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+      </a>
+
+      <h1 class="nav-title">发票详情</h1>
+
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+
+    </header>
+
+    <div class="page-scroll">
+
+      <section class="order-status-banner" id="statusBanner">
+
+        <h2 class="order-status-title" id="statusTitle">待开票</h2>
+
+        <p class="order-status-desc" id="statusDesc">—</p>
+
+      </section>
+
+
+
+      <section class="form-section" id="rejectSection" hidden>
+
+        <h2 class="form-section-title">驳回说明</h2>
+
+        <p class="invoice-reject-box" id="rejectReason">—</p>
+
+      </section>
+
+
+
+      <section class="form-section" id="redFlushSection" hidden>
+
+        <h2 class="form-section-title">红冲说明</h2>
+
+        <p class="invoice-reject-box" id="redFlushReason">—</p>
+
+      </section>
+
+
+
+      <section class="form-section">
+
+        <h2 class="form-section-title">发票信息</h2>
+
+        <dl class="order-summary">
+
+          <dt>申请编号</dt>
+
+          <dd id="detailNo">—</dd>
+
+          <dt>发票类型</dt>
+
+          <dd id="detailType">—</dd>
+
+          <dt>发票抬头</dt>
+
+          <dd id="detailTitle">—</dd>
+
+          <dt>纳税人识别号</dt>
+
+          <dd id="detailTaxNo">—</dd>
+
+          <dt>开票金额</dt>
+
+          <dd id="detailAmount" class="order-summary-price">—</dd>
+
+          <dt>接收邮箱</dt>
+
+          <dd id="detailEmail">—</dd>
+
+          <dt>申请时间</dt>
+
+          <dd id="detailApplied">—</dd>
+
+          <dt id="detailIssuedLabel" hidden>开票时间</dt>
+
+          <dd id="detailIssued" hidden>—</dd>
+
+          <dt id="detailRedFlushLabel" hidden>红冲时间</dt>
+
+          <dd id="detailRedFlushed" hidden>—</dd>
+
+        </dl>
+
+      </section>
+
+
+
+      <section class="form-section">
+
+        <h2 class="form-section-title">关联订单 <span class="invoice-selected-count" id="linkedOrderCount"></span></h2>
+
+        <p class="order-card-enterprise" id="detailEnterprise" style="margin-bottom:12px">—</p>
+
+        <ul class="invoice-selected-orders" id="linkedOrderList"></ul>
+
+      </section>
+
+
+
+      <div class="order-detail-actions" id="detailActions"></div>
+
+      <div class="spacer-bottom"></div>
+
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+
+  </div>
+
+  </div>
+
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+
+    <p class="preview-panel-label">UI 设计参照</p>
+
+    <div class="ui-reference-frame ui-reference-frame--pending">
+
+      <div class="ui-reference-placeholder">
+
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+
+        <p class="ui-reference-placeholder-hint">路径示例：../assets/ui-reference/发票详情.png</p>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  </div>
+
+  <script>
+
+    (function () {
+
+      var invoices = {
+
+        "1": {
+
+          no: "FP20260602001",
+
+          orderNo: "DD20260520002", orderId: "4",
+
+          enterprise: "新疆天山建设工程有限公司",
+
+          title: "新疆天山建设工程有限公司",
+
+          taxNo: "91650100MA771234501",
+
+          amount: 200, type: "增值税电子普通发票",
+
+          status: "pending", statusLabel: "待开票",
+
+          statusDesc: "您的开票申请已提交，工作人员将在 1～3 个工作日内审核并开具电子发票。",
+
+          appliedAt: "2026-06-02 14:20", email: "finance@example.com"
+
+        },
+
+        "2": {
+
+          no: "FP20260525001",
+
+          enterprise: "新疆天山建设工程有限公司",
+
+          title: "新疆天山建设工程有限公司",
+
+          taxNo: "91650100MA771234501",
+
+          amount: 660, type: "增值税电子普通发票",
+
+          status: "issued", statusLabel: "已开票",
+
+          statusDesc: "电子发票已开具并发送至您的邮箱，您也可在此下载发票文件。",
+
+          appliedAt: "2026-05-25 15:00", issuedAt: "2026-05-26 10:30",
+
+          email: "finance@example.com",
+
+          orders: [
+
+            { no: "DD20260515001", service: "新疆CA锁延续", amount: 380, orderId: "7" },
+
+            { no: "DD20260510003", service: "新疆CA锁新购", amount: 280, orderId: "7b" }
+
+          ]
+
+        },
+
+        "3": {
+
+          no: "FP20260520001", orderNo: "DD20260308006", orderId: "6",
+
+          enterprise: "新疆北庭建设工程有限公司",
+
+          title: "新疆北庭建设工程有限公司",
+
+          taxNo: "91650100MA775678905",
+
+          amount: 430, type: "增值税电子专用发票",
+
+          status: "rejected", statusLabel: "已驳回",
+
+          statusDesc: "开票申请未通过审核，请根据驳回原因修改后重新申请。",
+
+          appliedAt: "2026-05-20 10:45", email: "zhang@example.com",
+
+          rejectReason: "专票开户行信息不完整，请补充后重新申请"
+
+        },
+
+        "4": {
+
+          no: "FP20260530001", orderNo: "DD20260528001", orderId: "3",
+
+          enterprise: "新疆昆仑市政工程有限公司",
+
+          title: "新疆昆仑市政工程有限公司",
+
+          taxNo: "91650100MA773001001",
+
+          amount: 430, type: "增值税电子普通发票",
+
+          status: "issued", statusLabel: "已开票",
+
+          statusDesc: "关联订单已退款，本发票仅供查阅。",
+
+          appliedAt: "2026-05-30 09:15", issuedAt: "2026-05-30 16:00",
+
+          email: "finance@kunlun.com",
+
+          orderRefunded: true
+
+        },
+
+        "5": {
+
+          no: "FP20260312001", orderNo: "DD20260510002", orderId: "8",
+
+          enterprise: "新疆北庭建设工程有限公司",
+
+          title: "新疆北庭建设工程有限公司",
+
+          taxNo: "91650100MA775678905",
+
+          amount: 450, type: "增值税电子普通发票",
+
+          status: "red_flushed", statusLabel: "已红冲",
+
+          statusDesc: "原发票已红冲作废，关联订单可重新申请开票。",
+
+          appliedAt: "2026-03-12 10:00", issuedAt: "2026-03-13 09:30",
+
+          redFlushedAt: "2026-03-15 11:20",
+
+          redFlushReason: "抬头有误，财务已红冲作废",
+
+          email: "zhang@example.com"
+
+        }
+
+      };
+
+
+
+      var id = new URLSearchParams(location.search).get("id") || "1";
+
+      var invoice = invoices[id] || invoices["1"];
+
+      var banner = document.getElementById("statusBanner");
+
+
+
+      document.getElementById("statusTitle").textContent = invoice.statusLabel;
+
+      document.getElementById("statusDesc").textContent = invoice.statusDesc;
+
+      banner.className = "order-status-banner order-status-banner--" + invoice.status;
+
+
+
+      document.getElementById("detailNo").textContent = invoice.no;
+
+      document.getElementById("detailType").textContent = invoice.type;
+
+      document.getElementById("detailTitle").textContent = invoice.title;
+
+      document.getElementById("detailTaxNo").textContent = invoice.taxNo;
+
+      document.getElementById("detailAmount").textContent = "¥" + invoice.amount.toFixed(2);
+
+      document.getElementById("detailEmail").textContent = invoice.email;
+
+      document.getElementById("detailApplied").textContent = invoice.appliedAt;
+
+      document.getElementById("detailEnterprise").textContent = invoice.enterprise;
+
+
+
+      var linkedOrders = invoice.orders || [{ no: invoice.orderNo, service: "—", amount: invoice.amount, orderId: invoice.orderId }];
+
+      var linkedCountEl = document.getElementById("linkedOrderCount");
+
+      linkedCountEl.textContent = linkedOrders.length > 1 ? "（" + linkedOrders.length + " 笔）" : "";
+
+
+
+      document.getElementById("linkedOrderList").innerHTML = linkedOrders.map(function (o) {
+
+        return '<li class="invoice-selected-order-item">' +
+
+          '<div><span class="invoice-selected-order-service">' + (o.service || "—") + '</span>' +
+
+          '<span class="invoice-selected-order-meta">' + o.no + ' · ¥' + (o.amount != null ? o.amount.toFixed(2) : invoice.amount.toFixed(2)) + '</span></div>' +
+
+        '</li>';
+
+      }).join("");
+
+
+
+      if (invoice.issuedAt) {
+
+        document.getElementById("detailIssuedLabel").hidden = false;
+
+        document.getElementById("detailIssued").hidden = false;
+
+        document.getElementById("detailIssued").textContent = invoice.issuedAt;
+
+      }
+
+
+
+      if (invoice.rejectReason) {
+
+        document.getElementById("rejectSection").hidden = false;
+
+        document.getElementById("rejectReason").textContent = invoice.rejectReason;
+
+      }
+
+
+
+      if (invoice.status === "red_flushed") {
+
+        document.getElementById("redFlushSection").hidden = false;
+
+        document.getElementById("redFlushReason").textContent = invoice.redFlushReason || "—";
+
+        document.getElementById("detailRedFlushLabel").hidden = false;
+
+        document.getElementById("detailRedFlushed").hidden = false;
+
+        document.getElementById("detailRedFlushed").textContent = invoice.redFlushedAt || "—";
+
+      }
+
+
+
+      var actions = document.getElementById("detailActions");
+
+      if (invoice.status === "issued" && !invoice.orderRefunded) {
+
+        actions.innerHTML =
+
+          '<button type="button" class="btn btn-primary" onclick="alert(\'下载电子发票 PDF（演示）\')">下载发票</button>' +
+
+          '<button type="button" class="btn btn-outline" onclick="alert(\'发票已发送至 ' + invoice.email + '（演示）\')">查看发送记录</button>';
+
+      } else if (invoice.status === "rejected") {
+
+        actions.innerHTML =
+
+          '<a class="btn btn-primary" href="mine-invoices.html?select=' + (invoice.orders ? invoice.orders.map(function(o){return o.orderId}).join(",") : invoice.orderId) + '">重新申请</a>';
+
+      } else if (invoice.status === "red_flushed") {
+
+        actions.innerHTML =
+
+          '<a class="btn btn-primary" href="mine-invoices.html?select=' + invoice.orderId + '">重新申请开票</a>';
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <title>企业详情 - CA锁服务平台</title>
+
+  <link rel="stylesheet" href="common.css" />
+
+</head>
+
+<body class="has-ui-reference">
+
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+
+  <div class="preview-workspace">
+
+  <div class="preview-panel">
+
+    <p class="preview-panel-label">产品原型设计</p>
+
+  <div class="phone-shell page-flow">
+
+    <header class="nav-bar nav-bar--back">
+
+      <a class="nav-back" href="enterprise.html" aria-label="返回">
+
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+      </a>
+
+      <h1 class="nav-title">企业详情</h1>
+
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+
+    </header>
+
+    <div class="page-scroll">
+
+      <section class="order-status-banner" id="statusBanner" hidden>
+
+        <h2 class="order-status-title" id="statusTitle">—</h2>
+
+        <p class="order-status-desc" id="statusDesc">—</p>
+
+      </section>
+
+
+
+      <section class="form-section">
+
+        <h2 class="form-section-title">企业信息</h2>
+
+        <ul class="detail-info-list">
+
+          <li><span class="label">企业名称</span><span class="value" id="corpName">新疆天山建设工程有限公司</span></li>
+
+          <li><span class="label">统一社会信用代码</span><span class="value" id="creditCode">91650100MA77XXXX01</span></li>
+
+        </ul>
+
+      </section>
+
+
+
+      <section class="form-section">
+
+        <h2 class="form-section-title">已认证账号</h2>
+
+        <div id="accountList"></div>
+
+      </section>
+
+
+
+      <section class="form-section" id="lockSection">
+
+        <h2 class="form-section-title">企业 CA 锁</h2>
+
+        <div class="lock-list" id="lockList"></div>
+
+      </section>
+
+
+
+      <div class="spacer-bottom"></div>
+
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+
+  </div>
+
+  </div>
+
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+
+    <p class="preview-panel-label">UI 设计参照</p>
+
+    <div class="ui-reference-frame ui-reference-frame--pending">
+
+      <div class="ui-reference-placeholder">
+
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+
+        <p class="ui-reference-placeholder-hint">提供参照图后，路径示例：../assets/ui-reference/页面名.png</p>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  </div>
+
+  <script>
+
+    (function () {
+
+      var DEMO_TODAY = new Date("2026-06-10");
+
+
+
+      var statusClassMap = {
+
+        "正常": "status-badge--success",
+
+        "即将到期": "status-badge--warning",
+
+        "已过期": "status-badge--danger",
+
+        "已停用": "status-badge--invalidated"
+
+      };
+
+
+
+      var enterprises = {
+
+        "1": {
+
+          corpName: "新疆天山建设工程有限公司",
+
+          creditCode: "91650100MA77XXXX01",
+
+          accounts: [
+
+            { name: "张三", idNo: "6501**********1234", role: "法定代表人", authPeriod: "2025-06-05 至 2026-09-04", authEnd: "2026-09-04" },
+
+            { name: "李四", idNo: "6501**********5678", role: "企业经办人", authPeriod: "2025-08-01 至 2026-07-31", authEnd: "2026-07-31" }
+
+          ],
+
+          locks: [
+
+            { no: "新疆天山建设工程有限公司482916", type: "新疆CA", period: "2024-08-01 至 2026-05-20", applicant: "张三", status: "即将到期" },
+
+            { no: "新疆天山建设工程有限公司719403", type: "新疆CA", period: "2024-11-01 至 2026-10-31", applicant: "张三", status: "正常" },
+
+            { no: "83620417", type: "翔晟CA", period: "2023-03-01 至 2027-02-28", applicant: "李四", status: "正常" },
+
+            { no: "新疆天山建设工程有限公司058271", type: "新疆CA", period: "2022-01-01 至 2024-12-31", applicant: "张三", status: "已停用", disabledReason: "违规使用，管理端已禁用" }
+
+          ]
+
+        },
+
+        "2": {
+
+          corpName: "乌鲁木齐恒远建筑有限公司",
+
+          creditCode: "91650100MA77XXXX02",
+
+          certInvalidated: true,
+
+          invalidateReason: "客户投诉称授权委托书系伪造，经核对原件与办件附件不一致。",
+
+          invalidatedAt: "2026-06-08 16:30",
+
+          accounts: [
+
+            { name: "王五", idNo: "6501**********5678", role: "授权代办人", authPeriod: "2025-09-01 至 2026-08-31", authEnd: "2026-08-31", invalidated: true },
+
+            { name: "赵六", idNo: "6501**********9012", role: "企业经办人", authPeriod: "2025-10-15 至 2026-01-14", authEnd: "2026-01-14", expired: true }
+
+          ],
+
+          locks: [
+
+            { no: "乌鲁木齐恒远建筑有限公司415926", type: "新疆CA", period: "2024-10-01 至 2026-09-30", applicant: "王五", status: "正常" },
+
+            { no: "乌鲁木齐恒远建筑有限公司293847", type: "新疆CA", period: "2023-06-01 至 2026-05-31", applicant: "王五", status: "正常" }
+
+          ]
+
+        }
+
+      };
+
+
+
+      function isAuthExpired(authEnd) {
+
+        if (!authEnd) return false;
+
+        return new Date(authEnd + "T23:59:59") < DEMO_TODAY;
+
+      }
+
+
+
+      var id = new URLSearchParams(location.search).get("id") || "1";
+
+      var data = enterprises[id] || enterprises["1"];
+
+
+
+      document.getElementById("corpName").textContent = data.corpName;
+
+      document.getElementById("creditCode").textContent = data.creditCode;
+
+
+
+      if (data.certInvalidated) {
+
+        var banner = document.getElementById("statusBanner");
+
+        banner.hidden = false;
+
+        banner.className = "order-status-banner order-status-banner--invalidated";
+
+        document.getElementById("statusTitle").textContent = "认证已无效";
+
+        document.getElementById("statusDesc").textContent =
+
+          "该办件已于 " + (data.invalidatedAt || "—") + " 作无效处理。不可再为本企业办理业务，须重新认证。";
+
+        document.getElementById("lockSection").innerHTML =
+
+          '<p class="form-hint">认证已无效，暂不可查看企业 CA 锁信息。如有疑问请联系客服。</p>';
+
+      }
+
+
+
+      var accountList = document.getElementById("accountList");
+
+      data.accounts.forEach(function (account) {
+
+        var badge = "";
+
+        if (account.invalidated) {
+
+          badge = ' <span class="status-badge status-badge--invalidated">已无效</span>';
+
+        } else if (account.expired || isAuthExpired(account.authEnd)) {
+
+          badge = ' <span class="status-badge status-badge--expired">授权已过期</span>';
+
+        }
+
+        var item = document.createElement("article");
+
+        item.className = "cert-account-item";
+
+        item.innerHTML =
+
+          '<ul class="detail-info-list">' +
+
+            '<li><span class="label">姓名</span><span class="value">' + account.name + badge + '</span></li>' +
+
+            '<li><span class="label">身份证号</span><span class="value">' + account.idNo + '</span></li>' +
+
+            '<li><span class="label">认证身份</span><span class="value">' + account.role + '</span></li>' +
+
+            '<li><span class="label">授权有效期</span><span class="value">' + account.authPeriod + '</span></li>' +
+
+          '</ul>';
+
+        accountList.appendChild(item);
+
+      });
+
+
+
+      if (!data.certInvalidated) {
+
+        var lockList = document.getElementById("lockList");
+
+        data.locks.forEach(function (lock) {
+
+          var item = document.createElement("article");
+
+          item.className = "lock-item";
+
+          var extra = lock.disabledReason
+
+            ? '<li><span class="label">说明</span><span class="value">' + lock.disabledReason + '</span></li>'
+
+            : "";
+
+          item.innerHTML =
+
+            '<ul class="detail-info-list">' +
+
+              '<li><span class="label">CA锁号/名称</span><span class="value">' + lock.no + '</span></li>' +
+
+              '<li><span class="label">CA类型</span><span class="value">' + lock.type + '</span></li>' +
+
+              '<li><span class="label">有效期</span><span class="value">' + lock.period + '</span></li>' +
+
+              '<li><span class="label">申请人</span><span class="value">' + lock.applicant + '</span></li>' +
+
+              '<li><span class="label">CA锁状态</span><span class="value"><span class="status-badge ' + (statusClassMap[lock.status] || "status-badge--default") + '">' + lock.status + '</span></span></li>' +
+
+              extra +
+
+            '</ul>';
+
+          lockList.appendChild(item);
+
+        });
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+
+</html>
+

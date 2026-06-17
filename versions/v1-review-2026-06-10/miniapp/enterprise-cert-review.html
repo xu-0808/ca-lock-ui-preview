@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>系统智能初审 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="enterprise-cert-form.html" id="backLink" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title">系统智能初审</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <section class="review-panel" id="reviewPanel">
+        <div class="review-head" id="reviewHead">
+          <div class="review-head-icon" id="reviewHeadIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V7l7-4z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="review-title" id="reviewTitle">正在进行智能初审</h2>
+          <p class="review-desc" id="reviewDesc">系统正在校验您提交的资料合理性与账号认证状态，请稍候。</p>
+        </div>
+        <div class="review-progress" id="reviewProgress" aria-hidden="true">
+          <div class="review-progress-bar" id="reviewProgressBar"></div>
+        </div>
+        <ul class="review-check-list" id="reviewCheckList">
+          <li class="review-check-item" data-check="format">
+            <span class="review-check-icon" aria-hidden="true"><span class="review-spinner"></span></span>
+            <div class="review-check-body">
+              <p class="review-check-title">企业基本信息格式校验</p>
+              <p class="review-check-msg">校验企业名称、统一社会信用代码、法人信息格式</p>
+            </div>
+          </li>
+          <li class="review-check-item" data-check="applicant">
+            <span class="review-check-icon" aria-hidden="true"><span class="review-spinner"></span></span>
+            <div class="review-check-body">
+              <p class="review-check-title">申请人信息合理性校验</p>
+              <p class="review-check-msg">校验申请人姓名、身份证号、手机号与邮箱格式</p>
+            </div>
+          </li>
+          <li class="review-check-item" data-check="authPeriod">
+            <span class="review-check-icon" aria-hidden="true"><span class="review-spinner"></span></span>
+            <div class="review-check-body">
+              <p class="review-check-title">授权期限合理性校验</p>
+              <p class="review-check-msg">校验授权截至晚于起始日期，且期限在允许范围内</p>
+            </div>
+          </li>
+          <li class="review-check-item" data-check="duplicate">
+            <span class="review-check-icon" aria-hidden="true"><span class="review-spinner"></span></span>
+            <div class="review-check-body">
+              <p class="review-check-title">账号有效认证记录核查</p>
+              <p class="review-check-msg">核查当前账号下该企业是否已有有效认证记录</p>
+            </div>
+          </li>
+          <li class="review-check-item" data-check="materials">
+            <span class="review-check-icon" aria-hidden="true"><span class="review-spinner"></span></span>
+            <div class="review-check-body">
+              <p class="review-check-title">认证材料完整性校验</p>
+              <p class="review-check-msg">校验营业执照盖章扫描件与企业授权书是否已上传</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <div class="result-actions" id="reviewActions" hidden>
+        <a class="btn btn-primary" id="confirmSubmitBtn" href="enterprise-cert-success.html">确认提交人工审核</a>
+        <a class="btn btn-outline" id="backEditBtn" href="enterprise-cert-form.html">返回修改资料</a>
+      </div>
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">提供参照图后，路径示例：../assets/ui-reference/页面名.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var passIcon = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var failIcon = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M15 9l-6 6M9 9l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      var shieldIcon = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V7l7-4z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var failHeadIcon = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M15 9l-6 6M9 9l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      var passHeadIcon = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      var stored = {};
+      try {
+        stored = JSON.parse(sessionStorage.getItem("certReview") || "{}");
+      } catch (e) { stored = {}; }
+
+      var duplicateCodes = ["91650100MA77XXXX02", "91650100MA77XXXX04"];
+      var hasDuplicate = duplicateCodes.indexOf((stored.creditCode || "").trim()) !== -1;
+      var authEndBeforeStart = stored.authStart && stored.authEnd && stored.authEnd <= stored.authStart;
+
+      var checks = [
+        {
+          key: "format",
+          pass: !!(stored.corpName && stored.creditCode && stored.creditCode.length >= 15),
+          failMsg: "企业名称或统一社会信用代码填写不完整，请核对后重新提交。"
+        },
+        {
+          key: "applicant",
+          pass: true,
+          failMsg: "申请人手机号或邮箱格式不正确。"
+        },
+        {
+          key: "authPeriod",
+          pass: !authEndBeforeStart,
+          failMsg: "授权截至日期须晚于授权起始日期。"
+        },
+        {
+          key: "duplicate",
+          pass: !hasDuplicate,
+          failMsg: "当前账号下该企业已有有效认证记录，无需重复提交。可在企业认证页查看已认证企业。"
+        },
+        {
+          key: "materials",
+          pass: true,
+          failMsg: "请上传营业执照盖章扫描件与企业授权书。"
+        }
+      ];
+
+      var items = document.querySelectorAll(".review-check-item");
+      var progressBar = document.getElementById("reviewProgressBar");
+      var reviewTitle = document.getElementById("reviewTitle");
+      var reviewDesc = document.getElementById("reviewDesc");
+      var reviewHeadIcon = document.getElementById("reviewHeadIcon");
+      var reviewActions = document.getElementById("reviewActions");
+      var confirmBtn = document.getElementById("confirmSubmitBtn");
+      var backEditBtn = document.getElementById("backEditBtn");
+      var backLink = document.getElementById("backLink");
+
+      function runStep(index) {
+        if (index >= checks.length) {
+          finishReview();
+          return;
+        }
+        var check = checks[index];
+        var item = document.querySelector('[data-check="' + check.key + '"]');
+        item.classList.add("is-checking");
+        progressBar.style.width = ((index + 0.5) / checks.length * 100) + "%";
+
+        setTimeout(function () {
+          item.classList.remove("is-checking");
+          var iconEl = item.querySelector(".review-check-icon");
+          var msgEl = item.querySelector(".review-check-msg");
+          if (check.pass) {
+            item.classList.add("is-pass");
+            iconEl.innerHTML = passIcon;
+          } else {
+            item.classList.add("is-fail");
+            iconEl.innerHTML = failIcon;
+            msgEl.textContent = check.failMsg;
+          }
+          progressBar.style.width = ((index + 1) / checks.length * 100) + "%";
+          setTimeout(function () { runStep(index + 1); }, 320);
+        }, 680);
+      }
+
+      function finishReview() {
+        var allPass = checks.every(function (c) { return c.pass; });
+        reviewActions.hidden = false;
+        if (allPass) {
+          reviewTitle.textContent = "初审通过";
+          reviewDesc.textContent = "资料格式与账号核查通过，确认后将提交至工作人员人工审核。";
+          reviewHeadIcon.className = "review-head-icon review-head-icon--pass";
+          reviewHeadIcon.innerHTML = passHeadIcon;
+          confirmBtn.hidden = false;
+        } else {
+          reviewTitle.textContent = "初审未通过";
+          reviewDesc.textContent = "请根据未通过项修改资料后重新提交，暂不会进入人工审核。";
+          reviewHeadIcon.className = "review-head-icon review-head-icon--fail";
+          reviewHeadIcon.innerHTML = failHeadIcon;
+          confirmBtn.hidden = true;
+        }
+      }
+
+      setTimeout(function () { runStep(0); }, 400);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>企业认证记录 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow page-mine-cert-records">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="mine.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title">企业认证记录</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="order-tabs order-tabs--scroll" role="tablist">
+      <button type="button" class="order-tab is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+      <button type="button" class="order-tab" data-filter="pending" role="tab" aria-selected="false">待审核</button>
+      <button type="button" class="order-tab" data-filter="approved" role="tab" aria-selected="false">已通过</button>
+      <button type="button" class="order-tab" data-filter="invalidated" role="tab" aria-selected="false">已无效</button>
+      <button type="button" class="order-tab" data-filter="rejected" role="tab" aria-selected="false">审核未通过</button>
+    </div>
+    <div class="page-scroll">
+      <p class="order-list-tip">展示您提交的全部认证办件，每条办件独立编号、互不关联。审核通过后企业同步出现在「企业认证」页已认证列表；审核未通过的办件已结束，可重新申请新办件。</p>
+      <div class="order-list" id="recordList"></div>
+      <div class="order-empty" id="recordEmpty" hidden>
+        <p class="order-empty-title">暂无认证办件</p>
+        <p class="order-empty-desc">您在该状态下还没有办件记录</p>
+        <a class="btn btn-outline btn-sm cert-records-empty-btn" href="enterprise-cert-form.html">去新增认证</a>
+      </div>
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">路径示例：../assets/ui-reference/企业认证记录.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var records = [
+        {
+          id: "3",
+          no: "RZ20260605003",
+          name: "新疆丝路能源科技有限公司",
+          code: "91650100MA774004004",
+          relation: "法定代表人",
+          applyTime: "2026-06-05 11:20",
+          status: "pending",
+          statusLabel: "待审核",
+          statusClass: "status-badge--pending"
+        },
+        {
+          id: "1",
+          no: "RZ20260529001",
+          name: "新疆昆仑市政工程有限公司",
+          code: "91650100MA773001001",
+          relation: "企业经办人",
+          applyTime: "2026-05-29 10:15",
+          status: "pending",
+          statusLabel: "待审核",
+          statusClass: "status-badge--pending"
+        },
+        {
+          id: "4",
+          no: "RZ20260601001",
+          name: "新疆丝路能源科技有限公司",
+          code: "91650100MA774004004",
+          relation: "法定代表人",
+          applyTime: "2026-06-01 14:00",
+          status: "rejected",
+          statusLabel: "审核未通过",
+          statusClass: "status-badge--reject",
+          rejectReason: "营业执照扫描件不清晰，请重新上传后再次申请。"
+        },
+        {
+          id: "2",
+          no: "RZ20260520002",
+          name: "新疆北庭建设工程有限公司",
+          code: "91650100MA773003003",
+          relation: "授权代办人",
+          applyTime: "2026-05-20 09:30",
+          status: "rejected",
+          statusLabel: "审核未通过",
+          statusClass: "status-badge--reject",
+          rejectReason: "授权书未加盖公章，请下载模板重新填写并盖章后上传。"
+        },
+        {
+          id: "5",
+          no: "RZ20260315001",
+          name: "新疆天山建设工程有限公司",
+          code: "91650100MA771234501",
+          relation: "法定代表人",
+          applyTime: "2026-03-15 09:40",
+          status: "approved",
+          statusLabel: "已通过",
+          statusClass: "status-badge--success"
+        },
+        {
+          id: "6",
+          no: "RZ20260420002",
+          name: "乌鲁木齐恒远建筑有限公司",
+          code: "91650100MA772345602",
+          relation: "授权代办人",
+          applyTime: "2026-04-20 14:25",
+          status: "invalidated",
+          statusLabel: "已无效",
+          statusClass: "status-badge--invalidated",
+          invalidateReason: "客户投诉称授权委托书系伪造，经核对原件与办件附件不一致。",
+          invalidatedAt: "2026-06-08 16:30"
+        }
+      ];
+
+      var currentFilter = "all";
+      var recordList = document.getElementById("recordList");
+      var recordEmpty = document.getElementById("recordEmpty");
+
+      function matchFilter(record) {
+        if (currentFilter === "all") return true;
+        if (currentFilter === "approved") return record.status === "approved";
+        return record.status === currentFilter;
+      }
+
+      function renderRecords() {
+        var list = records.filter(matchFilter);
+        recordList.innerHTML = "";
+        recordEmpty.hidden = list.length > 0;
+        list.forEach(function (record) {
+          var card = document.createElement("article");
+          card.className = "order-card";
+          var footClass = "order-card-foot cert-record-foot";
+          var footExtra = "";
+          if (record.status === "rejected") {
+            footClass += " cert-record-foot--with-extra";
+            footExtra =
+              '<a class="cert-record-reapply-link" href="enterprise-cert-form.html?reapply=' + record.id + '">重新申请</a>';
+          }
+          card.innerHTML =
+            '<div class="order-card-head">' +
+              '<h2 class="order-card-service">' + record.name + '</h2>' +
+              '<span class="status-badge ' + record.statusClass + '">' + record.statusLabel + '</span>' +
+            '</div>' +
+            '<ul class="order-card-meta">' +
+              '<li>办件编号：' + record.no + '</li>' +
+              '<li>统一社会信用代码：' + record.code + '</li>' +
+              '<li>认证关系：' + record.relation + '</li>' +
+              '<li>提交时间：' + record.applyTime + '</li>' +
+            '</ul>' +
+            '<div class="' + footClass + '">' +
+              footExtra +
+              '<a class="btn btn-outline btn-sm" href="mine-cert-record-detail.html?id=' + record.id + '">查看详情</a>' +
+            '</div>';
+          recordList.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll(".order-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".order-tab").forEach(function (t) {
+            t.classList.remove("is-active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("is-active");
+          tab.setAttribute("aria-selected", "true");
+          currentFilter = tab.getAttribute("data-filter");
+          renderRecords();
+        });
+      });
+
+      renderRecords();
+    })();
+  </script>
+</body>
+</html>

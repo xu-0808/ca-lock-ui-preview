@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发票管理 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text">
+          <strong>CA锁服务平台</strong>
+          <span>企业 CA 锁业务管理端</span>
+        </div>
+      </div>
+                                                            <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 15.5V5.5L9 3L14.5 5.5V15.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 15.5V11.5H11V15.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 7.5H7.01M11 7.5H11.01M7 10H7.01M11 10H11.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">认证与企业</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="enterprise-audit.html" class="sidebar-link">认证办件</a>
+            <a href="cert-invalidate-manage.html" class="sidebar-link">认证无效处理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单履约</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+            <a href="logistics-manage.html" class="sidebar-link">物流发货</a>
+          </div>
+        </div>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link active">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="sidebar-collapse" aria-label="收起菜单" onclick="alert('菜单收起（演示）')">‹</button>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">发票管理</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">财务</span>
+            <span class="topbar-user-meta">财务角色 · 2026-06-08</span>
+          </div>
+          <div class="topbar-avatar" aria-hidden="true">CW</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content page-invoice-manage">
+        <div class="stats-role-bar">
+          <span class="stats-role-badge">财务</span>
+          <span class="stats-role-desc">负责开票申请审核与电子发票开具；已开票订单如需红冲（如配合退费）亦在此处理。</span>
+        </div>
+
+        <div class="stat-grid stat-grid--4">
+          <div class="stat-card stat-card--total">
+            <div class="label">全部申请</div>
+            <div class="value">11</div>
+          </div>
+          <div class="stat-card stat-card--pending">
+            <div class="label">待处理</div>
+            <div class="value">6</div>
+          </div>
+          <div class="stat-card stat-card--success">
+            <div class="label">已开票</div>
+            <div class="value">3</div>
+          </div>
+          <div class="stat-card stat-card--danger">
+            <div class="label">已驳回</div>
+            <div class="value">2</div>
+          </div>
+        </div>
+
+        <div class="page-intro">
+          <svg class="page-intro-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 10v5M12 8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>处理用户在小程序提交的开票申请。审核通过后开具电子发票并发送至用户邮箱；驳回须填写原因，用户可修改后重新申请。</span>
+        </div>
+
+        <div class="page-alert" id="pageAlert">
+          <span class="page-alert-text">待处理申请请进入详情页：先完成财务审核（可驳回），审核通过后再选择一种方式开具发票</span>
+        </div>
+
+        <div class="list-page-stack">
+          <div class="filter-bar">
+            <div class="content-card-tabs" role="tablist" aria-label="发票处理状态">
+              <button type="button" class="content-tab is-active" role="tab" aria-selected="true" data-filter="pending">待处理</button>
+              <button type="button" class="content-tab" role="tab" aria-selected="false" data-filter="processed">已处理</button>
+              <button type="button" class="content-tab" role="tab" aria-selected="false" data-filter="all">全部</button>
+            </div>
+            <div class="filter-form filter-form--row">
+              <div class="filter-item filter-item--search">
+                <div class="filter-search">
+                  <input type="text" id="keywordInput" placeholder="搜索申请编号 / 发票抬头 / 企业名称" />
+                  <button type="button" class="filter-search-btn" aria-label="搜索" id="searchBtn">
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="filter-item">
+                <label for="typeSelect">发票类型</label>
+                <select id="typeSelect">
+                  <option value="">全部</option>
+                  <option>电子普通发票</option>
+                  <option>电子专用发票</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label for="dateStart">申请时间（起）</label>
+                <input type="date" id="dateStart" />
+              </div>
+              <div class="filter-item">
+                <label for="dateEnd">申请时间（止）</label>
+                <input type="date" id="dateEnd" />
+              </div>
+              <div class="filter-actions">
+                <button type="button" class="btn btn-default btn-sm" id="resetBtn">重置</button>
+                <button type="button" class="btn btn-primary btn-sm" id="queryBtn">查询</button>
+              </div>
+            </div>
+          </div>
+          <div class="content-card content-card--table">
+          <div class="table-wrap">
+            <table class="data-table invoice-table">
+              <thead>
+                <tr>
+                  <th>发票申请编号</th>
+                  <th>企业名称</th>
+                  <th>发票类型</th>
+                  <th>发票抬头</th>
+                  <th>订单编号</th>
+                  <th>开票金额</th>
+                  <th>发票状态</th>
+                  <th>申请时间</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceTableBody">
+                <tr data-id="1" data-status="pending" data-no="FP20260602001" data-corp="新疆天山建设工程有限公司" data-title="新疆天山建设工程有限公司" data-type="电子普通发票" data-apply="2026-06-02">
+                  <td>FP20260602001</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>电子普通发票</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>DD20260520002</td>
+                  <td>¥ 200.00</td>
+                  <td><span class="status-text status-text--pending">待审核</span></td>
+                  <td>2026-06-02 14:20</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="2" data-status="pending" data-no="FP20260601001" data-corp="新疆天山建设工程有限公司" data-title="新疆天山建设工程有限公司" data-type="电子普通发票" data-apply="2026-06-01">
+                  <td>FP20260601001</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>电子普通发票</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>DD20260528001</td>
+                  <td>¥ 430.00</td>
+                  <td><span class="status-text status-text--pending">待审核</span></td>
+                  <td>2026-06-01 11:30</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="8" data-status="pending" data-no="FP20260607001" data-corp="新疆天山建设工程有限公司" data-title="新疆天山建设工程有限公司" data-type="电子普通发票" data-apply="2026-06-07">
+                  <td>FP20260607001</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>电子普通发票</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>DD20260515001 等2笔</td>
+                  <td>¥ 580.00</td>
+                  <td><span class="status-text status-text--pending">待审核</span></td>
+                  <td>2026-06-07 10:15</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="9" data-status="pending" data-no="FP20260607002" data-corp="新疆天山建设工程有限公司" data-title="新疆天山建设工程有限公司" data-type="电子普通发票" data-apply="2026-06-06">
+                  <td>FP20260607002</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>电子普通发票</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>DD20260515001 等3笔</td>
+                  <td>¥ 860.00</td>
+                  <td><span class="status-text status-text--pending">待审核</span></td>
+                  <td>2026-06-06 16:40</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="10" data-status="pending" data-no="FP20260607003" data-corp="新疆丝路能源科技有限公司" data-title="新疆丝路能源科技股份公司" data-type="电子普通发票" data-apply="2026-06-06">
+                  <td>FP20260607003</td>
+                  <td>新疆丝路能源科技有限公司</td>
+                  <td>电子普通发票</td>
+                  <td>新疆丝路能源科技股份公司</td>
+                  <td>DD20260512003</td>
+                  <td>¥ 320.00</td>
+                  <td><span class="status-text status-text--pending">待审核</span></td>
+                  <td>2026-06-06 14:05</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="11" data-status="pending" data-no="FP20260606001" data-corp="新疆北庭建设工程有限公司" data-title="新疆北庭建设工程有限公司" data-type="电子专用发票" data-apply="2026-06-06">
+                  <td>FP20260606001</td>
+                  <td>新疆北庭建设工程有限公司</td>
+                  <td>电子专用发票</td>
+                  <td>新疆北庭建设工程有限公司</td>
+                  <td>DD20260510002</td>
+                  <td>¥ 450.00</td>
+                  <td><span class="status-text status-text--pending">待审核</span></td>
+                  <td>2026-06-06 09:00</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="3" data-status="issued" data-no="FP20260530001" data-corp="新疆昆仑市政工程有限公司" data-title="新疆昆仑市政工程有限公司" data-type="电子普通发票" data-apply="2026-05-30">
+                  <td>FP20260530001</td>
+                  <td>新疆昆仑市政工程有限公司</td>
+                  <td>电子普通发票</td>
+                  <td>新疆昆仑市政工程有限公司</td>
+                  <td>DD20260528001</td>
+                  <td>¥ 430.00</td>
+                  <td><span class="status-text status-text--success">已开票</span></td>
+                  <td>2026-05-30 09:15</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="4" data-status="issued" data-no="FP20260525001" data-corp="新疆天山建设工程有限公司" data-title="新疆天山建设工程有限公司" data-type="电子普通发票" data-apply="2026-05-25">
+                  <td>FP20260525001</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>电子普通发票</td>
+                  <td>新疆天山建设工程有限公司</td>
+                  <td>DD20260515001</td>
+                  <td>¥ 380.00</td>
+                  <td><span class="status-text status-text--success">已开票</span></td>
+                  <td>2026-05-25 15:00</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="5" data-status="issued" data-no="FP20260522001" data-corp="乌鲁木齐恒远建筑有限公司" data-title="乌鲁木齐恒远建筑有限公司" data-type="电子专用发票" data-apply="2026-05-22">
+                  <td>FP20260522001</td>
+                  <td>乌鲁木齐恒远建筑有限公司</td>
+                  <td>电子专用发票</td>
+                  <td>乌鲁木齐恒远建筑有限公司</td>
+                  <td>DD20250422001</td>
+                  <td>¥ 580.00</td>
+                  <td><span class="status-text status-text--success">已开票</span></td>
+                  <td>2026-05-22 16:40</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="6" data-status="rejected" data-no="FP20260520001" data-corp="新疆北庭建设工程有限公司" data-title="新疆北庭建设工程有限公司" data-type="电子专用发票" data-apply="2026-05-20">
+                  <td>FP20260520001</td>
+                  <td>新疆北庭建设工程有限公司</td>
+                  <td>电子专用发票</td>
+                  <td>新疆北庭建设工程有限公司</td>
+                  <td>DD20260510002</td>
+                  <td>¥ 450.00</td>
+                  <td><span class="status-text status-text--danger">已驳回</span></td>
+                  <td>2026-05-20 10:45</td>
+                  <td class="col-actions"></td>
+                </tr>
+                <tr data-id="7" data-status="rejected" data-no="FP20260518001" data-corp="新疆丝路能源科技有限公司" data-title="新疆丝路能源科技有限公司" data-type="电子普通发票" data-apply="2026-05-18">
+                  <td>FP20260518001</td>
+                  <td>新疆丝路能源科技有限公司</td>
+                  <td>电子普通发票</td>
+                  <td>新疆丝路能源科技有限公司</td>
+                  <td>DD20260512003</td>
+                  <td>¥ 320.00</td>
+                  <td><span class="status-text status-text--danger">已驳回</span></td>
+                  <td>2026-05-18 09:20</td>
+                  <td class="col-actions"></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="table-empty" id="invoiceTableEmpty" hidden>当前条件下暂无发票申请记录</p>
+          </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var currentFilter = "pending";
+      var tabs = document.querySelectorAll(".content-tab");
+      var rows = Array.prototype.slice.call(document.querySelectorAll("#invoiceTableBody tr"));
+      var empty = document.getElementById("invoiceTableEmpty");
+      var pageAlert = document.getElementById("pageAlert");
+      var keywordInput = document.getElementById("keywordInput");
+      var typeSelect = document.getElementById("typeSelect");
+      var dateStart = document.getElementById("dateStart");
+      var dateEnd = document.getElementById("dateEnd");
+
+      function isPendingStatus(status) {
+        return status === "pending";
+      }
+
+      function isProcessedStatus(status) {
+        return status === "issued" || status === "rejected";
+      }
+
+      function matchTab(status) {
+        if (currentFilter === "all") return true;
+        if (currentFilter === "pending") return isPendingStatus(status);
+        if (currentFilter === "processed") return isProcessedStatus(status);
+        return true;
+      }
+
+      function matchKeyword(row) {
+        var kw = keywordInput.value.trim().toLowerCase();
+        if (!kw) return true;
+        var haystack = [
+          row.getAttribute("data-no"),
+          row.getAttribute("data-corp"),
+          row.getAttribute("data-title")
+        ].join(" ").toLowerCase();
+        return haystack.indexOf(kw) !== -1;
+      }
+
+      function matchType(row) {
+        var type = typeSelect.value;
+        if (!type) return true;
+        return row.getAttribute("data-type") === type;
+      }
+
+      function matchDate(row) {
+        var apply = row.getAttribute("data-apply");
+        if (dateStart.value && apply < dateStart.value) return false;
+        if (dateEnd.value && apply > dateEnd.value) return false;
+        return true;
+      }
+
+      function applyDemoStatus(row) {
+        try {
+          var all = JSON.parse(sessionStorage.getItem("ca_invoice_demo") || "{}");
+          var demo = all[row.getAttribute("data-id")];
+          if (!demo) return;
+          var statusCell = row.cells[6];
+          if (demo.status === "issued") {
+            row.setAttribute("data-status", "issued");
+            statusCell.innerHTML = '<span class="status-text status-text--success">已开票</span>';
+          } else if (demo.status === "red_flushed") {
+            row.setAttribute("data-status", "issued");
+            statusCell.innerHTML = '<span class="status-text status-text--danger">已红冲</span>';
+          } else if (demo.status === "rejected") {
+            row.setAttribute("data-status", "rejected");
+            statusCell.innerHTML = '<span class="status-text status-text--danger">已驳回</span>';
+          } else if (demo.auditApproved) {
+            statusCell.innerHTML = '<span class="status-text status-text--warning">待开票</span>';
+          } else if (demo.status === "pending" || !demo.status) {
+            statusCell.innerHTML = '<span class="status-text status-text--pending">待审核</span>';
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      function renderActionCell(row) {
+        var id = row.getAttribute("data-id");
+        var status = row.getAttribute("data-status");
+        var href = "invoice-detail.html?id=" + id;
+        var cell = row.querySelector(".col-actions");
+        if (status === "pending") {
+          cell.innerHTML = '<div class="table-actions"><a class="btn-link" href="' + href + '">去处理</a></div>';
+        } else {
+          cell.innerHTML = '<div class="table-actions"><a class="btn-link" href="' + href + '">查看</a></div>';
+        }
+      }
+
+      function renderRows() {
+        var visible = 0;
+        var visibleRows = [];
+        rows.forEach(function (row) {
+          applyDemoStatus(row);
+          renderActionCell(row);
+          var show = matchTab(row.getAttribute("data-status")) && matchKeyword(row) && matchType(row) && matchDate(row);
+          row.hidden = !show;
+          if (show) {
+            visible += 1;
+            visibleRows.push(row);
+          }
+        });
+        if (currentFilter === "pending") {
+          visibleRows.sort(function (a, b) {
+            return (a.getAttribute("data-apply") || "").localeCompare(b.getAttribute("data-apply") || "");
+          });
+          var tbody = document.getElementById("invoiceTableBody");
+          visibleRows.forEach(function (row) { tbody.appendChild(row); });
+        }
+        empty.hidden = visible > 0;
+        pageAlert.hidden = currentFilter !== "pending";
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t) {
+            t.classList.remove("is-active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("is-active");
+          tab.setAttribute("aria-selected", "true");
+          currentFilter = tab.getAttribute("data-filter");
+          renderRows();
+        });
+      });
+
+      document.getElementById("queryBtn").addEventListener("click", renderRows);
+      document.getElementById("searchBtn").addEventListener("click", renderRows);
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        keywordInput.value = "";
+        typeSelect.value = "";
+        dateStart.value = "";
+        dateEnd.value = "";
+        renderRows();
+      });
+
+      var params = new URLSearchParams(location.search);
+      var tabParam = params.get("tab");
+      if (tabParam === "processed" || tabParam === "all") {
+        currentFilter = tabParam;
+        tabs.forEach(function (t) {
+          var active = t.getAttribute("data-filter") === tabParam;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+
+      renderRows();
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

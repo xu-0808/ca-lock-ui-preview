@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>收货地址管理 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow page-mine-addresses">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="mine.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title">收货地址</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <p class="order-list-tip">购买新疆 CA 锁新购商品时可选择此处保存的地址，顺丰可配送全国各地。</p>
+      <div class="address-list" id="addressList"></div>
+      <div class="order-empty" id="addressEmpty" hidden>
+        <p class="order-empty-title">暂无收货地址</p>
+        <p class="order-empty-desc">请添加常用收货地址，下单时可直接选用</p>
+      </div>
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="form-footer form-footer--pay">
+      <a class="btn btn-primary btn-block" href="mine-address-form.html" id="addAddressLink">+ 新增收货地址</a>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">路径示例：../assets/ui-reference/收货地址.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var STORAGE_KEY = "userAddresses";
+
+      function defaultAddresses() {
+        return [
+          {
+            id: "addr1",
+            name: "张三",
+            phone: "13812341234",
+            region: "新疆维吾尔自治区 乌鲁木齐市 天山区",
+            detail: "人民路 88 号天山大厦 12 层",
+            isDefault: true
+          },
+          {
+            id: "addr2",
+            name: "李四",
+            phone: "13987654321",
+            region: "新疆维吾尔自治区 乌鲁木齐市 沙依巴克区",
+            detail: "友好南路 66 号恒远大厦 8 层",
+            isDefault: false
+          }
+        ];
+      }
+
+      function loadAddresses() {
+        try {
+          var stored = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+          if (Array.isArray(stored) && stored.length) return stored;
+        } catch (e) {}
+        return defaultAddresses();
+      }
+
+      function saveAddresses(list) {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function maskPhone(phone) {
+        return String(phone).replace(/(\d{3})\d{4}(\d{4})/, "$1****$2");
+      }
+
+      var addresses = loadAddresses();
+      var listEl = document.getElementById("addressList");
+      var emptyEl = document.getElementById("addressEmpty");
+
+      function render() {
+        listEl.innerHTML = "";
+        emptyEl.hidden = addresses.length > 0;
+        addresses.forEach(function (addr) {
+          var card = document.createElement("article");
+          card.className = "address-card";
+          card.innerHTML =
+            '<div class="address-card-head">' +
+              '<p class="address-card-contact">' + addr.name + ' ' + maskPhone(addr.phone) +
+                (addr.isDefault ? '<span class="address-tag">默认</span>' : '') +
+              '</p>' +
+            '</div>' +
+            '<p class="address-card-detail">' + addr.region + ' ' + addr.detail + '</p>' +
+            '<div class="address-card-foot">' +
+              (addr.isDefault
+                ? '<span class="address-card-default-label">默认地址</span>'
+                : '<button type="button" class="btn-link address-card-action" data-action="default" data-id="' + addr.id + '">设为默认</button>') +
+              '<button type="button" class="btn-link address-card-action" data-action="edit" data-id="' + addr.id + '">编辑</button>' +
+              '<button type="button" class="btn-link address-card-action address-card-action--danger" data-action="delete" data-id="' + addr.id + '">删除</button>' +
+            '</div>';
+          listEl.appendChild(card);
+        });
+
+        listEl.querySelectorAll("[data-action]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-id");
+            var action = btn.getAttribute("data-action");
+            if (action === "default") {
+              addresses.forEach(function (a) { a.isDefault = a.id === id; });
+              saveAddresses(addresses);
+              render();
+            } else if (action === "edit") {
+              location.href = "mine-address-form.html?id=" + id;
+            } else if (action === "delete") {
+              if (addresses.length === 1) {
+                alert("至少保留一个收货地址（演示）");
+                return;
+              }
+              if (confirm("确定删除该收货地址？（演示）")) {
+                var removed = addresses.filter(function (a) { return a.id === id; })[0];
+                addresses = addresses.filter(function (a) { return a.id !== id; });
+                if (removed.isDefault && addresses.length) {
+                  addresses[0].isDefault = true;
+                }
+                saveAddresses(addresses);
+                render();
+              }
+            }
+          });
+        });
+      }
+
+      if (!sessionStorage.getItem(STORAGE_KEY)) {
+        saveAddresses(addresses);
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

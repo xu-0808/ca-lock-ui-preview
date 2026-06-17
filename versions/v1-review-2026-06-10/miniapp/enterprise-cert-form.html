@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>填写认证资料 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="enterprise.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title" id="pageTitle">填写认证资料</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <p class="form-intro">请如实填写企业信息与认证材料，提交后由工作人员审核，审核结果可在企业认证页查看。</p>
+
+      <section class="form-section">
+        <h2 class="form-section-title">企业基本信息</h2>
+        <div class="form-field">
+          <label class="form-label" for="corpName">企业名称<span class="required">*</span></label>
+          <input class="form-input" id="corpName" type="text" placeholder="请输入营业执照上的企业全称" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="creditCode">统一社会信用代码<span class="required">*</span></label>
+          <input class="form-input" id="creditCode" type="text" placeholder="请输入18位统一社会信用代码" maxlength="18" />
+          <p class="form-hint">请与营业执照保持一致，提交后不可自行修改。</p>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label class="form-label" for="legalName">法人姓名<span class="required">*</span></label>
+            <input class="form-input" id="legalName" type="text" placeholder="请输入法人姓名" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="legalMobile">法人手机号<span class="required">*</span></label>
+            <input class="form-input" id="legalMobile" type="tel" placeholder="请输入11位手机号" maxlength="11" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="legalIdNo">法人身份证号<span class="required">*</span></label>
+          <input class="form-input" id="legalIdNo" type="text" placeholder="请输入法人18位身份证号" maxlength="18" />
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">认证信息</h2>
+        <p class="form-sublabel">认证关系<span class="required">*</span></p>
+        <div class="form-relation-options">
+          <div class="form-relation-option">
+            <input type="radio" name="relation" id="relationLegal" value="legal" checked />
+            <label for="relationLegal">法定代表人</label>
+          </div>
+          <div class="form-relation-option">
+            <input type="radio" name="relation" id="relationHandler" value="handler" />
+            <label for="relationHandler">企业经办人</label>
+          </div>
+          <div class="form-relation-option">
+            <input type="radio" name="relation" id="relationDelegate" value="delegate" />
+            <label for="relationDelegate">授权代办人</label>
+          </div>
+        </div>
+        <p class="form-hint">法定代表人即企业法人本人申请；企业经办人为企业内部授权工作人员；授权代办人为持企业授权书的外部代办人员。</p>
+        <p class="form-sublabel form-sublabel--spaced">授权期限<span class="required">*</span></p>
+        <div class="form-date-row">
+          <div class="form-field">
+            <label class="form-label" for="authStart">授权起始</label>
+            <input class="form-input form-input--readonly" id="authStart" type="text" readonly aria-readonly="true" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="authEnd">授权截至</label>
+            <input class="form-input" id="authEnd" type="date" required />
+          </div>
+        </div>
+        <p class="form-hint">授权起始固定为当前日期，不可修改；截至日期默认三个月，可调整。下载授权书模板时将带入此期限；超期后不可查看该企业 CA 锁信息，亦不可引用认证数据办理 CA 锁业务，仅在认证记录中可查。</p>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">申请人信息</h2>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label class="form-label" for="applicant">申请人姓名<span class="required">*</span></label>
+            <input class="form-input" id="applicant" type="text" placeholder="请输入申请人真实姓名" value="张三" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="applicantIdNo">申请人身份证号<span class="required">*</span></label>
+            <input class="form-input" id="applicantIdNo" type="text" placeholder="请输入18位身份证号" maxlength="18" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="mobile">申请人手机号<span class="required">*</span></label>
+          <div class="form-sms-row">
+            <input class="form-input" id="mobile" type="tel" placeholder="请输入11位手机号" maxlength="11" value="13812341234" />
+            <button type="button" class="btn-sms" id="smsBtn">获取验证码</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="smsCode">短信验证码<span class="required">*</span></label>
+          <input class="form-input" id="smsCode" type="text" placeholder="请输入6位验证码" maxlength="6" inputmode="numeric" />
+          <p class="form-hint">验证码将发送至申请人手机号，用于确认本人操作。</p>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="email">邮箱<span class="required">*</span></label>
+          <input class="form-input" id="email" type="email" placeholder="请输入常用邮箱地址" />
+          <p class="form-hint">用于接收审核结果通知。</p>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">认证资料</h2>
+        <div class="upload-grid">
+          <div class="upload-item">
+            <div class="upload-item-head">
+              <span class="upload-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h4M7 13h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="upload-item-title">企业营业执照盖章扫描件<span class="required">*</span></span>
+            </div>
+            <p class="upload-item-desc">上传加盖企业公章的营业执照扫描件或清晰照片，需包含完整边框。</p>
+            <div class="upload-item-foot">
+              <button type="button" class="btn-upload" onclick="alert('选择营业执照盖章扫描件')">点击上传</button>
+              <button type="button" class="btn-text-link" data-preview="license">查看示例</button>
+            </div>
+          </div>
+          <div class="upload-item">
+            <div class="upload-item-head">
+              <span class="upload-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="upload-item-title">企业授权书<span class="required">*</span></span>
+            </div>
+            <p class="upload-item-desc">下载模板填写并加盖企业公章后上传扫描件；模板中的授权期限将按上方授权期限自动生成。</p>
+            <div class="upload-item-foot">
+              <button type="button" class="btn-upload" onclick="alert('选择企业授权书')">点击上传</button>
+              <button type="button" class="btn-upload-outline" id="downloadTemplateBtn">下载模板</button>
+              <button type="button" class="btn-text-link" data-preview="auth-letter">查看示例</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="form-footer">
+      <a class="btn btn-primary" id="submitBtn" href="enterprise-cert-review.html">提交认证申请</a>
+    </div>
+    <div class="preview-modal" id="previewModal" hidden>
+      <div class="preview-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+        <div class="preview-modal-head">
+          <h3 class="preview-modal-title" id="previewModalTitle">材料示例</h3>
+          <button type="button" class="preview-modal-close" id="previewModalClose" aria-label="关闭">×</button>
+        </div>
+        <div class="preview-modal-body">
+          <div class="preview-sample" id="previewSample">
+            <span class="preview-sample-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <p class="preview-sample-label" id="previewSampleLabel">示例预览</p>
+            <p class="preview-sample-tip" id="previewSampleTip">请参考示例样式上传符合要求的扫描件。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">提供参照图后，路径示例：../assets/ui-reference/页面名.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+
+  <script>
+    (function () {
+      var samples = {
+        license: {
+          title: "营业执照盖章扫描件示例",
+          label: "加盖公章的营业执照",
+          tip: "示例：营业执照四角完整，公章清晰盖在指定位置，文字可辨认，建议 PDF 或 JPG 格式。"
+        },
+        "auth-letter": {
+          title: "企业授权书示例",
+          label: "加盖公章的企业授权书",
+          tip: "示例：按模板填写企业名称、经办人信息，加盖企业公章并由法人签字，授权事项填写完整。"
+        }
+      };
+
+      var modal = document.getElementById("previewModal");
+      var modalTitle = document.getElementById("previewModalTitle");
+      var sampleLabel = document.getElementById("previewSampleLabel");
+      var sampleTip = document.getElementById("previewSampleTip");
+
+      document.querySelectorAll("[data-preview]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-preview");
+          var data = samples[key];
+          if (!data) return;
+          modalTitle.textContent = data.title;
+          sampleLabel.textContent = data.label;
+          sampleTip.textContent = data.tip;
+          modal.hidden = false;
+        });
+      });
+
+      document.getElementById("previewModalClose").addEventListener("click", function () {
+        modal.hidden = true;
+      });
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) modal.hidden = true;
+      });
+
+      function formatDate(d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function addMonths(dateStr, months) {
+        var d = new Date(dateStr + "T00:00:00");
+        d.setMonth(d.getMonth() + months);
+        return formatDate(d);
+      }
+
+      var authStart = document.getElementById("authStart");
+      var authEnd = document.getElementById("authEnd");
+      var endTouched = false;
+      var today = formatDate(new Date());
+      authStart.value = today;
+      authEnd.value = addMonths(today, 3);
+
+      authEnd.addEventListener("change", function () { endTouched = true; });
+
+      document.getElementById("downloadTemplateBtn").addEventListener("click", function () {
+        alert("已下载企业授权书模板\n授权期限：" + authStart.value + " 至 " + authEnd.value);
+      });
+
+      var smsBtn = document.getElementById("smsBtn");
+      var countdown = 0;
+      smsBtn.addEventListener("click", function () {
+        if (countdown > 0) return;
+        alert("验证码已发送至申请人手机号");
+        countdown = 60;
+        smsBtn.disabled = true;
+        smsBtn.textContent = countdown + "s";
+        var timer = setInterval(function () {
+          countdown -= 1;
+          if (countdown <= 0) {
+            clearInterval(timer);
+            smsBtn.disabled = false;
+            smsBtn.textContent = "获取验证码";
+          } else {
+            smsBtn.textContent = countdown + "s";
+          }
+        }, 1000);
+      });
+
+      var reapplyId = new URLSearchParams(location.search).get("reapply");
+      var reapplyData = {
+        "2": {
+          corpName: "新疆北庭建设工程有限公司",
+          creditCode: "91650100MA773003003",
+          legalName: "李某某",
+          legalIdNo: "6501**********3456",
+          legalMobile: "139****5678",
+          relation: "delegate",
+          applicantIdNo: "6501**********5678",
+          email: "lisi@example.com"
+        },
+        "4": {
+          corpName: "新疆丝路能源科技有限公司",
+          creditCode: "91650100MA774004004",
+          legalName: "赵某某",
+          legalIdNo: "6501**********7890",
+          legalMobile: "137****7890",
+          relation: "legal",
+          applicant: "赵某某",
+          applicantIdNo: "6501**********7890",
+          mobile: "137****7890",
+          email: "zhaomou@example.com"
+        }
+      };
+
+      if (reapplyId && reapplyData[reapplyId]) {
+        var data = reapplyData[reapplyId];
+        document.getElementById("pageTitle").textContent = "重新申请认证";
+        document.querySelector(".form-intro").textContent =
+          "请填写资料提交新的认证办件，系统将分配新的办件编号并由工作人员审核。";
+        document.getElementById("corpName").value = data.corpName;
+        document.getElementById("creditCode").value = data.creditCode;
+        document.getElementById("legalName").value = data.legalName;
+        document.getElementById("legalIdNo").value = data.legalIdNo;
+        document.getElementById("legalMobile").value = data.legalMobile;
+        if (data.relation === "legal") document.getElementById("relationLegal").checked = true;
+        if (data.relation === "handler") document.getElementById("relationHandler").checked = true;
+        if (data.relation === "delegate") document.getElementById("relationDelegate").checked = true;
+        if (data.applicant) document.getElementById("applicant").value = data.applicant;
+        if (data.applicantIdNo) document.getElementById("applicantIdNo").value = data.applicantIdNo;
+        if (data.mobile) document.getElementById("mobile").value = data.mobile;
+        if (data.email) document.getElementById("email").value = data.email;
+        document.getElementById("submitBtn").textContent = "提交新办件";
+      }
+
+      document.getElementById("submitBtn").addEventListener("click", function () {
+        sessionStorage.setItem("certReview", JSON.stringify({
+          corpName: document.getElementById("corpName").value.trim(),
+          creditCode: document.getElementById("creditCode").value.trim(),
+          authStart: authStart.value,
+          authEnd: authEnd.value,
+          mode: "new"
+        }));
+      });
+    })();
+  </script>
+</body>
+</html>

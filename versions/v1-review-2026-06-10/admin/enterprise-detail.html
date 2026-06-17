@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业详情 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text">
+          <strong>CA锁服务平台</strong>
+          <span>企业 CA 锁业务管理端</span>
+        </div>
+      </div>
+                                                            <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 15.5V5.5L9 3L14.5 5.5V15.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 15.5V11.5H11V15.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 7.5H7.01M11 7.5H11.01M7 10H7.01M11 10H11.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">认证与企业</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="enterprise-audit.html" class="sidebar-link">认证办件</a>
+            <a href="cert-invalidate-manage.html" class="sidebar-link">认证无效处理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单履约</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+            <a href="logistics-manage.html" class="sidebar-link">物流发货</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="enterprise-list.html" class="sidebar-link active">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="sidebar-collapse" aria-label="收起菜单" onclick="alert('菜单收起（演示）')">‹</button>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="enterprise-list.html">企业台账</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">企业详情</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">管理员</span>
+            <span class="topbar-user-meta">CA锁服务平台 · 2026-06-08 09:30</span>
+          </div>
+          <div class="topbar-avatar" aria-hidden="true">A</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content">
+        <div class="ent-detail-header">
+          <div class="ent-detail-header-main">
+            <h2 class="ent-detail-title" id="corpName">—</h2>
+            <p class="ent-detail-code" id="creditCode">—</p>
+            <div class="ent-detail-meta">
+              <div class="ent-detail-stat">
+                <span class="ent-detail-stat-label">认证授权记录</span>
+                <span class="ent-detail-stat-value" id="accountTotal">—</span>
+                <span class="ent-detail-stat-sub" id="accountSub">—</span>
+              </div>
+              <div class="ent-detail-stat">
+                <span class="ent-detail-stat-label">CA 锁</span>
+                <span class="ent-detail-stat-value" id="lockTotal">—</span>
+                <span class="ent-detail-stat-sub" id="lockSub">—</span>
+              </div>
+              <div class="ent-detail-stat">
+                <span class="ent-detail-stat-label">商品购买记录</span>
+                <span class="ent-detail-stat-value" id="orderTotal">—</span>
+                <span class="ent-detail-stat-sub" id="orderSub">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="ent-detail-actions">
+            <a class="btn btn-default btn-sm" href="enterprise-list.html">返回列表</a>
+          </div>
+        </div>
+
+        <section class="ent-detail-section">
+          <div class="ent-detail-section-head">
+            <div>
+              <h3>认证授权记录</h3>
+              <p>按每次认证通过生成一条记录；同一人员授权过期后重新认证将产生多条记录，不作合并</p>
+            </div>
+          </div>
+          <div class="ent-detail-section-body">
+            <div class="table-wrap">
+              <table class="data-table data-table--compact">
+                <thead>
+                  <tr>
+                    <th>姓名</th>
+                    <th>手机号</th>
+                    <th>身份证号</th>
+                    <th>认证身份</th>
+                    <th>授权有效期</th>
+                    <th>认证通过日期</th>
+                    <th>微信昵称</th>
+                    <th>授权状态</th>
+                  </tr>
+                </thead>
+                <tbody id="accountTableBody"></tbody>
+              </table>
+              <p class="table-empty" id="accountEmpty" hidden>暂无认证授权记录</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ent-detail-section">
+          <div class="ent-detail-section-head">
+            <div>
+              <h3>企业 CA 锁</h3>
+              <p>按锁号/名称唯一展示，一把锁一条记录；新疆 CA 为企业名称+六位随机数，翔晟 CA 为8位数字锁号；延续沿用原标识并更新有效期，新购产生新标识</p>
+            </div>
+          </div>
+          <div class="ent-detail-section-body">
+            <div class="table-wrap">
+              <table class="data-table data-table--compact lock-table">
+                <thead>
+                  <tr>
+                    <th>CA锁号/名称</th>
+                    <th>CA类型</th>
+                    <th>有效期</th>
+                    <th>初始来源</th>
+                    <th>入库/更新日期</th>
+                    <th>状态</th>
+                    <th class="col-actions">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="lockTableBody"></tbody>
+              </table>
+              <p class="table-empty" id="lockEmpty" hidden>暂无 CA 锁记录</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ent-detail-section">
+          <div class="ent-detail-section-head">
+            <div>
+              <h3>商品购买记录</h3>
+              <p>该企业名下全部已支付订单；购买人微信ID 为下单支付账号，申请人手机号为订单办理人在企业认证档案中的手机号（通常与购买人为同一人）</p>
+            </div>
+          </div>
+          <div class="ent-detail-section-body">
+            <div class="table-wrap">
+              <table class="data-table data-table--compact">
+                <thead>
+                  <tr>
+                    <th>订单编号</th>
+                    <th>服务名称</th>
+                    <th>申请人</th>
+                    <th>申请人手机号</th>
+                    <th>购买人微信ID</th>
+                    <th>订单金额</th>
+                    <th>订单状态</th>
+                    <th>支付时间</th>
+                    <th class="col-actions">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="orderTableBody"></tbody>
+              </table>
+              <p class="table-empty" id="orderEmpty" hidden>暂无商品购买记录</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var lockStatusClass = {
+        "正常": "success",
+        "即将到期": "warning",
+        "已过期": "danger",
+        "已停用": "default"
+      };
+
+      var authStatusClass = {
+        "授权有效": "success",
+        "授权已过期": "danger"
+      };
+
+      var orderStatusClass = {
+        "待邮寄": "pending",
+        "已邮寄": "warning",
+        "已完成": "success"
+      };
+
+      var enterprises = {
+        "1": {
+          corpName: "新疆天山建设工程有限公司",
+          creditCode: "91650100MA771234501",
+          firstEntryDate: "2024-03-18",
+          hasValidAuthorizer: true,
+          accounts: [
+            { name: "张三", mobile: "13812341234", idNo: "650105199001011234", role: "法定代表人", authPeriod: "2026-03-15 至 2026-06-14", certDate: "2026-03-18", authStatus: "授权有效", nickname: "德拓科技" },
+            { name: "李四", mobile: "13956785678", idNo: "650108199304044567", role: "企业经办人", authPeriod: "2025-08-01 至 2026-01-31", certDate: "2025-08-05", authStatus: "授权已过期", nickname: "李四" },
+            { name: "李四", mobile: "13956785678", idNo: "650108199304044567", role: "企业经办人", authPeriod: "2026-03-15 至 2026-06-14", certDate: "2026-03-18", authStatus: "授权有效", nickname: "李四" }
+          ],
+          locks: [
+            {
+              id: "2", no: "新疆天山建设工程有限公司482916", type: "新疆 CA", period: "2024-08-01 至 2027-07-15", source: "订单生成", updateDate: "2026-05-20", status: "正常",
+              timeline: [
+                { event: "新办", desc: "通过新疆CA锁新购办理入库，初始有效期 2024-08-01 至 2026-05-20", time: "2024-08-02 09:30" },
+                { event: "延续", desc: "通过订单 DD20260520002 办理延续，有效期更新为 2024-08-01 至 2027-07-15", time: "2026-05-20 09:31", active: true }
+              ]
+            },
+            {
+              id: "7", no: "新疆天山建设工程有限公司719403", type: "新疆 CA", period: "2024-11-01 至 2026-10-31", source: "订单生成", updateDate: "2024-11-05", status: "正常",
+              timeline: [
+                { event: "新办", desc: "通过新疆CA锁新购办理入库，有效期 2024-11-01 至 2026-10-31", time: "2024-11-05 10:20", active: true }
+              ]
+            },
+            {
+              id: "3", no: "83620417", type: "翔晟 CA", period: "2023-03-01 至 2027-02-28", source: "订单生成", updateDate: "2026-03-16", status: "正常",
+              timeline: [
+                { event: "新办", desc: "通过订单 DD20250412001 办理翔晟CA锁新购，后台录入", time: "2025-04-12 14:05" },
+                { event: "延续", desc: "有效期信息维护更新", time: "2026-03-16 11:00", active: true }
+              ]
+            },
+            {
+              id: "5", no: "新疆天山建设工程有限公司058271", type: "新疆 CA", period: "2022-01-01 至 2024-12-31", source: "后台录入", updateDate: "2026-03-10", status: "已停用",
+              timeline: [
+                { event: "新办", desc: "通过新疆CA锁新购办理入库，有效期 2022-01-01 至 2024-12-31", time: "2022-01-10 14:20" },
+                { event: "过期", desc: "锁有效期已届满，系统自动标记为已过期", time: "2024-12-31 23:59" },
+                { event: "停用", desc: "管理员手动停用该 CA 锁", time: "2026-03-10 16:00", active: true }
+              ]
+            }
+          ],
+          orders: [
+            { orderNo: "DD20260603002", product: "新疆CA锁新购", applicant: "张三", wxId: "oXk8m2aB3cD4eF5gH6iJ7kL8", mobile: "13812341234", amount: "¥ 730.00", status: "已邮寄", payTime: "2026-06-03 10:16", lockNo: "新疆天山建设工程有限公司719403" },
+            { orderNo: "DD20260520002", product: "新疆CA锁延续", applicant: "张三", wxId: "oXk8m2aB3cD4eF5gH6iJ7kL8", mobile: "13812341234", amount: "¥ 200.00", status: "已完成", payTime: "2026-05-20 09:31", lockNo: "新疆天山建设工程有限公司482916" },
+            { orderNo: "DD20250412001", product: "翔晟CA锁新购", applicant: "李四", wxId: "oPq3rS4tU5vW6xY7zA8bC9dE0", mobile: "13956785678", amount: "¥ 580.00", status: "已完成", payTime: "2025-04-12 14:05", lockNo: "83620417" }
+          ]
+        },
+        "2": {
+          corpName: "乌鲁木齐恒远建筑有限公司",
+          creditCode: "91650100MA772345602",
+          firstEntryDate: "2025-04-23",
+          hasValidAuthorizer: true,
+          accounts: [
+            { name: "王五", mobile: "13790129012", idNo: "650107199203033456", role: "授权代办人", authPeriod: "2026-04-20 至 2026-07-19", certDate: "2026-04-23", authStatus: "授权有效", nickname: "王五" },
+            { name: "赵六", mobile: "13699887766", idNo: "650109199501011122", role: "企业经办人", authPeriod: "2025-10-15 至 2026-01-14", certDate: "2025-10-18", authStatus: "授权已过期", nickname: "赵六" }
+          ],
+          locks: [
+            {
+              id: "8", no: "乌鲁木齐恒远建筑有限公司364820", type: "新疆 CA", period: "2025-01-10 至 2027-01-09", source: "后台录入", updateDate: "2025-01-12", status: "正常",
+              timeline: [
+                { event: "新办", desc: "通过新疆CA锁新购办理入库，有效期 2025-01-10 至 2027-01-09", time: "2025-01-12 09:15", active: true }
+              ]
+            },
+            {
+              id: "9", no: "59284716", type: "翔晟 CA", period: "2025-04-20 至 2028-04-19", source: "订单生成", updateDate: "2025-04-22", status: "正常",
+              timeline: [
+                { event: "新办", desc: "通过订单 DD20250422001 办理翔晟CA锁新购，后台录入", time: "2025-04-22 11:30", active: true }
+              ]
+            }
+          ],
+          orders: [
+            { orderNo: "DD20260605001", product: "新疆CA锁新购", applicant: "王五", wxId: "oMn7oP8qR9sT0uV1wX2yZ3aB4", mobile: "13790129012", amount: "¥ 430.00", status: "待邮寄", payTime: "2026-06-05 16:20", lockNo: "乌鲁木齐恒远建筑有限公司364820" },
+            { orderNo: "DD20250422001", product: "翔晟CA锁新购", applicant: "王五", wxId: "oMn7oP8qR9sT0uV1wX2yZ3aB4", mobile: "13790129012", amount: "¥ 580.00", status: "已完成", payTime: "2025-04-22 11:30", lockNo: "59284716" }
+          ]
+        },
+        "3": {
+          corpName: "新疆昆仑市政工程有限公司",
+          creditCode: "91650100MA773001001",
+          firstEntryDate: "2025-05-12",
+          hasValidAuthorizer: true,
+          accounts: [
+            { name: "张三", mobile: "13812341234", idNo: "650105199001011234", role: "企业经办人", authPeriod: "2026-05-10 至 2026-08-09", certDate: "2026-05-12", authStatus: "授权有效", nickname: "德拓科技" }
+          ],
+          locks: [
+            {
+              id: "10", no: "新疆昆仑市政工程有限公司291648", type: "新疆 CA", period: "2025-05-10 至 2026-06-01", source: "订单生成", updateDate: "2025-05-12", status: "即将到期",
+              timeline: [
+                { event: "新办", desc: "通过订单 DD20260528001 办理新疆CA锁新购", time: "2025-05-28 11:02", active: true }
+              ]
+            },
+            {
+              id: "11", no: "新疆昆仑市政工程有限公司503782", type: "新疆 CA", period: "2025-06-01 至 2027-05-31", source: "订单生成", updateDate: "2025-06-03", status: "正常",
+              timeline: [
+                { event: "新办", desc: "通过订单 DD20250603001 办理新疆CA锁新购", time: "2025-06-03 09:18", active: true }
+              ]
+            },
+            {
+              id: "12", no: "71492836", type: "翔晟 CA", period: "2025-05-12 至 2028-05-11", source: "后台录入", updateDate: "2025-05-14", status: "正常",
+              timeline: [
+                { event: "新办", desc: "通过翔晟CA锁新购办理入库，后台录入", time: "2025-05-14 15:40", active: true }
+              ]
+            }
+          ],
+          orders: [
+            { orderNo: "DD20260528001", product: "新疆CA锁新购", applicant: "张三", wxId: "oXk8m2aB3cD4eF5gH6iJ7kL8", mobile: "13812341234", amount: "¥ 430.00", status: "已完成", payTime: "2025-05-28 11:02", lockNo: "新疆昆仑市政工程有限公司291648" },
+            { orderNo: "DD20250603001", product: "新疆CA锁新购", applicant: "张三", wxId: "oXk8m2aB3cD4eF5gH6iJ7kL8", mobile: "13812341234", amount: "¥ 430.00", status: "已完成", payTime: "2025-06-03 09:18", lockNo: "新疆昆仑市政工程有限公司503782" }
+          ]
+        },
+        "4": {
+          corpName: "新疆北庭建设工程有限公司",
+          creditCode: "91650100MA773003003",
+          firstEntryDate: "2024-08-05",
+          hasValidAuthorizer: false,
+          accounts: [
+            { name: "李四", mobile: "13956785678", idNo: "650108199304044567", role: "授权代办人", authPeriod: "2025-08-01 至 2026-01-31", certDate: "2025-08-05", authStatus: "授权已过期", nickname: "李四" },
+            { name: "孙七", mobile: "13511223344", idNo: "650110199806061133", role: "法定代表人", authPeriod: "2024-08-05 至 2025-02-04", certDate: "2024-08-05", authStatus: "授权已过期", nickname: "孙七" }
+          ],
+          locks: [
+            {
+              id: "13", no: "新疆北庭建设工程有限公司638405", type: "新疆 CA", period: "2024-08-01 至 2026-01-31", source: "订单生成", updateDate: "2024-08-06", status: "已过期",
+              timeline: [
+                { event: "新办", desc: "通过订单 DD20240806001 办理新疆CA锁新购", time: "2024-08-06 09:15" },
+                { event: "过期", desc: "锁有效期已届满，系统自动标记为已过期", time: "2026-01-31 23:59", active: true }
+              ]
+            }
+          ],
+          orders: [
+            { orderNo: "DD20240806001", product: "新疆CA锁新购", applicant: "李四", wxId: "oPq3rS4tU5vW6xY7zA8bC9dE0", mobile: "13956785678", amount: "¥ 430.00", status: "已完成", payTime: "2024-08-06 09:15", lockNo: "新疆北庭建设工程有限公司638405" }
+          ]
+        },
+        "5": {
+          corpName: "新疆丝路能源科技有限公司",
+          creditCode: "91650100MA774004004",
+          firstEntryDate: "2025-03-10",
+          hasValidAuthorizer: false,
+          accounts: [
+            { name: "赵某某", mobile: "13778901234", idNo: "650106198805051122", role: "法定代表人", authPeriod: "2025-11-20 至 2026-02-19", certDate: "2025-11-22", authStatus: "授权已过期", nickname: "赵某某" },
+            { name: "赵某某", mobile: "13778901234", idNo: "650106198805051122", role: "法定代表人", authPeriod: "2025-03-10 至 2025-06-09", certDate: "2025-03-10", authStatus: "授权已过期", nickname: "赵某某" }
+          ],
+          locks: [],
+          orders: []
+        },
+        "6": {
+          corpName: "新疆天辰测绘有限公司",
+          creditCode: "91650100MA775005005",
+          firstEntryDate: "2023-11-08",
+          hasValidAuthorizer: false,
+          accounts: [
+            { name: "周八", mobile: "13344556677", idNo: "650111199207071144", role: "法定代表人", authPeriod: "2023-11-08 至 2024-02-07", certDate: "2023-11-08", authStatus: "授权已过期", nickname: "周八" }
+          ],
+          locks: [],
+          orders: []
+        }
+      };
+
+      function countValidLocks(locks) {
+        return locks.filter(function (l) {
+          return l.status === "正常" || l.status === "即将到期";
+        }).length;
+      }
+
+      function countExpiringLocks(locks) {
+        return locks.filter(function (l) { return l.status === "即将到期"; }).length;
+      }
+
+      var id = new URLSearchParams(location.search).get("id") || "1";
+      var ent = enterprises[id];
+      if (!ent) {
+        document.getElementById("corpName").textContent = "企业不存在";
+        return;
+      }
+
+      function countUniquePersons(accounts) {
+        var seen = {};
+        accounts.forEach(function (a) { seen[a.idNo] = true; });
+        return Object.keys(seen).length;
+      }
+
+      function updateLockStats() {
+        var validLockCount = countValidLocks(ent.locks);
+        var expiringLockCount = countExpiringLocks(ent.locks);
+        var disabledCount = ent.locks.filter(function (l) { return l.status === "已停用"; }).length;
+        document.getElementById("lockTotal").textContent = ent.locks.length + " 把";
+        var lockParts = ["有效 " + validLockCount];
+        if (expiringLockCount) lockParts.push('<span class="status-text status-text--warning">即将到期 ' + expiringLockCount + "</span>");
+        if (disabledCount) lockParts.push("已停用 " + disabledCount);
+        document.getElementById("lockSub").innerHTML = lockParts.join(" · ");
+      }
+
+      function updateAccountStats() {
+        var validRecordCount = ent.accounts.filter(function (a) { return a.authStatus === "授权有效"; }).length;
+        var personCount = countUniquePersons(ent.accounts);
+        document.getElementById("accountTotal").textContent = ent.accounts.length + " 条";
+        document.getElementById("accountSub").textContent =
+          "涉及 " + personCount + " 人 · 当前有效 " + validRecordCount + " 条";
+      }
+
+      function updateOrderStats() {
+        var orders = ent.orders || [];
+        var pendingShip = orders.filter(function (o) { return o.status === "待邮寄"; }).length;
+        var shipped = orders.filter(function (o) { return o.status === "已邮寄"; }).length;
+        var done = orders.filter(function (o) { return o.status === "已完成"; }).length;
+        document.getElementById("orderTotal").textContent = orders.length + " 笔";
+        if (!orders.length) {
+          document.getElementById("orderSub").textContent = "暂无购买记录";
+          return;
+        }
+        var parts = [];
+        if (pendingShip) parts.push("待邮寄 " + pendingShip);
+        if (shipped) parts.push("已邮寄 " + shipped);
+        if (done) parts.push("已完成 " + done);
+        document.getElementById("orderSub").textContent = parts.join(" · ");
+      }
+
+      function renderLockTable() {
+        document.getElementById("lockTableBody").innerHTML = ent.locks.map(function (l) {
+          return (
+            "<tr>" +
+              "<td>" + l.no + "</td>" +
+              "<td>" + l.type + "</td>" +
+              "<td>" + l.period + "</td>" +
+              "<td>" + l.source + "</td>" +
+              "<td>" + (l.updateDate || "—") + "</td>" +
+              '<td><span class="status-text status-text--' + lockStatusClass[l.status] + '">' + l.status + "</span></td>" +
+              '<td class="col-actions">' +
+                '<div class="table-actions">' +
+                  '<a class="btn-link" href="lock-detail.html?id=' + l.id + '">查看</a>' +
+                "</div>" +
+              "</td>" +
+            "</tr>"
+          );
+        }).join("");
+        document.getElementById("lockEmpty").hidden = ent.locks.length > 0;
+        updateLockStats();
+      }
+
+      document.getElementById("corpName").textContent = ent.corpName;
+      document.getElementById("creditCode").textContent = ent.creditCode;
+      updateAccountStats();
+      updateOrderStats();
+
+      document.getElementById("accountTableBody").innerHTML = ent.accounts.map(function (a) {
+        return (
+          "<tr>" +
+            "<td>" + a.name + "</td>" +
+            "<td>" + a.mobile + "</td>" +
+            "<td>" + a.idNo + "</td>" +
+            "<td>" + a.role + "</td>" +
+            "<td>" + a.authPeriod + "</td>" +
+            "<td>" + a.certDate + "</td>" +
+            "<td>" + a.nickname + "</td>" +
+            '<td><span class="status-text status-text--' + authStatusClass[a.authStatus] + '">' + a.authStatus + "</span></td>" +
+          "</tr>"
+        );
+      }).join("");
+      document.getElementById("accountEmpty").hidden = ent.accounts.length > 0;
+
+      renderLockTable();
+
+      var orders = ent.orders || [];
+      var orderIdByNo = {
+        "DD20260603002": "2",
+        "DD20260520002": "4",
+        "DD20260605001": "1",
+        "DD20260528001": "3",
+        "DD20250412001": null,
+        "DD20250422001": null,
+        "DD20250603001": null,
+        "DD20240806001": null
+      };
+
+      document.getElementById("orderTableBody").innerHTML = orders.map(function (o) {
+        var orderLink = orderIdByNo[o.orderNo]
+          ? 'order-detail.html?id=' + orderIdByNo[o.orderNo]
+          : 'order-detail.html?no=' + o.orderNo;
+        return (
+          "<tr>" +
+            "<td>" + o.orderNo + "</td>" +
+            "<td>" + o.product + "</td>" +
+            "<td>" + o.applicant + "</td>" +
+            "<td>" + o.mobile + "</td>" +
+            '<td class="col-code">' + o.wxId + "</td>" +
+            "<td>" + o.amount + "</td>" +
+            '<td><span class="status-text status-text--' + orderStatusClass[o.status] + '">' + o.status + "</span></td>" +
+            "<td>" + o.payTime + "</td>" +
+            '<td class="col-actions"><div class="table-actions"><a class="btn-link" href="' + orderLink + '">查看</a></div></td>' +
+          "</tr>"
+        );
+      }).join("");
+      document.getElementById("orderEmpty").hidden = orders.length > 0;
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

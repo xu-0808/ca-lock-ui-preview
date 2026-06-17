@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>编辑收货地址 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow page-address-form">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="mine-addresses.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title" id="pageTitle">新增收货地址</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <section class="form-section">
+        <div class="form-field">
+          <label class="form-label" for="addrName">收货人<span class="required">*</span></label>
+          <input class="form-input" id="addrName" type="text" placeholder="请输入收货人姓名" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="addrPhone">手机号<span class="required">*</span></label>
+          <input class="form-input" id="addrPhone" type="tel" placeholder="请输入收货人手机号" maxlength="11" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="addrRegion">所在地区<span class="required">*</span></label>
+          <input class="form-input" id="addrRegion" type="text" placeholder="省 / 市 / 区" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="addrDetail">详细地址<span class="required">*</span></label>
+          <input class="form-input" id="addrDetail" type="text" placeholder="街道、楼栋、楼层、门牌号等" />
+        </div>
+        <label class="address-default-check">
+          <input type="checkbox" id="addrDefault" />
+          <span>设为默认收货地址</span>
+        </label>
+      </section>
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="form-footer form-footer--pay">
+      <button type="button" class="btn btn-primary btn-block" id="saveBtn">保存</button>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">路径示例：../assets/ui-reference/编辑收货地址.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var STORAGE_KEY = "userAddresses";
+      var editId = new URLSearchParams(location.search).get("id");
+      var isEdit = !!editId;
+
+      function loadAddresses() {
+        try {
+          return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      if (isEdit) {
+        document.getElementById("pageTitle").textContent = "编辑收货地址";
+        var list = loadAddresses();
+        var addr = list.filter(function (a) { return a.id === editId; })[0];
+        if (addr) {
+          document.getElementById("addrName").value = addr.name;
+          document.getElementById("addrPhone").value = addr.phone;
+          document.getElementById("addrRegion").value = addr.region;
+          document.getElementById("addrDetail").value = addr.detail;
+          document.getElementById("addrDefault").checked = !!addr.isDefault;
+        }
+      }
+
+      document.getElementById("saveBtn").addEventListener("click", function () {
+        var name = document.getElementById("addrName").value.trim();
+        var phone = document.getElementById("addrPhone").value.trim();
+        var region = document.getElementById("addrRegion").value.trim();
+        var detail = document.getElementById("addrDetail").value.trim();
+        var isDefault = document.getElementById("addrDefault").checked;
+
+        if (!name || !phone || !region || !detail) {
+          alert("请完整填写收货地址信息");
+          return;
+        }
+
+        var addresses = loadAddresses();
+        if (isDefault) {
+          addresses.forEach(function (a) { a.isDefault = false; });
+        }
+
+        if (isEdit) {
+          addresses = addresses.map(function (a) {
+            if (a.id !== editId) return a;
+            return { id: editId, name: name, phone: phone, region: region, detail: detail, isDefault: isDefault };
+          });
+          if (!addresses.some(function (a) { return a.isDefault; }) && addresses.length) {
+            addresses[0].isDefault = true;
+          }
+        } else {
+          var id = "addr" + Date.now();
+          if (!addresses.length) isDefault = true;
+          addresses.push({ id: id, name: name, phone: phone, region: region, detail: detail, isDefault: isDefault });
+        }
+
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(addresses));
+        location.href = "mine-addresses.html";
+      });
+    })();
+  </script>
+</body>
+</html>

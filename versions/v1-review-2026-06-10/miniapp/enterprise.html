@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>企业认证 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-sub page-enterprise">
+    <header class="nav-bar">
+      <h1 class="nav-title">企业认证</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <!-- 核心操作卡片 -->
+      <section class="card cert-action-card">
+        <div class="cert-action-body">
+          <div class="cert-action-main">
+            <div class="cert-action-head">
+              <span class="cert-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V7l7-4z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h2 class="cert-action-title">新增企业认证</h2>
+            </div>
+            <p class="cert-action-desc">提交企业资料，工作人员审核通过后即可关联企业。</p>
+            <p class="cert-action-sub">
+              <svg class="cert-action-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l2.5 2.5L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>一个账号可认证多个企业。</span>
+            </p>
+            <a class="btn btn-primary cert-action-btn" href="enterprise-cert-form.html">新增认证</a>
+          </div>
+          <div class="cert-action-deco" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="44" r="28" fill="#e6f4ff"/><rect x="22" y="18" width="22" height="30" rx="3" fill="#1677ff" opacity="0.75"/><path d="M26 24h14M26 29h10M26 34h12" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><path d="M48 28l10 5v10l-10 5-10-5V33l10-5z" fill="#36cfc9" opacity="0.85"/><path d="M52 22l6-4v8l-6 4-6-4v-8l6 4z" fill="#fff" stroke="#1677ff" stroke-width="1"/><path d="M54 20l2 2-2 2-2-2 2-2z" fill="#1677ff"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 轻量提示条 -->
+      <div class="tip-bar tip-bar--compact tip-bar--notice">
+        <span class="tip-bar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 10v4a1 1 0 001 1h2l4 4V5L7 9H5a1 1 0 00-1 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8a4 4 0 010 8M18 6a7 7 0 010 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span>企业认证通过后，可为该企业办理CA锁相关业务，并查看企业名下已登记的CA锁信息及有效期。适用于法人多企业、企业经办人和中介代办等场景。</span>
+      </div>
+
+      <!-- 已认证企业 -->
+      <section class="card">
+        <div class="card-head card-head--between">
+          <div class="card-head-left">
+            <span class="card-head-icon card-head-icon--building" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="card-head-title">已认证企业</h3>
+          </div>
+          <span class="card-head-extra">共 1 家 ›</span>
+        </div>
+        <article class="enterprise-item">
+          <span class="enterprise-item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="enterprise-item-main">
+            <h4 class="enterprise-name">新疆天山建设工程有限公司</h4>
+            <p class="enterprise-code">统一社会信用代码：91650100MA771234501</p>
+            <div class="enterprise-meta-row">
+              <span>认证关系：<em>法定代表人</em></span>
+              <span>CA锁数量：<em>3</em>把</span>
+              <span>即将到期：<em class="is-warn">1</em>把</span>
+            </div>
+          </div>
+          <div class="enterprise-item-side">
+            <span class="status-badge status-badge--success">已认证</span>
+            <a class="btn btn-outline" href="enterprise-cert-detail.html?id=1">查看详情</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="card-head card-head--between">
+          <div class="card-head-left">
+            <span class="card-head-icon card-head-icon--building" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="card-head-title">认证已无效</h3>
+          </div>
+        </div>
+        <p class="form-hint" style="padding:0 16px 12px;margin:0;">以下企业认证已被工作人员作无效处理，不可再办理业务，须重新提交认证办件。</p>
+        <article class="enterprise-item enterprise-item--invalidated">
+          <span class="enterprise-item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="enterprise-item-main">
+            <h4 class="enterprise-name">乌鲁木齐恒远建筑有限公司</h4>
+            <p class="enterprise-code">统一社会信用代码：91650100MA772345602</p>
+            <div class="enterprise-meta-row">
+              <span>无效时间：<em>2026-06-08</em></span>
+            </div>
+          </div>
+          <div class="enterprise-item-side">
+            <span class="status-badge status-badge--invalidated">认证已无效</span>
+            <a class="btn btn-outline" href="enterprise-cert-detail.html?id=2">查看详情</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- 认证申请记录 -->
+      <section class="card">
+        <div class="card-head card-head--between">
+          <div class="card-head-left">
+            <span class="card-head-icon card-head-icon--record" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3 class="card-head-title">认证申请记录</h3>
+          </div>
+          <a class="card-head-extra" href="mine-cert-records.html">全部记录 ›</a>
+        </div>
+        <article class="record-item">
+          <div class="record-body">
+            <h4 class="record-name">新疆昆仑市政工程有限公司</h4>
+            <p class="record-meta">办件编号：RZ20260529001</p>
+            <p class="record-meta">统一社会信用代码：91650100MA773001001</p>
+            <p class="record-meta">申请时间：2026-05-29</p>
+          </div>
+          <aside class="record-side" aria-label="办件操作">
+            <span class="status-badge status-badge--pending">待审核</span>
+            <div class="record-action-slot">
+              <a class="btn btn-outline record-action-btn" href="mine-cert-record-detail.html?id=1">查看申请</a>
+            </div>
+            <div class="record-action-slot">
+              <span class="record-action-empty" aria-hidden="true"></span>
+            </div>
+          </aside>
+        </article>
+        <article class="record-item">
+          <div class="record-body">
+            <h4 class="record-name">新疆丝路能源科技有限公司</h4>
+            <p class="record-meta">办件编号：RZ20260605003</p>
+            <p class="record-meta">统一社会信用代码：91650100MA774004004</p>
+            <p class="record-meta">申请时间：2026-06-05</p>
+          </div>
+          <aside class="record-side" aria-label="办件操作">
+            <span class="status-badge status-badge--pending">待审核</span>
+            <div class="record-action-slot">
+              <a class="btn btn-outline record-action-btn" href="mine-cert-record-detail.html?id=3">查看申请</a>
+            </div>
+            <div class="record-action-slot">
+              <span class="record-action-empty" aria-hidden="true"></span>
+            </div>
+          </aside>
+        </article>
+        <article class="record-item">
+          <div class="record-body">
+            <h4 class="record-name">新疆北庭建设工程有限公司</h4>
+            <p class="record-meta">办件编号：RZ20260520002</p>
+            <p class="record-meta">统一社会信用代码：91650100MA773003003</p>
+            <p class="record-meta">申请时间：2026-05-20</p>
+          </div>
+          <aside class="record-side" aria-label="办件操作">
+            <span class="status-badge status-badge--reject">审核未通过</span>
+            <div class="record-action-slot">
+              <a class="btn btn-outline record-action-btn" href="mine-cert-record-detail.html?id=2">查看申请</a>
+            </div>
+            <div class="record-action-slot">
+              <a class="btn btn-outline record-action-btn" href="enterprise-cert-form.html?reapply=2">重新申请</a>
+            </div>
+          </aside>
+        </article>
+      </section>
+      <div class="spacer-bottom"></div>
+    </div>
+    <nav class="tabbar">
+      <a class="tab-item" href="home.html">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>首页</span>
+      </a>
+      <a class="tab-item active" href="enterprise.html">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M6 21V7l6-3 6 3v14M10 21v-4h4v4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>企业认证</span>
+      </a>
+      <a class="tab-item" href="product.html">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none"><path d="M6 6h15l-1.5 9H7.5L6 6z" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></svg>
+        <span>商品购买</span>
+      </a>
+      <a class="tab-item" href="mine.html">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>我的</span>
+      </a>
+    </nav>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <div class="preview-reference-row">
+    <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照（有数据）">
+      <p class="preview-panel-label">UI 设计参照 · 有数据</p>
+      <div class="ui-reference-frame">
+        <img src="../assets/ui-reference/2-企业认证.png" alt="企业认证 UI 设计稿（有数据）" />
+      </div>
+    </aside>
+    <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照（无数据）">
+      <p class="preview-panel-label">UI 设计参照 · 无数据</p>
+      <div class="ui-reference-frame">
+        <img src="../assets/ui-reference/2-企业认证数据缺失图.png" alt="企业认证 UI 设计稿（无数据）" />
+      </div>
+    </aside>
+  </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>填写办理信息 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="product-detail.html?type=new" id="navBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title" id="pageTitle">新疆CA锁新购</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="page-scroll">
+      <p class="form-intro" id="formIntro">请确认订单信息，确认无误后点击「立即支付」。</p>
+
+      <section class="form-section">
+        <h2 class="form-section-title">服务说明</h2>
+        <p class="form-hint" id="serviceDesc" style="margin-top:0;font-size:13px;color:var(--text-secondary);line-height:1.6;">
+          适用于首次办理或新增新疆CA锁。需企业已完成认证且当前账号授权有效。
+        </p>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">选择办理企业</h2>
+        <div class="apply-option-list" id="enterpriseList"></div>
+        <p class="form-hint" id="enterpriseHint">以下为您的账号已认证且授权仍在有效期内的企业，请选择本次办理对应的企业。</p>
+      </section>
+
+      <section class="form-section" id="orderSummarySection">
+        <h2 class="form-section-title">订单信息</h2>
+        <dl class="order-summary">
+          <dt id="summarySkuLabel">商品规格</dt>
+          <dd id="summarySku">—</dd>
+          <dt id="summaryShippingLabel">配送方式</dt>
+          <dd id="summaryShipping">—</dd>
+          <dt id="summaryAddressLabel">收货地址</dt>
+          <dd id="summaryAddress">—</dd>
+          <dt id="summaryQtyLabel">办理数量</dt>
+          <dd id="summaryQty">—</dd>
+          <dt>订单金额</dt>
+          <dd id="summaryPrice" class="order-summary-price">—</dd>
+        </dl>
+        <p class="form-hint" id="orderSummaryHint">商品规格、地址与数量已在商品页选择，如需修改请返回上一页。</p>
+      </section>
+
+      <section class="form-section apply-lock-panel" id="lockSection" hidden>
+        <h2 class="form-section-title">选择延续 CA 锁</h2>
+        <div class="apply-option-list" id="lockList"></div>
+        <p class="form-hint">展示所选企业下可办理延续的新疆 CA 锁，含正常、即将到期及已过期。</p>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">申请人信息</h2>
+        <dl class="order-summary applicant-summary">
+          <dt>姓名</dt>
+          <dd id="applicantName">—</dd>
+          <dt>认证身份</dt>
+          <dd id="applicantRole">—</dd>
+          <dt>身份证号</dt>
+          <dd id="applicantIdNo">—</dd>
+          <dt>手机号</dt>
+          <dd id="applicantMobile">—</dd>
+        </dl>
+        <p class="form-hint">办理人信息将根据上方所选企业自动填写，暂不支持在此修改；如有变更，请先更新企业认证资料。</p>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">备注说明</h2>
+        <div class="form-field">
+          <textarea class="form-textarea" id="remark" placeholder="选填，如有特殊办理说明可在此填写"></textarea>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section-title">支付方式</h2>
+        <div class="pay-option-list">
+          <div class="pay-option">
+            <input type="radio" name="payment" id="payWechat" value="wechat" checked />
+            <label for="payWechat">
+              <span class="pay-option-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M8.5 4C4.91 4 2 6.46 2 9.5c0 1.72.93 3.26 2.4 4.28L4 17l3.55-1.2c.78.22 1.6.34 2.45.34 3.59 0 6.5-2.46 6.5-5.5S12.09 4 8.5 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M21 8.5c0-2.49-2.24-4.5-5-4.5-2.76 0-5 2.01-5 4.5s2.24 4.5 5 4.5c.71 0 1.39-.14 2-.4L22 15l-1.35-2.05c1.12-.88 1.85-2.15 1.85-3.55z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="pay-option-name">微信支付</span>
+            </label>
+          </div>
+        </div>
+        <p class="form-hint">目前仅支持微信支付。</p>
+      </section>
+
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="form-footer form-footer--pay">
+      <div class="form-footer-pay-bar">
+        <p class="form-footer-pay-total">应付 <em id="footerPayAmount">¥430</em></p>
+        <button type="button" class="btn btn-primary form-footer-pay-btn" id="submitBtn">立即支付</button>
+      </div>
+    </div>
+    <div class="preview-modal preview-modal--sheet wechat-pwd-modal" id="payModal" hidden>
+      <div class="preview-modal-dialog preview-modal-dialog--sheet wechat-pwd-dialog" role="dialog" aria-modal="true" aria-labelledby="payPwdTitle">
+        <div class="wechat-pwd-head">
+          <button type="button" class="wechat-pwd-close" id="payModalClose" aria-label="关闭">×</button>
+          <p class="wechat-pwd-merchant">CA锁服务平台</p>
+          <p class="wechat-pwd-amount"><span>¥</span><span id="payModalAmount">430.00</span></p>
+          <p class="wechat-pwd-order" id="payModalOrder">新疆CA锁新购</p>
+        </div>
+        <div class="wechat-pwd-body">
+          <p class="wechat-pwd-label" id="payPwdTitle">请输入支付密码</p>
+          <div class="wechat-pwd-dots" id="payPwdDots" aria-live="polite">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="wechat-pwd-hint">微信安全键盘 · 演示密码为 123456</p>
+        </div>
+        <div class="wechat-pwd-keyboard" id="payKeyboard">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" class="wechat-pwd-key--blank" disabled aria-hidden="true"></button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" class="wechat-pwd-key--del" data-key="del" aria-label="删除">⌫</button>
+        </div>
+      </div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">提供参照图后，路径示例：../assets/ui-reference/页面名.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var isRenew = new URLSearchParams(location.search).get("type") === "renew";
+      var DEMO_TODAY = new Date("2026-06-10");
+      var enterpriseMeta = {
+        "1": { name: "新疆天山建设工程有限公司", code: "91650100MA77XXXX01", authEnd: "2026-09-04", available: true },
+        "2": { name: "乌鲁木齐恒远建筑有限公司", code: "91650100MA77XXXX02", invalidated: true, unavailableReason: "认证已无效，须重新认证" }
+      };
+      var locksByEnterprise = {
+        "1": [
+          { id: "l1", no: "新疆天山建设工程有限公司482916", period: "2024-08-01 至 2026-05-20", status: "即将到期" },
+          { id: "l2", no: "新疆天山建设工程有限公司719403", period: "2024-11-01 至 2026-10-31", status: "正常" },
+          { id: "l5", no: "新疆天山建设工程有限公司058271", period: "2022-01-01 至 2024-12-31", status: "已过期" },
+          { id: "l7", no: "新疆天山建设工程有限公司331205", period: "2022-06-01 至 2025-05-31", status: "已停用", disabled: true }
+        ],
+        "2": []
+      };
+      var applicantByEnterprise = {
+        "1": { name: "张三", role: "法定代表人", idNo: "6501**********1234", mobile: "13812341234" },
+        "2": { name: "王五", role: "授权代办人", idNo: "6501**********5678", mobile: "13790129012" }
+      };
+
+      var pageTitle = document.getElementById("pageTitle");
+      var formIntro = document.getElementById("formIntro");
+      var serviceDesc = document.getElementById("serviceDesc");
+      var lockSection = document.getElementById("lockSection");
+      var orderSummarySection = document.getElementById("orderSummarySection");
+      var lockList = document.getElementById("lockList");
+      var submitBtn = document.getElementById("submitBtn");
+      var footerPayAmount = document.getElementById("footerPayAmount");
+      var payModal = document.getElementById("payModal");
+      var payModalAmount = document.getElementById("payModalAmount");
+      var payModalOrder = document.getElementById("payModalOrder");
+      var payPwdDots = document.getElementById("payPwdDots");
+      var payPwdTitle = document.getElementById("payPwdTitle");
+      var payKeyboard = document.getElementById("payKeyboard");
+      var currentApplicant = {};
+      var payAmount = 0;
+      var pwdInput = [];
+      var isPaying = false;
+      var detailStored = {};
+      try { detailStored = JSON.parse(sessionStorage.getItem("productDetail") || "{}"); } catch (e) {}
+
+      document.getElementById("navBack").href = "product-detail.html?type=" + (isRenew ? "renew" : "new");
+
+      function maskPhone(phone) {
+        return phone ? phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2") : "";
+      }
+
+      function fillApplicant(entId) {
+        var applicant = applicantByEnterprise[entId] || {};
+        currentApplicant = applicant;
+        document.getElementById("applicantName").textContent = applicant.name || "—";
+        document.getElementById("applicantRole").textContent = applicant.role || "—";
+        document.getElementById("applicantIdNo").textContent = applicant.idNo || "—";
+        document.getElementById("applicantMobile").textContent = applicant.mobile ? maskPhone(applicant.mobile) : "—";
+      }
+
+      function formatMoney(amount) {
+        return Number(amount || 0).toFixed(2);
+      }
+
+      function getPayAmount() {
+        if (isRenew) {
+          var years = Number(detailStored.years || 1);
+          var pricePerYear = Number(detailStored.pricePerYear || 200);
+          return Number(detailStored.price || years * pricePerYear);
+        }
+        return Number(detailStored.price || 0);
+      }
+
+      function updatePayDisplay() {
+        payAmount = getPayAmount();
+        var display = payAmount > 0 ? "¥" + payAmount : "¥—";
+        footerPayAmount.textContent = display;
+        payModalAmount.textContent = formatMoney(payAmount);
+        payModalOrder.textContent = isRenew ? "新疆CA锁延续" : "新疆CA锁新购";
+      }
+
+      function buildPayload() {
+        var ent = document.querySelector('input[name="enterprise"]:checked');
+        var payload = {
+          type: isRenew ? "renew" : "new",
+          enterprise: ent ? ent.dataset.name : "",
+          enterpriseId: ent ? ent.value : "",
+          applicantName: currentApplicant.name || "",
+          applicantRole: currentApplicant.role || "",
+          applicantMobile: currentApplicant.mobile || "",
+          paymentMethod: "wechat",
+          price: payAmount,
+          remark: document.getElementById("remark").value.trim()
+        };
+        if (isRenew) {
+          var lock = document.querySelector('input[name="lock"]:checked');
+          payload.lockNo = lock ? lock.value : "";
+          payload.years = detailStored.years || 1;
+          payload.pricePerYear = detailStored.pricePerYear || 200;
+          payload.sku = detailStored.sku || ("延续 " + payload.years + " 年服务费");
+        } else {
+          Object.assign(payload, detailStored);
+          payload.price = payAmount;
+        }
+        return payload;
+      }
+
+      function resetPwdInput() {
+        pwdInput = [];
+        isPaying = false;
+        payPwdTitle.textContent = "请输入支付密码";
+        updatePwdDots();
+        payKeyboard.querySelectorAll("button").forEach(function (btn) {
+          btn.disabled = false;
+        });
+      }
+
+      function updatePwdDots() {
+        var dots = payPwdDots.querySelectorAll("span");
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle("is-filled", i < pwdInput.length);
+        });
+      }
+
+      function openPayModal() {
+        resetPwdInput();
+        payModal.hidden = false;
+      }
+
+      function closePayModal() {
+        payModal.hidden = true;
+        resetPwdInput();
+      }
+
+      function completePayment() {
+        if (isPaying) return;
+        isPaying = true;
+        payPwdTitle.textContent = "支付处理中…";
+        payKeyboard.querySelectorAll("button").forEach(function (btn) {
+          btn.disabled = true;
+        });
+        var payload = buildPayload();
+        var now = new Date();
+        var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+        payload.orderNo = "CA" + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) +
+          pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
+        payload.paidAt = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) +
+          " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+        payload.payStatus = "已支付";
+        payload.orderStatus = isRenew ? "待办理" : "待邮寄";
+        sessionStorage.setItem("productApply", JSON.stringify(payload));
+        setTimeout(function () {
+          location.href = "product-apply-success.html?type=" + (isRenew ? "renew" : "new");
+        }, 800);
+      }
+
+      function onPwdKey(key) {
+        if (isPaying) return;
+        if (key === "del") {
+          pwdInput.pop();
+          updatePwdDots();
+          return;
+        }
+        if (pwdInput.length >= 6) return;
+        pwdInput.push(key);
+        updatePwdDots();
+        if (pwdInput.length === 6) {
+          completePayment();
+        }
+      }
+
+      function setSummaryRowHidden(labelId, valueId, hidden) {
+        document.getElementById(labelId).hidden = hidden;
+        document.getElementById(valueId).hidden = hidden;
+      }
+
+      function fillOrderSummary() {
+        if (isRenew) {
+          document.getElementById("summarySkuLabel").textContent = "选择";
+          document.getElementById("summarySku").textContent = detailStored.optionLabel || detailStored.sku || "—";
+          setSummaryRowHidden("summaryShippingLabel", "summaryShipping", true);
+          setSummaryRowHidden("summaryAddressLabel", "summaryAddress", true);
+          document.getElementById("summaryQtyLabel").textContent = "数量";
+          document.getElementById("summaryQty").textContent = (detailStored.years || 1) + " 年";
+          document.getElementById("summaryPrice").textContent = "¥" + getPayAmount();
+          return;
+        }
+        document.getElementById("summarySkuLabel").textContent = "商品规格";
+        setSummaryRowHidden("summaryShippingLabel", "summaryShipping", false);
+        setSummaryRowHidden("summaryAddressLabel", "summaryAddress", false);
+        document.getElementById("summaryQtyLabel").textContent = "办理数量";
+        document.getElementById("summarySku").textContent = detailStored.sku || "—";
+        document.getElementById("summaryShipping").textContent = detailStored.shipping || "—";
+        if (detailStored.addressRegion) {
+          document.getElementById("summaryAddress").textContent =
+            detailStored.addressName + " " + maskPhone(detailStored.addressPhone) +
+            " · " + detailStored.addressRegion + " " + detailStored.addressDetail;
+        }
+        document.getElementById("summaryQty").textContent = detailStored.qty ? detailStored.qty + " 把" : "—";
+        document.getElementById("summaryPrice").textContent = detailStored.price ? "¥" + detailStored.price : "—";
+      }
+
+      function isAuthExpired(authEnd) {
+        return authEnd && new Date(authEnd + "T23:59:59") < DEMO_TODAY;
+      }
+
+      function isEnterpriseAvailable(meta) {
+        if (!meta || meta.invalidated) return false;
+        return !isAuthExpired(meta.authEnd);
+      }
+
+      function renderEnterprises() {
+        var list = document.getElementById("enterpriseList");
+        var hint = document.getElementById("enterpriseHint");
+        list.innerHTML = "";
+        var availableIds = [];
+        var firstChecked = false;
+        Object.keys(enterpriseMeta).forEach(function (entId) {
+          var meta = enterpriseMeta[entId];
+          var available = isEnterpriseAvailable(meta);
+          if (available) availableIds.push(entId);
+          var wrap = document.createElement("div");
+          wrap.className = "apply-option" + (available ? "" : " is-disabled");
+          var metaText = available
+            ? meta.code + " · 授权有效至 " + meta.authEnd
+            : (meta.unavailableReason || (isAuthExpired(meta.authEnd) ? "授权已过期，请重新认证" : "不可办理"));
+          var shouldCheck = available && !firstChecked;
+          if (shouldCheck) firstChecked = true;
+          wrap.innerHTML =
+            '<input type="radio" name="enterprise" id="ent' + entId + '" value="' + entId + '"' +
+              (shouldCheck ? " checked" : "") +
+              ' data-name="' + meta.name + '"' + (available ? "" : " disabled") + ' />' +
+            '<label for="ent' + entId + '">' +
+              '<p class="apply-option-title">' + meta.name + '</p>' +
+              '<p class="apply-option-meta">' + metaText + '</p>' +
+            '</label>';
+          list.appendChild(wrap);
+        });
+        if (!availableIds.length) {
+          hint.textContent = "当前没有可办理的企业。请确认企业认证有效且授权未过期，或先完成企业认证。";
+          submitBtn.disabled = true;
+        } else {
+          var first = list.querySelector('input[name="enterprise"]:not([disabled])');
+          if (first) first.checked = true;
+        }
+      }
+
+      function renderLocks(entId) {
+        var locks = (locksByEnterprise[entId] || []).filter(function (lock) {
+          return !lock.disabled;
+        });
+        lockList.innerHTML = "";
+        if (!locks.length) {
+          lockList.innerHTML = '<p class="form-hint">该企业下暂无可办理延续的 CA 锁。</p>';
+          return;
+        }
+        locks.forEach(function (lock, index) {
+          var wrap = document.createElement("div");
+          wrap.className = "apply-option";
+          wrap.innerHTML =
+            '<input type="radio" name="lock" id="' + lock.id + '" value="' + lock.no + '"' + (index === 0 ? " checked" : "") + ' />' +
+            '<label for="' + lock.id + '">' +
+              '<p class="apply-option-title">' + lock.no + '</p>' +
+              '<p class="apply-option-meta">有效期 ' + lock.period + ' · ' + lock.status + '</p>' +
+            '</label>';
+          lockList.appendChild(wrap);
+        });
+      }
+
+      renderEnterprises();
+
+      if (isRenew) {
+        pageTitle.textContent = "新疆CA锁延续";
+        formIntro.textContent = "请确认办理信息，确认无误后点击「立即支付」。";
+        serviceDesc.textContent = "适用于已有新疆 CA 锁延长有效期。需选择具体锁号/名称，且企业授权须在有效期内；无需邮寄。";
+        lockSection.hidden = false;
+        orderSummarySection.hidden = false;
+        fillOrderSummary();
+        document.getElementById("orderSummaryHint").textContent =
+          "商品选项与数量已在商品页选择，如需修改请返回上一页。";
+        var checkedEnt = document.querySelector('input[name="enterprise"]:checked');
+        if (checkedEnt) renderLocks(checkedEnt.value);
+      } else {
+        fillOrderSummary();
+      }
+
+      var checkedEnterprise = document.querySelector('input[name="enterprise"]:checked');
+      if (checkedEnterprise) fillApplicant(checkedEnterprise.value);
+      updatePayDisplay();
+
+      document.getElementById("enterpriseList").addEventListener("change", function (e) {
+        if (e.target.name !== "enterprise") return;
+        fillApplicant(e.target.value);
+        if (isRenew) renderLocks(e.target.value);
+      });
+
+      submitBtn.addEventListener("click", function () {
+        if (payAmount <= 0) {
+          alert("订单金额异常，请返回商品页重新选择");
+          return;
+        }
+        sessionStorage.setItem("productApply", JSON.stringify(buildPayload()));
+        openPayModal();
+      });
+
+      document.getElementById("payModalClose").addEventListener("click", closePayModal);
+      payModal.addEventListener("click", function (e) {
+        if (e.target === payModal) closePayModal();
+      });
+
+      payKeyboard.querySelectorAll("button[data-key]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          onPwdKey(btn.getAttribute("data-key"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="login-page">
+  <div class="login-box">
+    <h1>CA锁服务平台管理端</h1>
+    <p class="subtitle">业务人员登录后进入工作台；系统管理员进入平台设置。</p>
+    <form id="loginForm" action="#" method="get">
+      <div class="form-group">
+        <label for="account">账号</label>
+        <input type="text" id="account" name="account" value="staff1" placeholder="请输入账号" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="password">密码</label>
+        <input type="password" id="password" name="password" value="******" placeholder="请输入密码" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">登录</button>
+    </form>
+    <p class="login-hint">演示账号：staff1 事务员1 · staff2 事务员2 · finance 财务 · manager 管理 · admin 系统管理员</p>
+  </div>
+  <script>
+    (function () {
+      var ROUTES = {
+        admin: "product-manage.html",
+        staff1: "dashboard.html?role=t1",
+        staff2: "dashboard.html?role=t2",
+        finance: "dashboard.html?role=finance",
+        manager: "dashboard.html?role=manager"
+      };
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var account = document.getElementById("account").value.trim().toLowerCase();
+        location.href = ROUTES[account] || "dashboard.html?role=t1";
+      });
+    })();
+  </script>
+</body>
+</html>

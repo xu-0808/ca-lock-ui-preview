@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>办件审核 - CA锁服务平台管理端</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">CA</div>
+        <div class="sidebar-brand-text">
+          <strong>CA锁服务平台</strong>
+          <span>企业 CA 锁业务管理端</span>
+        </div>
+      </div>
+                                                            <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link sidebar-link--root"><svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg><span>工作台</span></a>
+        <div class="sidebar-menu is-open">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="true">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 15.5V5.5L9 3L14.5 5.5V15.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 15.5V11.5H11V15.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 7.5H7.01M11 7.5H11.01M7 10H7.01M11 10H11.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">认证与企业</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="enterprise-audit.html" class="sidebar-link active">认证办件</a>
+            <a href="cert-invalidate-manage.html" class="sidebar-link">认证无效处理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5L9 3.5L15 6.5V12.5C15 13.05 12.5 14.5 9 14.5C5.5 14.5 3 13.05 3 12.5V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L9 9.5L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5V14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">订单履约</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-manage.html" class="sidebar-link">订单办理</a>
+            <a href="logistics-manage.html" class="sidebar-link">物流发货</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M5.5 3H12.5L14.5 5V15H5.5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 8H11.5M7.5 10.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">财务管理</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="finance-order-manage.html" class="sidebar-link">收款退款</a>
+            <a href="invoice-manage.html" class="sidebar-link">发票管理</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 7h6M6 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="5" r="2" fill="currentColor"/></svg>
+              <span class="sidebar-menu-title">管理中心</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="order-hub-manage.html" class="sidebar-link">订单台账</a>
+            <a href="enterprise-list.html" class="sidebar-link">企业台账</a>
+            <a href="lock-manage.html" class="sidebar-link">CA锁台账</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="3" y="10" width="2.5" height="4.5" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.75" y="6.5" width="2.5" height="8" rx="0.5" stroke="currentColor" stroke-width="1.5"/><rect x="12.5" y="3.5" width="2.5" height="11" rx="0.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="sidebar-menu-title">经营分析</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="stats-overview.html" class="sidebar-link">经营概览</a>
+            <a href="stats-revenue.html" class="sidebar-link">收入分析</a>
+            <a href="stats-product.html" class="sidebar-link">商品销量</a>
+            <a href="stats-invoice.html" class="sidebar-link">发票统计</a>
+            <a href="stats-enterprise.html" class="sidebar-link">企业与锁</a>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <button type="button" class="sidebar-menu-toggle" aria-expanded="false">
+            <span class="sidebar-menu-label">
+              <svg class="sidebar-menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5V4.2M9 13.8V15.5M2.5 9H4.2M13.8 9H15.5M4.55 4.55L5.75 5.75M12.25 12.25L13.45 13.45M13.45 4.55L12.25 5.75M5.75 12.25L4.55 13.45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="sidebar-menu-title">平台设置</span>
+            </span>
+            <svg class="sidebar-menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sidebar-submenu">
+            <a href="product-manage.html" class="sidebar-link">商品服务配置</a>
+            <a href="#" class="sidebar-link" onclick="alert('系统提醒');return false">系统提醒</a>
+            <a href="account-manage.html" class="sidebar-link">账号与权限</a>
+          </div>
+        </div>
+      </nav>
+      <button type="button" class="sidebar-collapse" aria-label="收起菜单" onclick="alert('菜单收起（演示）')">‹</button>
+    </aside>
+    <div class="admin-main admin-main--audit">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="dashboard.html">首页</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="enterprise-audit.html">认证办件</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumbCurrent">办件审核</span>
+        </nav>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">管理员</span>
+            <span class="topbar-user-meta">CA锁服务平台 · 2026-06-08 09:30</span>
+          </div>
+          <div class="topbar-avatar" aria-hidden="true">A</div>
+          <a class="topbar-logout" href="../index.html">退出</a>
+        </div>
+      </header>
+      <main class="content content--audit">
+        <div class="audit-banner" id="auditBanner">
+          <div class="audit-banner-main">
+            <h2 class="audit-banner-title" id="statusTitle">待审核</h2>
+            <p class="audit-banner-desc" id="statusDesc">—</p>
+          </div>
+          <span class="audit-banner-badge" id="statusBadge">待审核</span>
+        </div>
+
+        <div class="audit-split">
+          <div class="audit-split-left">
+            <div class="audit-block audit-block--compact audit-summary">
+              <h3>办件摘要</h3>
+              <dl class="audit-dl audit-dl--2col">
+                <dt>办件编号</dt><dd id="detailNo">—</dd>
+                <dt>提交账号</dt><dd>德拓科技（微信昵称）</dd>
+                <dt>提交时间</dt><dd id="submitTime">—</dd>
+                <dt>认证关系</dt><dd id="summaryRelation">—</dd>
+              </dl>
+            </div>
+
+            <div class="audit-block audit-block--compact" id="auditResultCard" hidden>
+              <h3>审核结果</h3>
+              <dl class="audit-dl audit-dl--2col">
+                <dt>审核人</dt><dd id="auditor">—</dd>
+                <dt>审核时间</dt><dd id="auditTime">—</dd>
+                <dt>审核结论</dt><dd id="auditConclusion">—</dd>
+              </dl>
+              <div class="audit-reject-box" id="rejectBox" hidden>
+                <div class="label">未通过说明</div>
+                <p id="rejectReason">—</p>
+              </div>
+            </div>
+
+            <div class="audit-block audit-block--compact">
+              <h3>企业基本信息</h3>
+              <dl class="audit-dl">
+                <dt>企业名称</dt><dd id="corpName">—</dd>
+                <dt>信用代码</dt><dd id="creditCode">—</dd>
+                <dt>法人姓名</dt><dd id="legalName">—</dd>
+                <dt>法人身份证</dt><dd id="legalIdNo">—</dd>
+                <dt>法人手机号</dt><dd id="legalMobile">—</dd>
+              </dl>
+            </div>
+
+            <div class="audit-block audit-block--compact">
+              <h3>认证信息</h3>
+              <dl class="audit-dl">
+                <dt>认证关系</dt><dd id="detailRelation">—</dd>
+                <dt>授权起始</dt><dd id="authStart">—</dd>
+                <dt>授权截至</dt><dd id="authEnd">—</dd>
+              </dl>
+            </div>
+
+            <div class="audit-block audit-block--compact">
+              <h3>申请人信息</h3>
+              <dl class="audit-dl">
+                <dt>申请人姓名</dt><dd id="applicant">—</dd>
+                <dt>身份证号</dt><dd id="applicantIdNo">—</dd>
+                <dt>手机号</dt><dd id="mobile">—</dd>
+                <dt>邮箱</dt><dd id="email">—</dd>
+              </dl>
+            </div>
+
+            <div class="audit-block audit-form-card" id="auditFormCard">
+              <h3>人工审核</h3>
+              <p class="audit-form-tip">请对照右侧附件与以上信息给出审核结论。选择「审核未通过」时须填写未通过说明，该说明将展示给用户；办件结束后用户须重新申请。</p>
+              <div class="form-group" id="rejectReasonGroup">
+                <label for="rejectReasonInput">未通过说明<span class="required">*</span></label>
+                <textarea class="audit-textarea audit-textarea--reject" id="rejectReasonInput" rows="3" placeholder="驳回时必填，将展示给用户"></textarea>
+              </div>
+            </div>
+
+            <div class="audit-block" id="internalNotesCard">
+              <h3>内部备注</h3>
+              <p class="audit-form-tip">仅工作人员可见，用于记录办件处理情况，方便后续查阅，不会展示给用户。</p>
+              <textarea class="audit-textarea" id="internalNotesInput" rows="3" placeholder="记录沟通情况、待核实事项等"></textarea>
+              <div class="audit-notes-actions">
+                <button type="button" class="btn btn-default btn-sm" id="btnSaveNotes">保存备注</button>
+              </div>
+              <div class="audit-notes-list" id="notesHistory" hidden>
+                <h4>历史备注</h4>
+                <div id="notesHistoryList"></div>
+              </div>
+            </div>
+
+            <div class="audit-block audit-block--compact">
+              <h3>办件轨迹</h3>
+              <ol class="audit-track audit-track--compact" id="certTrack"></ol>
+            </div>
+          </div>
+
+          <div class="audit-split-right">
+            <div class="doc-viewer" id="docViewer">
+              <div class="doc-viewer-tabs" id="docTabs" role="tablist"></div>
+              <div class="doc-viewer-body" id="docViewerBody"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="audit-footer" id="auditFooter">
+        <div class="audit-footer-left">
+          <a class="btn btn-default" href="enterprise-audit.html">返回列表</a>
+          <button type="button" class="btn btn-default" id="btnHistoryCases">查看历史办件</button>
+        </div>
+        <span class="audit-footer-spacer" aria-hidden="true"></span>
+        <div class="audit-footer-actions" id="footerPending">
+          <button type="button" class="btn btn-danger" id="btnReject">审核未通过</button>
+          <button type="button" class="btn btn-primary" id="btnApprove">审核通过</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="historyModal" hidden>
+    <div class="modal-dialog modal-dialog--wide" role="dialog" aria-labelledby="historyModalTitle" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="historyModalTitle">申请人历史办件</h3>
+          <p class="modal-subtitle" id="historyModalSubtitle">—</p>
+        </div>
+        <button type="button" class="modal-close" id="historyModalClose" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body modal-body--flush">
+        <table class="data-table data-table--compact">
+          <thead>
+            <tr>
+              <th class="col-seq">序号</th>
+              <th>办件编号</th>
+              <th>企业名称</th>
+              <th>认证关系</th>
+              <th>提交时间</th>
+              <th>状态</th>
+              <th class="col-actions">操作</th>
+            </tr>
+          </thead>
+          <tbody id="historyModalBody"></tbody>
+        </table>
+        <p class="modal-empty" id="historyModalEmpty" hidden>该申请人暂无其他办件记录。</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" id="historyModalCloseBtn">关闭</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var records = {
+        "1": {
+          no: "RZ20260529001",
+          status: "pending",
+          statusLabel: "待审核",
+          statusDesc: "系统智能初审已通过，请核对资料并完成人工审核。",
+          submitTime: "2026-05-29 10:15",
+          corpName: "新疆昆仑市政工程有限公司",
+          creditCode: "91650100MA773001001",
+          legalName: "王某某",
+          legalIdNo: "650105197601011234",
+          legalMobile: "13912345678",
+          relation: "企业经办人",
+          authStart: "2026-05-29",
+          authEnd: "2026-08-28",
+          applicant: "张三",
+          applicantIdNo: "650105199001011234",
+          mobile: "13812341234",
+          email: "zhangsan@example.com",
+          materials: [
+            { title: "企业营业执照盖章扫描件", file: "营业执照_昆仑市政.pdf" },
+            { title: "企业授权书", file: "授权书_昆仑市政.pdf" }
+          ],
+          timeline: [
+            { status: "提交认证申请", time: "2026-05-29 10:15", desc: "用户已提交企业认证资料" },
+            { status: "系统智能初审", time: "2026-05-29 10:16", desc: "资料格式校验通过，已转人工审核" },
+            { status: "人工审核", time: "", desc: "等待工作人员审核", active: true }
+          ],
+          internalNotes: []
+        },
+        "2": {
+          no: "RZ20260520002",
+          status: "rejected",
+          statusLabel: "审核未通过",
+          statusDesc: "本办件已结束，用户须重新申请新办件。",
+          submitTime: "2026-05-20 09:30",
+          auditor: "管理员",
+          auditTime: "2026-05-22 15:40",
+          rejectReason: "授权书未加盖公章，请下载模板重新填写并盖章后上传。",
+          corpName: "新疆北庭建设工程有限公司",
+          creditCode: "91650100MA773003003",
+          legalName: "李某某",
+          legalIdNo: "650106197702022345",
+          legalMobile: "13956789012",
+          relation: "授权代办人",
+          authStart: "2026-05-20",
+          authEnd: "2026-08-19",
+          applicant: "李四",
+          applicantIdNo: "650108199304044567",
+          mobile: "13956785678",
+          email: "lisi@example.com",
+          materials: [
+            { title: "企业营业执照盖章扫描件", file: "营业执照_北庭建设.pdf" },
+            { title: "企业授权书", file: "授权书_北庭建设.pdf" }
+          ],
+          timeline: [
+            { status: "提交认证申请", time: "2026-05-20 09:30", desc: "用户已提交企业认证资料" },
+            { status: "系统智能初审", time: "2026-05-20 09:31", desc: "资料格式校验通过，已转人工审核" },
+            { status: "人工审核", time: "2026-05-21 11:00", desc: "工作人员已受理" },
+            { status: "审核未通过", time: "2026-05-22 15:40", desc: "授权书未加盖公章", reject: true },
+            { status: "办件已结束", time: "2026-05-22 15:40", desc: "本办件已结束", ended: true, active: true }
+          ],
+          internalNotes: [
+            { author: "管理员", time: "2026-05-21 11:05", content: "授权书公章位置偏淡，需重点核对。" }
+          ]
+        },
+        "3": {
+          no: "RZ20260605003",
+          status: "pending",
+          statusLabel: "待审核",
+          statusDesc: "系统智能初审已通过，请核对资料并完成人工审核。",
+          submitTime: "2026-06-05 11:20",
+          corpName: "新疆丝路能源科技有限公司",
+          creditCode: "91650100MA774004004",
+          legalName: "赵某某",
+          legalIdNo: "650106198805051122",
+          legalMobile: "13778901234",
+          relation: "法定代表人",
+          authStart: "2026-06-05",
+          authEnd: "2026-09-04",
+          applicant: "赵某某",
+          applicantIdNo: "650106198805051122",
+          mobile: "13778901234",
+          email: "zhaomou@example.com",
+          materials: [
+            { title: "企业营业执照盖章扫描件", file: "营业执照_丝路能源.pdf" },
+            { title: "企业授权书", file: "授权书_丝路能源.pdf" }
+          ],
+          timeline: [
+            { status: "提交认证申请", time: "2026-06-05 11:20", desc: "用户已提交企业认证资料" },
+            { status: "系统智能初审", time: "2026-06-05 11:21", desc: "资料格式校验通过，已转人工审核" },
+            { status: "人工审核", time: "", desc: "等待工作人员审核", active: true }
+          ],
+          internalNotes: []
+        },
+        "4": {
+          no: "RZ20260601001",
+          status: "rejected",
+          statusLabel: "审核未通过",
+          statusDesc: "本办件已结束，用户须重新申请新办件。",
+          submitTime: "2026-06-01 14:00",
+          auditor: "管理员",
+          auditTime: "2026-06-03 10:25",
+          rejectReason: "营业执照扫描件不清晰，请重新上传后再次申请。",
+          corpName: "新疆丝路能源科技有限公司",
+          creditCode: "91650100MA774004004",
+          legalName: "赵某某",
+          legalIdNo: "650106198805051122",
+          legalMobile: "13778901234",
+          relation: "法定代表人",
+          authStart: "2026-06-01",
+          authEnd: "2026-08-31",
+          applicant: "赵某某",
+          applicantIdNo: "650106198805051122",
+          mobile: "13778901234",
+          email: "zhaomou@example.com",
+          materials: [
+            { title: "企业营业执照盖章扫描件", file: "营业执照_丝路能源.pdf" },
+            { title: "企业授权书", file: "授权书_丝路能源.pdf" }
+          ],
+          timeline: [
+            { status: "提交认证申请", time: "2026-06-01 14:00", desc: "用户已提交企业认证资料" },
+            { status: "系统智能初审", time: "2026-06-01 14:01", desc: "资料格式校验通过，已转人工审核" },
+            { status: "人工审核", time: "2026-06-02 09:30", desc: "工作人员已受理" },
+            { status: "审核未通过", time: "2026-06-03 10:25", desc: "营业执照扫描件不清晰", reject: true },
+            { status: "办件已结束", time: "2026-06-03 10:25", desc: "本办件已结束", ended: true, active: true }
+          ],
+          internalNotes: []
+        },
+        "5": {
+          no: "RZ20260315001",
+          status: "approved",
+          statusLabel: "已通过",
+          statusDesc: "本办件已审核通过，企业已纳入已认证企业列表。",
+          submitTime: "2026-03-15 09:40",
+          auditor: "管理员",
+          auditTime: "2026-03-18 16:30",
+          certDetailId: "1",
+          corpName: "新疆天山建设工程有限公司",
+          creditCode: "91650100MA771234501",
+          legalName: "张某某",
+          legalIdNo: "650105196501011111",
+          legalMobile: "13611112222",
+          relation: "法定代表人",
+          authStart: "2026-03-15",
+          authEnd: "2026-06-14",
+          applicant: "张三",
+          applicantIdNo: "650105199001011234",
+          mobile: "13812341234",
+          email: "zhangsan@example.com",
+          materials: [
+            { title: "企业营业执照盖章扫描件", file: "营业执照_天山建设.pdf" },
+            { title: "企业授权书", file: "授权书_天山建设.pdf" }
+          ],
+          timeline: [
+            { status: "提交认证申请", time: "2026-03-15 09:40", desc: "用户已提交企业认证资料" },
+            { status: "系统智能初审", time: "2026-03-15 09:41", desc: "资料格式校验通过，已转人工审核" },
+            { status: "人工审核", time: "2026-03-16 10:20", desc: "工作人员已受理" },
+            { status: "审核通过", time: "2026-03-18 16:30", desc: "人工审核通过", pass: true },
+            { status: "办件已办结", time: "2026-03-18 16:30", desc: "本办件已办结", pass: true, active: true }
+          ],
+          internalNotes: [
+            { author: "管理员", time: "2026-03-16 10:25", content: "法人信息与营业执照一致，资料齐全。" }
+          ]
+        },
+        "6": {
+          no: "RZ20260420002",
+          status: "approved",
+          statusLabel: "已通过",
+          statusDesc: "本办件已审核通过，企业已纳入已认证企业列表。",
+          submitTime: "2026-04-20 14:25",
+          auditor: "管理员",
+          auditTime: "2026-04-23 11:15",
+          certDetailId: "2",
+          corpName: "乌鲁木齐恒远建筑有限公司",
+          creditCode: "91650100MA772345602",
+          legalName: "刘某某",
+          legalIdNo: "650107196002022222",
+          legalMobile: "13522223333",
+          relation: "授权代办人",
+          authStart: "2026-04-20",
+          authEnd: "2026-07-19",
+          applicant: "王五",
+          applicantIdNo: "650107199203033456",
+          mobile: "13790129012",
+          email: "wangwu@example.com",
+          materials: [
+            { title: "企业营业执照盖章扫描件", file: "营业执照_恒远建筑.pdf" },
+            { title: "企业授权书", file: "授权书_恒远建筑.pdf" }
+          ],
+          timeline: [
+            { status: "提交认证申请", time: "2026-04-20 14:25", desc: "用户已提交企业认证资料" },
+            { status: "系统智能初审", time: "2026-04-20 14:26", desc: "资料格式校验通过，已转人工审核" },
+            { status: "人工审核", time: "2026-04-21 09:00", desc: "工作人员已受理" },
+            { status: "审核通过", time: "2026-04-23 11:15", desc: "人工审核通过", pass: true },
+            { status: "办件已办结", time: "2026-04-23 11:15", desc: "本办件已办结", pass: true, active: true }
+          ],
+          internalNotes: []
+        }
+      };
+
+      var id = new URLSearchParams(location.search).get("id") || "1";
+      var record = records[id];
+      if (!record) {
+        document.getElementById("statusTitle").textContent = "记录不存在";
+        document.getElementById("statusDesc").textContent = "未找到对应的认证办件（演示）。";
+        document.getElementById("auditFooter").hidden = true;
+        return;
+      }
+
+      document.getElementById("statusTitle").textContent = record.statusLabel;
+      document.getElementById("statusDesc").textContent = record.statusDesc;
+      document.getElementById("statusBadge").textContent = record.statusLabel;
+      document.getElementById("detailNo").textContent = record.no;
+      document.getElementById("submitTime").textContent = record.submitTime;
+      document.getElementById("summaryRelation").textContent = record.relation;
+      document.getElementById("corpName").textContent = record.corpName;
+      document.getElementById("creditCode").textContent = record.creditCode;
+      document.getElementById("legalName").textContent = record.legalName;
+      document.getElementById("legalIdNo").textContent = record.legalIdNo;
+      document.getElementById("legalMobile").textContent = record.legalMobile;
+      document.getElementById("detailRelation").textContent = record.relation;
+      document.getElementById("authStart").textContent = record.authStart;
+      document.getElementById("authEnd").textContent = record.authEnd;
+      document.getElementById("applicant").textContent = record.applicant;
+      document.getElementById("applicantIdNo").textContent = record.applicantIdNo;
+      document.getElementById("mobile").textContent = record.mobile;
+      document.getElementById("email").textContent = record.email;
+
+      var banner = document.getElementById("auditBanner");
+      banner.classList.add("audit-banner--" + record.status);
+
+      document.getElementById("certTrack").innerHTML = record.timeline.map(function (item) {
+        var cls = "audit-track-item";
+        if (item.active) cls += " is-active";
+        if (item.pass) cls += " is-pass";
+        if (item.reject) cls += " is-reject";
+        if (item.ended) cls += " is-ended";
+        return (
+          '<li class="' + cls + '">' +
+            '<div class="audit-track-dot"></div>' +
+            '<div class="audit-track-body">' +
+              '<p class="audit-track-title">' + item.status + '</p>' +
+              '<p class="audit-track-desc">' + item.desc + '</p>' +
+              (item.time ? '<p class="audit-track-time">' + item.time + '</p>' : '') +
+            '</div>' +
+          '</li>'
+        );
+      }).join("");
+
+      function renderLicenseMock(r) {
+        return (
+          '<div class="audit-mock-license">' +
+            '<div class="audit-mock-license-badge">营业执照</div>' +
+            '<p class="audit-mock-license-name">' + r.corpName + '</p>' +
+            '<div class="audit-mock-license-meta">' +
+              '<p><strong>统一社会信用代码</strong>' + r.creditCode + '</p>' +
+              '<p><strong>法定代表人</strong>' + r.legalName + '</p>' +
+              '<p><strong>类型</strong>有限责任公司</p>' +
+              '<p><strong>成立日期</strong>2018-06-12</p>' +
+            '</div>' +
+            '<div class="audit-mock-license-stamp" aria-hidden="true">（章）</div>' +
+          '</div>'
+        );
+      }
+
+      function renderAuthMock(r) {
+        return (
+          '<div class="audit-mock-auth">' +
+            '<p class="audit-mock-auth-title">企业授权书</p>' +
+            '<p>兹授权 <strong>' + r.applicant + '</strong>（身份证号：' + r.applicantIdNo + '）作为 <strong>' + r.corpName + '</strong>（统一社会信用代码：' + r.creditCode + '）的 <strong>' + r.relation + '</strong>，代表本企业在 CA 锁服务平台办理企业认证及相关业务。</p>' +
+            '<p>授权有效期自 <strong>' + r.authStart + '</strong> 起至 <strong>' + r.authEnd + '</strong> 止。</p>' +
+            '<p>被授权人在授权范围内所签署的文件及办理的事项，本企业均予以认可，并承担相应法律责任。</p>' +
+            '<div class="audit-mock-auth-sign">' +
+              '<span>授权单位（盖章）：' + r.corpName + '</span>' +
+              '<span>法定代表人（签字）：' + r.legalName + '</span>' +
+              '<span>日期：' + r.authStart + '</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderDocBody(record, index) {
+        return index === 0 ? renderLicenseMock(record) : renderAuthMock(record);
+      }
+
+      (function initDocViewer() {
+        var viewer = document.getElementById("docViewer");
+        var tabsEl = document.getElementById("docTabs");
+        var bodyEl = document.getElementById("docViewerBody");
+        var materials = record.materials;
+        var state = {
+          index: 0,
+          expandAll: true,
+          zoom: "auto",
+          rotate: 0
+        };
+
+        var iconSearch = '<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C8.01 14 6 11.99 6 9.5S8.01 5 10.5 5 15 7.01 15 9.5 12.99 14 10.5 14z"/></svg>';
+        var iconMenu = '<svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>';
+        var iconFullscreen = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+        var iconDownload = '<svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>';
+        var iconPrint = '<svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>';
+
+        function getTransformStyle() {
+          var scale = 1;
+          if (state.zoom === "50") scale = 0.5;
+          else if (state.zoom === "75") scale = 0.75;
+          else if (state.zoom === "100") scale = 1;
+          else if (state.zoom === "125") scale = 1.25;
+          else if (state.zoom === "150") scale = 1.5;
+          else if (state.zoom === "fit-width") scale = 1;
+          return "rotate(" + state.rotate + "deg) scale(" + scale + ")";
+        }
+
+        function toolbarHtml(docIndex) {
+          var m = materials[docIndex];
+          return (
+            '<div class="doc-viewer-toolbar" data-doc-index="' + docIndex + '">' +
+              '<div class="doc-viewer-toolbar-group">' +
+                '<button type="button" class="doc-viewer-tool" data-action="sidebar" title="缩略图">' + iconMenu + '</button>' +
+                '<button type="button" class="doc-viewer-tool" data-action="search" title="搜索">' + iconSearch + '</button>' +
+                '<span class="doc-viewer-tool-sep"></span>' +
+                '<button type="button" class="doc-viewer-tool" data-action="prev-page" title="上一页">↑</button>' +
+                '<button type="button" class="doc-viewer-tool" data-action="next-page" title="下一页">↓</button>' +
+                '<input class="doc-viewer-page-input" type="text" value="1" readonly aria-label="当前页" />' +
+                '<span>/ 1</span>' +
+              '</div>' +
+              '<div class="doc-viewer-toolbar-group">' +
+                '<button type="button" class="doc-viewer-tool" data-action="zoom-out" title="缩小">−</button>' +
+                '<select class="doc-viewer-zoom-select" data-action="zoom-select" aria-label="缩放">' +
+                  '<option value="auto"' + (state.zoom === "auto" ? " selected" : "") + '>自动缩放</option>' +
+                  '<option value="fit-width"' + (state.zoom === "fit-width" ? " selected" : "") + '>适应宽度</option>' +
+                  '<option value="fit-page"' + (state.zoom === "fit-page" ? " selected" : "") + '>适应页面</option>' +
+                  '<option value="50"' + (state.zoom === "50" ? " selected" : "") + '>50%</option>' +
+                  '<option value="75"' + (state.zoom === "75" ? " selected" : "") + '>75%</option>' +
+                  '<option value="100"' + (state.zoom === "100" ? " selected" : "") + '>100%</option>' +
+                  '<option value="125"' + (state.zoom === "125" ? " selected" : "") + '>125%</option>' +
+                  '<option value="150"' + (state.zoom === "150" ? " selected" : "") + '>150%</option>' +
+                '</select>' +
+                '<button type="button" class="doc-viewer-tool" data-action="zoom-in" title="放大">+</button>' +
+                '<span class="doc-viewer-tool-sep"></span>' +
+                '<button type="button" class="doc-viewer-tool" data-action="rotate-ccw" title="逆时针旋转">↺</button>' +
+                '<button type="button" class="doc-viewer-tool" data-action="rotate-cw" title="顺时针旋转">↻</button>' +
+              '</div>' +
+              '<div class="doc-viewer-toolbar-group">' +
+                '<button type="button" class="doc-viewer-tool' + (state.expandAll ? " is-active" : "") + '" data-action="toggle-expand" title="全展开/单页查看">全展开</button>' +
+                '<button type="button" class="doc-viewer-tool" data-action="fullscreen" title="全屏">' + iconFullscreen + '</button>' +
+                '<button type="button" class="doc-viewer-tool" data-action="open" title="打开文件">打开</button>' +
+                '<button type="button" class="doc-viewer-tool" data-action="print" title="打印">' + iconPrint + '</button>' +
+                '<button type="button" class="doc-viewer-tool" data-action="download" title="下载">' + iconDownload + '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        function pageHtml(docIndex) {
+          return (
+            '<div class="doc-viewer-page">' +
+              '<div class="doc-viewer-page-inner" style="transform:' + getTransformStyle() + '">' +
+                '<div class="doc-viewer-page-body">' + renderDocBody(record, docIndex) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        function renderTabs() {
+          tabsEl.innerHTML = materials.map(function (m, i) {
+            return (
+              '<button type="button" class="doc-viewer-tab' + (!state.expandAll && i === state.index ? " is-active" : "") + '" role="tab" data-index="' + i + '">' +
+                m.title +
+              '</button>'
+            );
+          }).join("");
+        }
+
+        function renderBody() {
+          if (state.expandAll) {
+            bodyEl.innerHTML =
+              '<div class="doc-viewer-stack">' +
+                materials.map(function (m, i) {
+                  return (
+                    '<div class="doc-viewer-stack-item" id="doc-stack-' + i + '">' +
+                      '<div class="doc-viewer-doc-title">' + m.title + ' · ' + m.file + '</div>' +
+                      toolbarHtml(i) +
+                      '<div class="doc-viewer-canvas">' + pageHtml(i) + '</div>' +
+                    '</div>'
+                  );
+                }).join("") +
+              '</div>';
+          } else {
+            bodyEl.innerHTML =
+              toolbarHtml(state.index) +
+              '<div class="doc-viewer-stage">' +
+                '<button type="button" class="doc-viewer-nav doc-viewer-nav--prev" data-action="prev-doc" ' + (state.index === 0 ? "disabled" : "") + ' aria-label="上一份附件">‹</button>' +
+                '<div class="doc-viewer-canvas">' + pageHtml(state.index) + '</div>' +
+                '<button type="button" class="doc-viewer-nav doc-viewer-nav--next" data-action="next-doc" ' + (state.index === materials.length - 1 ? "disabled" : "") + ' aria-label="下一份附件">›</button>' +
+              '</div>';
+          }
+        }
+
+        function render() {
+          renderTabs();
+          renderBody();
+        }
+
+        function setZoom(value) {
+          state.zoom = value;
+          renderBody();
+        }
+
+        function stepZoom(delta) {
+          var order = ["50", "75", "100", "125", "150"];
+          var idx = order.indexOf(state.zoom === "auto" || state.zoom === "fit-width" || state.zoom === "fit-page" ? "100" : state.zoom);
+          if (idx < 0) idx = 2;
+          idx = Math.max(0, Math.min(order.length - 1, idx + delta));
+          setZoom(order[idx]);
+        }
+
+        tabsEl.addEventListener("click", function (e) {
+          var tab = e.target.closest(".doc-viewer-tab");
+          if (!tab) return;
+          var idx = Number(tab.getAttribute("data-index"));
+          if (state.expandAll) {
+            var target = document.getElementById("doc-stack-" + idx);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            tabsEl.querySelectorAll(".doc-viewer-tab").forEach(function (t) {
+              t.classList.toggle("is-active", Number(t.getAttribute("data-index")) === idx);
+            });
+            return;
+          }
+          state.index = idx;
+          render();
+        });
+
+        bodyEl.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          var action = btn.getAttribute("data-action");
+          var docIndex = state.expandAll
+            ? Number((btn.closest("[data-doc-index]") || {}).getAttribute("data-doc-index") || state.index)
+            : state.index;
+          var file = materials[docIndex].file;
+
+          if (action === "prev-doc") {
+            state.index = Math.max(0, state.index - 1);
+            render();
+          } else if (action === "next-doc") {
+            state.index = Math.min(materials.length - 1, state.index + 1);
+            render();
+          } else if (action === "toggle-expand") {
+            state.expandAll = !state.expandAll;
+            render();
+          } else if (action === "zoom-in") {
+            stepZoom(1);
+          } else if (action === "zoom-out") {
+            stepZoom(-1);
+          } else if (action === "rotate-ccw") {
+            state.rotate = (state.rotate - 90 + 360) % 360;
+            renderBody();
+          } else if (action === "rotate-cw") {
+            state.rotate = (state.rotate + 90) % 360;
+            renderBody();
+          } else if (action === "fullscreen") {
+            if (!document.fullscreenElement) {
+              viewer.requestFullscreen().catch(function () {
+                viewer.classList.add("doc-viewer--fullscreen");
+              });
+            } else {
+              document.exitFullscreen();
+            }
+          } else if (action === "download") {
+            alert("下载 " + file + "（演示）");
+          } else if (action === "print") {
+            alert("打印 " + file + "（演示）");
+          } else if (action === "open") {
+            alert("在新窗口打开 " + file + "（演示）");
+          } else if (action === "sidebar") {
+            alert("缩略图侧栏（演示）");
+          } else if (action === "search") {
+            alert("文档内搜索（演示）");
+          } else if (action === "prev-page" || action === "next-page") {
+            /* 演示附件均为单页 */
+          }
+        });
+
+        bodyEl.addEventListener("change", function (e) {
+          if (e.target.matches("[data-action='zoom-select']")) {
+            setZoom(e.target.value);
+          }
+        });
+
+        document.addEventListener("fullscreenchange", function () {
+          if (!document.fullscreenElement) {
+            viewer.classList.remove("doc-viewer--fullscreen");
+          }
+        });
+
+        render();
+      })();
+
+      var isPending = record.status === "pending";
+
+      if (!isPending) {
+        document.getElementById("auditFormCard").remove();
+        document.getElementById("footerPending").remove();
+        document.getElementById("auditResultCard").hidden = false;
+        document.getElementById("breadcrumbCurrent").textContent = "办件详情";
+        document.title = "办件详情 - CA锁服务平台管理端";
+        document.getElementById("auditor").textContent = record.auditor || "—";
+        document.getElementById("auditTime").textContent = record.auditTime || "—";
+        document.getElementById("auditConclusion").innerHTML =
+          record.status === "approved"
+            ? '<span class="status-text status-text--success">已通过</span>'
+            : '<span class="status-text status-text--danger">审核未通过</span>';
+        if (record.status === "rejected") {
+          document.getElementById("rejectBox").hidden = false;
+          document.getElementById("rejectReason").textContent = record.rejectReason;
+        }
+      }
+
+      function statusBadge(status, label) {
+        if (status === "approved") return '<span class="status-text status-text--success">' + label + '</span>';
+        if (status === "rejected") return '<span class="status-text status-text--danger">' + label + '</span>';
+        return '<span class="status-text status-text--warning">' + label + '</span>';
+      }
+
+      function getApplicantHistory(currentId) {
+        return Object.keys(records).map(function (key) {
+          return Object.assign({ id: key }, records[key]);
+        }).filter(function (item) {
+          return item.applicantIdNo === record.applicantIdNo;
+        }).sort(function (a, b) {
+          return b.submitTime.localeCompare(a.submitTime);
+        });
+      }
+
+      function openHistoryModal() {
+        var list = getApplicantHistory(id);
+        var tbody = document.getElementById("historyModalBody");
+        var empty = document.getElementById("historyModalEmpty");
+        document.getElementById("historyModalSubtitle").textContent =
+          record.applicant + " · " + record.applicantIdNo;
+
+        if (!list.length) {
+          tbody.innerHTML = "";
+          empty.hidden = false;
+        } else {
+          empty.hidden = true;
+          tbody.innerHTML = list.map(function (item, index) {
+            var isCurrent = item.id === id;
+            return (
+              '<tr class="' + (isCurrent ? "is-current-row" : "") + '">' +
+                '<td>' + (index + 1) + '</td>' +
+                '<td>' + item.no + (isCurrent ? ' <span class="table-tag">当前</span>' : '') + '</td>' +
+                '<td>' + item.corpName + '</td>' +
+                '<td>' + item.relation + '</td>' +
+                '<td>' + item.submitTime + '</td>' +
+                '<td>' + statusBadge(item.status, item.statusLabel) + '</td>' +
+                '<td class="col-actions">' +
+                  (isCurrent
+                    ? '<span class="text-muted">—</span>'
+                    : '<div class="table-actions"><a class="btn-link" href="cert-case-detail.html?id=' + item.id + '">查看</a></div>') +
+                '</td>' +
+              '</tr>'
+            );
+          }).join("");
+        }
+
+        document.getElementById("historyModal").hidden = false;
+        document.body.classList.add("modal-open");
+      }
+
+      function closeHistoryModal() {
+        document.getElementById("historyModal").hidden = true;
+        document.body.classList.remove("modal-open");
+      }
+
+      document.getElementById("btnHistoryCases").addEventListener("click", openHistoryModal);
+      document.getElementById("historyModalClose").addEventListener("click", closeHistoryModal);
+      document.getElementById("historyModalCloseBtn").addEventListener("click", closeHistoryModal);
+      document.getElementById("historyModal").addEventListener("click", function (e) {
+        if (e.target === this) closeHistoryModal();
+      });
+
+      function renderNotesHistory() {
+        var notes = record.internalNotes || [];
+        var wrap = document.getElementById("notesHistory");
+        var list = document.getElementById("notesHistoryList");
+        if (!notes.length) {
+          wrap.hidden = true;
+          list.innerHTML = "";
+          return;
+        }
+        wrap.hidden = false;
+        list.innerHTML = notes.map(function (n) {
+          return (
+            '<div class="audit-note-item">' +
+              '<p>' + n.content + '</p>' +
+              '<p class="audit-note-meta">' + n.author + ' · ' + n.time + '</p>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      renderNotesHistory();
+
+      document.getElementById("btnSaveNotes").addEventListener("click", function () {
+        var text = document.getElementById("internalNotesInput").value.trim();
+        if (!text) {
+          alert("请输入备注内容");
+          return;
+        }
+        if (!record.internalNotes) record.internalNotes = [];
+        record.internalNotes.unshift({
+          author: "管理员",
+          time: "2026-06-08 09:45",
+          content: text
+        });
+        document.getElementById("internalNotesInput").value = "";
+        renderNotesHistory();
+        alert("备注已保存（演示）");
+      });
+
+      var rejectReasonInput = document.getElementById("rejectReasonInput");
+
+      if (isPending) {
+        document.getElementById("btnReject").addEventListener("click", function () {
+          var reason = rejectReasonInput.value.trim();
+          if (!reason) {
+            alert("请填写未通过说明");
+            rejectReasonInput.focus();
+            document.getElementById("auditFormCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+            return;
+          }
+          alert("已标记为审核未通过（演示）。\n未通过说明：" + reason);
+        });
+
+        document.getElementById("btnApprove").addEventListener("click", function () {
+          alert("审核通过（演示）。企业将纳入已认证企业列表。");
+        });
+      }
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

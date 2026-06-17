@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>我的订单 - CA锁服务平台</title>
+  <link rel="stylesheet" href="common.css" />
+</head>
+<body class="has-ui-reference">
+  <a class="back-to-entry" href="../index.html">← 返回入口</a>
+  <div class="preview-workspace">
+  <div class="preview-panel">
+    <p class="preview-panel-label">产品原型设计</p>
+  <div class="phone-shell page-flow page-mine-orders">
+    <header class="nav-bar nav-bar--back">
+      <a class="nav-back" href="mine.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <h1 class="nav-title">我的订单</h1>
+      <div class="capsule" aria-hidden="true"><div class="capsule-dot"></div><div class="capsule-divider"></div><div class="capsule-close"></div></div>
+    </header>
+    <div class="order-tabs" role="tablist">
+      <button type="button" class="order-tab is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+      <button type="button" class="order-tab" data-filter="processing" role="tab" aria-selected="false">办理中</button>
+      <button type="button" class="order-tab" data-filter="shipped" role="tab" aria-selected="false">已邮寄</button>
+      <button type="button" class="order-tab" data-filter="done" role="tab" aria-selected="false">已完成</button>
+    </div>
+    <div class="page-scroll">
+      <p class="order-list-tip">仅展示支付成功后的订单。新购订单打单发货后同步物流；延续订单支付后进入办理中。已退款订单不可再申请开票。</p>
+      <div class="order-list" id="orderList"></div>
+      <div class="order-empty" id="orderEmpty" hidden>
+        <p class="order-empty-title">暂无相关订单</p>
+        <p class="order-empty-desc">您在该状态下还没有订单记录</p>
+      </div>
+      <div class="spacer-bottom"></div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+  </div>
+  <aside class="preview-panel ui-reference" aria-label="UI 设计稿参照">
+    <p class="preview-panel-label">UI 设计参照</p>
+    <div class="ui-reference-frame ui-reference-frame--pending">
+      <div class="ui-reference-placeholder">
+        <svg class="ui-reference-placeholder-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="20" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 12-14 10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="ui-reference-placeholder-title">设计稿待挂载</p>
+        <p class="ui-reference-placeholder-hint">路径示例：../assets/ui-reference/我的订单.png</p>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <script>
+    (function () {
+      var orders = [
+        {
+          id: "5",
+          no: "DD20260608001",
+          service: "新疆CA锁延续",
+          type: "renew",
+          enterprise: "乌鲁木齐恒远建筑有限公司",
+          applicant: "王五",
+          amount: 400,
+          status: "pending",
+          statusLabel: "待办理",
+          statusClass: "status-badge--pending",
+          paidAt: "2026-06-08 14:30",
+          lockNo: "乌鲁木齐恒远建筑有限公司637182",
+          years: 2,
+          sku: "延续 一年服务费"
+        },
+        {
+          id: "2",
+          no: "DD20260603002",
+          service: "新疆CA锁新购",
+          type: "new",
+          enterprise: "新疆天山建设工程有限公司",
+          applicant: "张三",
+          amount: 730,
+          status: "shipped",
+          statusLabel: "已邮寄",
+          statusClass: "status-badge--warning",
+          paidAt: "2026-06-03 10:16",
+          shippedAt: "2026-06-04 14:30",
+          sku: "新锁 含三年服务费",
+          qty: 1,
+          courier: "顺丰速运",
+          trackingNo: "SF1324567890123",
+          logisticsNow: "运输中"
+        },
+        {
+          id: "1",
+          no: "DD20260605001",
+          service: "新疆CA锁新购",
+          type: "new",
+          enterprise: "乌鲁木齐恒远建筑有限公司",
+          applicant: "王五",
+          amount: 430,
+          status: "to_ship",
+          statusLabel: "待邮寄",
+          statusClass: "status-badge--pending",
+          paidAt: "2026-06-05 16:20",
+          sku: "新锁 含一年服务费",
+          qty: 1,
+          refundStatus: "refunded",
+          refundId: "1",
+          refundedAt: "2026-06-06 10:35"
+        },
+        {
+          id: "4",
+          no: "DD20260520002",
+          service: "新疆CA锁延续",
+          type: "renew",
+          enterprise: "新疆天山建设工程有限公司",
+          applicant: "张三",
+          amount: 200,
+          status: "done",
+          statusLabel: "已完成",
+          statusClass: "status-badge--success",
+          paidAt: "2026-05-20 09:31",
+          completedAt: "2026-05-21 11:00",
+          lockNo: "新疆天山建设工程有限公司482916",
+          years: 1,
+          sku: "延续 1 年服务费"
+        },
+        {
+          id: "3",
+          no: "DD20260528001",
+          service: "新疆CA锁新购",
+          type: "new",
+          enterprise: "新疆昆仑市政工程有限公司",
+          applicant: "李四",
+          amount: 430,
+          status: "done",
+          statusLabel: "已完成",
+          statusClass: "status-badge--success",
+          paidAt: "2026-05-28 11:02",
+          shippedAt: "2026-05-29 09:00",
+          completedAt: "2026-05-30 16:20",
+          sku: "新锁 含一年服务费",
+          qty: 2,
+          courier: "顺丰速运",
+          trackingNo: "SF1324987654321",
+          refundStatus: "refunded",
+          refundId: "2",
+          refundedAt: "2026-05-29 16:20"
+        }
+      ];
+
+      var orderList = document.getElementById("orderList");
+      var orderEmpty = document.getElementById("orderEmpty");
+      var currentFilter = "all";
+
+      function isRefunded(order) {
+        return order.refundStatus === "refunded";
+      }
+
+      function displayLabel(order) {
+        if (isRefunded(order)) return "已退款";
+        return order.statusLabel;
+      }
+
+      function displayClass(order) {
+        if (isRefunded(order)) return "status-badge--default";
+        return order.statusClass;
+      }
+
+      function matchFilter(order) {
+        if (currentFilter === "all") return true;
+        if (isRefunded(order)) return false;
+        if (currentFilter === "processing") {
+          return order.status === "to_ship" || order.status === "pending";
+        }
+        if (currentFilter === "done") {
+          return order.status === "done";
+        }
+        return order.status === currentFilter;
+      }
+
+      function extraMeta(order) {
+        if (isRefunded(order)) {
+          return "<li>退款时间：" + (order.refundedAt || "—") + "</li>";
+        }
+        if (order.type === "renew" && order.status === "pending") {
+          return "<li>工作人员正在办理延续，完成后将更新证书有效期</li>";
+        }
+        if (order.status === "shipped" && order.logisticsNow) {
+          return "<li>物流状态：" + order.logisticsNow + "</li>";
+        }
+        if (order.status === "to_ship") {
+          return "<li>工作人员正在制作 CA 锁，打单后将安排顺丰揽收</li>";
+        }
+        return "";
+      }
+
+      function renderOrders() {
+        var list = orders.filter(matchFilter);
+        orderList.innerHTML = "";
+        orderEmpty.hidden = list.length > 0;
+        list.forEach(function (order) {
+          var card = document.createElement("article");
+          card.className = "order-card";
+          card.innerHTML =
+            '<div class="order-card-head">' +
+              '<h2 class="order-card-service">' + order.service + '</h2>' +
+              '<span class="status-badge ' + displayClass(order) + '">' + displayLabel(order) + '</span>' +
+            '</div>' +
+            '<p class="order-card-enterprise">' + order.enterprise + '</p>' +
+            '<ul class="order-card-meta">' +
+              '<li>支付时间：' + order.paidAt + '</li>' +
+              '<li>订单金额：<em>¥' + order.amount.toFixed(2) + '</em></li>' +
+              extraMeta(order) +
+            '</ul>' +
+            '<div class="order-card-foot">' +
+              '<a class="btn btn-outline btn-sm" href="mine-order-detail.html?id=' + order.id + '">查看详情</a>' +
+            '</div>';
+          orderList.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll(".order-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".order-tab").forEach(function (t) {
+            t.classList.remove("is-active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("is-active");
+          tab.setAttribute("aria-selected", "true");
+          currentFilter = tab.getAttribute("data-filter");
+          renderOrders();
+        });
+      });
+
+      renderOrders();
+    })();
+  </script>
+</body>
+</html>
